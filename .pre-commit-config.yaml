@@ -1,0 +1,73 @@
+# Runs before each commit. Install it once with `make setup`.
+# Update the pinned versions with `pre-commit autoupdate --freeze`.
+minimum_pre_commit_version: "4.0.0"
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-shebang-scripts-are-executable
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        # Pictures and the mockup come from tools, and the license belongs to the font.
+        exclude: &made '\.svg$|^design/mockup\.html$|-OFL\.txt$'
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: trailing-whitespace
+        exclude: *made
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
+    hooks:
+      - id: actionlint
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: 33b50eb042bee26eac0ee96ad84aa9c1b4dccdd8 # frozen: v4.5.0
+    hooks:
+      # release-please reads the type of each commit to choose the next version.
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [--strict, --force-scope, build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test]
+
+  # The same commands as `make check`, with the tools of this computer. Each runs only when its files change.
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt
+        language: system
+        entry: cargo fmt --check
+        files: \.rs$
+        pass_filenames: false
+      - id: cargo-clippy
+        name: cargo clippy
+        language: system
+        entry: cargo clippy --locked --workspace --all-targets -- -D warnings
+        files: &code '\.(rs|slint)$|(^|/)Cargo\.(toml|lock)$|^crates/app/(ui|translations)/'
+        pass_filenames: false
+      - id: cargo-test
+        name: cargo test
+        language: system
+        entry: cargo test --locked --workspace
+        files: *code
+        pass_filenames: false
+      - id: cargo-deny
+        name: cargo deny
+        language: system
+        entry: cargo deny check
+        files: (^|/)Cargo\.(toml|lock)$|^deny\.toml$
+        pass_filenames: false

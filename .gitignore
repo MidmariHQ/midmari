@@ -1,0 +1,6 @@
+/target
+.DS_Store
+# scripts/licenses.sh writes it.
+/crates/app/LICENSES.txt
+# Keys of the project, and how to restore them.
+/secrets/
