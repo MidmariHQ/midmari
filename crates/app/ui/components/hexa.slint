@@ -1,0 +1,20 @@
+import { Theme } from "../theme/theme.slint";
+
+export enum Pose { waves, cheers, rests, puzzled }
+
+// The character of the app. The words beside it say everything, so a screen reader skips it.
+export component Hexa inherits Rectangle {
+    in property <Pose> pose;
+    property <int> beat;
+    height: root.width * 0.96;
+    // A few hops when it appears. Then it stands still, so a window left open draws nothing.
+    Timer { interval: 50ms; running: !Theme.less-motion && root.beat < 88; triggered => { root.beat += 1; } }
+    Image {
+        width: root.width; height: root.height;
+        y: Theme.less-motion ? 0px : -root.width * 0.05 * abs(sin(root.beat * 180deg / 22));
+        source: root.pose == Pose.waves ? @image-url("../hexa/waves.svg")
+            : root.pose == Pose.cheers ? @image-url("../hexa/cheers.svg")
+            : root.pose == Pose.rests ? @image-url("../hexa/rests.svg") : @image-url("../hexa/puzzled.svg");
+        accessible-role: none;
+    }
+}

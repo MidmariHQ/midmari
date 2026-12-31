@@ -1,0 +1,127 @@
+import { Theme, Role } from "../theme/theme.slint";
+
+export struct ArcData { from: float, to: float, role: Role, done: bool, current: bool }
+
+// An arc in degrees: 0 is the top, and angles grow clockwise.
+// Slint makes a path smaller by the width of its stroke. The extra size keeps every radius the same.
+component Arc inherits Path {
+    in property <length> ring;
+    width: root.ring + root.stroke-width;
+    height: self.width;
+    x: -root.stroke-width / 2;
+    y: -root.stroke-width / 2;
+    in property <float> from;
+    in property <float> to;
+    in property <float> r: 42.5;
+    viewbox-width: 100;
+    viewbox-height: 100;
+    visible: root.to > root.from + 0.02;
+    in property <bool> round: true;
+    stroke-line-cap: root.round ? LineCap.round : LineCap.butt;
+    MoveTo { x: 50 + root.r * sin(root.from * 1deg); y: 50 - root.r * cos(root.from * 1deg); }
+    ArcTo {
+        radius-x: root.r; radius-y: root.r; sweep: true;
+        large-arc: root.to - root.from > 180;
+        x: 50 + root.r * sin(root.to * 1deg); y: 50 - root.r * cos(root.to * 1deg);
+    }
+}
+
+export component Ring inherits Rectangle {
+    in property <[ArcData]> arcs;
+    in property <float> dot;
+    in property <float> dot-from;
+    in property <Role> dot-role;
+    // Three fine lines that drift around the ring.
+    in property <[string]> waves;
+    in property <bool> running;
+    in property <bool> paused;
+    in property <bool> finished;
+    // Each new number plays the motion once.
+    in property <int> intro-count;
+    in property <int> burst-count;
+
+    property <bool> mini: root.width < 120px;
+    property <length> thick: root.mini ? 6px : root.width * 0.021;
+    property <float> r: root.mini ? 43 : 42.5;
+    property <float> dim: root.paused ? 0.55 : 1;
+    property <color> dot-color: Theme.of(root.dot-role);
+
+    property <float> intro: root.intro-count;
+    animate intro { duration: Theme.intro; easing: cubic-bezier(0.33, 1, 0.68, 1); }
+    property <float> limit: 360 * clamp(1 - (root.intro-count - root.intro), 0, 1);
+
+    property <float> burst: root.burst-count;
+    animate burst { duration: Theme.burst; easing: cubic-bezier(0.33, 1, 0.68, 1); }
+    property <float> spread: clamp(1 - (root.burst-count - root.burst), 0, 1);
+
+    if !root.mini: Rectangle {
+        cache-rendering-hint: true;
+        for wave[k] in root.waves: Path {
+            viewbox-width: 100; viewbox-height: 100;
+            commands: wave;
+            stroke: Theme.ink.with-alpha((Theme.light ? 0.16 : 0.13) - 0.025 * k);
+            stroke-width: 1px;
+        }
+    }
+
+    // The arcs change less often than the digits, so they are kept as a picture between changes.
+    Rectangle {
+        cache-rendering-hint: true;
+        for arc in root.arcs: Rectangle {
+            property <color> tint: Theme.of(arc.role);
+            property <float> lit-to: min(root.limit, root.finished || arc.done ? arc.to : arc.current ? root.dot : arc.from);
+            Arc { round: !root.mini; ring: root.width; r: root.r; from: arc.from; to: min(arc.to, root.limit); stroke-width: root.thick; stroke: tint.with-alpha(0.25); }
+            if !root.mini: Arc { ring: root.width; r: root.r; from: arc.from; to: lit-to; stroke-width: root.thick * 2.8; stroke: tint.with-alpha(0.05 * root.dim); }
+            if !root.mini: Arc { ring: root.width; r: root.r; from: arc.from; to: lit-to; stroke-width: root.thick * 1.9; stroke: tint.with-alpha(0.09 * root.dim); }
+            Arc { round: !root.mini; ring: root.width; r: root.r; from: arc.from; to: lit-to; stroke-width: root.thick; stroke: tint.with-alpha(root.dim); }
+        }
+
+        if root.running && !root.mini && !Theme.less-motion && root.limit > root.dot: Rectangle {
+            property <float> length: min(24, root.dot - root.dot-from);
+            for k in 10: Arc {
+                ring: root.width;
+                r: root.r;
+                from: root.dot - parent.length * (1 - k / 10);
+                to: root.dot - parent.length * (1 - (k + 1) / 10) + 0.2;
+                round: false;
+                stroke-width: root.thick * (1 + 0.03 * k);
+                stroke: Theme.light-dot.with-alpha(0.55 * k * k / 100);
+            }
+        }
+    }
+
+    if !root.finished && root.limit >= root.dot: Rectangle {
+        property <length> cx: root.width * (50 + root.r * sin(root.dot * 1deg)) / 100;
+        property <length> cy: root.height * (50 - root.r * cos(root.dot * 1deg)) / 100;
+        if !root.mini && !root.paused: Rectangle {
+            width: root.thick * 9.2; height: self.width;
+            x: cx - self.width / 2; y: cy - self.height / 2;
+            background: @radial-gradient(circle, root.dot-color.with-alpha(0.55) 0%, root.dot-color.with-alpha(0) 70%);
+        }
+        Rectangle {
+            width: root.thick * (root.mini ? 1.6 : 2.3); height: self.width;
+            x: cx - self.width / 2; y: cy - self.height / 2;
+            border-radius: self.width / 2;
+            background: Theme.light-dot;
+        }
+    }
+
+    // Reads `spread` first: an animation starts only from a value that was read before.
+    if root.spread < 1 && root.finished: Rectangle {
+        Rectangle {
+            width: root.width * (0.85 + 0.13 * root.spread); height: self.width;
+            border-radius: self.width / 2;
+            border-width: root.thick * (1 - 0.8 * root.spread);
+            border-color: Theme.focus.with-alpha(0.8 * (1 - root.spread));
+        }
+        for k in 32: Path {
+            property <float> out: 38 - root.spread * (mod(k, 2) == 0 ? 6.5 : 10);
+            property <float> in: out - 2.4 * (1 - root.spread);
+            viewbox-width: 100; viewbox-height: 100;
+            stroke: (mod(k, 4) == 0 ? Theme.rest : Theme.focus).with-alpha(1 - root.spread);
+            stroke-width: max(1.5px, root.thick * 0.2);
+            MoveTo { x: 50 + out * sin(k * 11.25deg); y: 50 - out * cos(k * 11.25deg); }
+            LineTo { x: 50 + in * sin(k * 11.25deg); y: 50 - in * cos(k * 11.25deg); }
+        }
+    }
+}

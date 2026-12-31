@@ -1,0 +1,292 @@
+import { Sounds } from "../components/sounds.slint";
+import { TitleBar } from "../components/title.slint";
+import { Theme, Role } from "../theme/theme.slint";
+import { Card, Press, Icon, Label, FitLabel, Line } from "../components/base.slint";
+import { Pill, RoundPill, IconButton } from "../components/buttons.slint";
+import { MiniRing, RingPaths, CategoryMark, Flat, Hero, Heading } from "../components/marks.slint";
+import { Segments, TextBox, SignButton, Stepper, Field, Toggle } from "../controls/fields.slint";
+import { AppList } from "../controls/form.slint";
+import { Scenes } from "../components/scene.slint";
+
+export struct RoutineRow { id: string, name: string, about: string, ring: RingPaths, current: bool }
+// The category is -1 for your own routines.
+export struct RoutineGroup { title: string, category: int, rows: [RoutineRow] }
+export struct StepRow { name: string, kind: int, length: string, moves: bool, walks: bool, speed: float, scene: int, waits: bool, about: string }
+
+// The list of routines, and the routine that you look at or change.
+export global Routines {
+    in property <[RoutineGroup]> groups;
+    // In a narrow window, the editor covers the list.
+    in property <bool> editing;
+    in property <RingPaths> ring;
+    in property <string> total;
+    in property <[string]> facts;
+    in property <string> name;
+    // It came with the app, and whether it differs from how it came.
+    in property <bool> comes-with-app; in property <bool> differs;
+    in property <int> category;
+    in property <bool> treadmill;
+    in property <bool> can-slack; in property <bool> slack; in property <string> slack-note;
+    callback set-slack(bool);
+    in property <[StepRow]> steps;
+    in property <string> rounds;
+    in property <string> total-time;
+    in property <string> message;
+    in property <bool> prepare;
+    in property <bool> skips-rest; in property <bool> can-skip;
+    in property <bool> long-rest;
+    in property <int> sound; in property <int> scene;
+    in property <bool> changed-by-you; in property <bool> can-save;
+
+    callback create; callback open(string); callback run(string); callback list; callback save; callback start; callback copy; callback export; callback restore; callback delete;
+    callback set-name(string); callback set-category(int); callback set-treadmill(bool);
+    callback set-prepare(bool); callback set-skip(bool); callback set-long-rest(bool);
+    callback set-sound(int); callback set-scene(int);
+    callback step-rounds(int); callback enter-rounds(string); callback step-total(int); callback enter-total(string);
+    callback add-step; callback delete-step(int); callback move-step(int, bool);
+    callback name-step(int, string); callback set-kind(int, int); callback step-length(int, int); callback enter-length(int, string);
+    callback set-moves(int, bool); callback step-speed(int, int);
+    callback set-step-scene(int, int); callback set-waits(int, bool);
+}
+
+component Row inherits Press {
+    in property <RoutineRow> of;
+    in property <bool> marked;
+    label: root.of.name + ", " + root.of.about;
+    height: max(72px, words.preferred-height + 16px); border-radius: 20px;
+    clicked => { Routines.open(root.of.id); }
+    Card {
+        border-radius: 20px;
+        if root.marked || root.hovered: Rectangle { border-radius: 20px; background: root.marked ? Theme.focus.with-alpha(0.18) : Theme.fill; }
+        MiniRing { x: Theme.side(10px, self.width, parent.width); width: 46px; paths: root.of.ring; }
+        words := VerticalLayout {
+            x: Theme.side(68px, self.width, parent.width); width: parent.width - 68px - 62px; alignment: center;
+            Label { text: root.of.name; color: Theme.ink; font-size: Theme.button-size; font-weight: 600; overflow: elide; }
+            Label { text: root.of.about; color: Theme.soft; font-size: Theme.text-size; wrap: word-wrap; }
+        }
+    }
+    Press {
+        x: Theme.side(root.width - 56px, self.width, parent.width); width: 46px; height: 46px; border-radius: 16px;
+        background: self.hovered ? Theme.focus.with-alpha(0.34) : Theme.fill;
+        label: @tr("Start {}", root.of.name);
+        clicked => { Routines.run(root.of.id); }
+        Icon { width: 20px; height: 20px; commands: Theme.play-icon; tint: Theme.focus-word; }
+    }
+}
+
+component List inherits Flickable {
+    in property <length> pad;
+    in property <length> foot;
+    in property <bool> beside;
+    content-width: self.width; content-height: rows.preferred-height + root.foot;
+    rows := VerticalLayout {
+        y: 0; width: root.width; padding: root.pad; padding-top: 16px; spacing: 8px; alignment: start;
+        Line {
+            height: 48px; spacing: 12px;
+            Label { text: @tr("Routines"); color: Theme.ink; font-family: Theme.title-font; font-size: Theme.page-title-size; font-weight: 600; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+            VerticalLayout { alignment: center; RoundPill { label: @tr("New routine"); icon: Theme.add-icon; clicked => { Routines.create(); } } }
+        }
+        for group in Routines.groups: VerticalLayout {
+            spacing: 8px; padding-top: 10px;
+            Line {
+                spacing: 10px;
+                if group.category >= 0: CategoryMark { category: group.category; }
+                Label { text: group.title; color: Theme.soft; font-size: Theme.row-size; font-weight: 600; vertical-alignment: center; min-height: 26px; horizontal-stretch: 1; }
+            }
+            for row in group.rows: Row { of: row; marked: root.beside && row.current; }
+        }
+    }
+}
+
+component Summary inherits Hero {
+    in property <bool> stands;
+    // A fact takes a second line where its language needs one, and the card grows with it.
+    height: root.stands ? max(280px, 158px + texts.preferred-height + 12px) : max(156px, texts.preferred-height + 24px);
+    MiniRing {
+        x: Theme.side(root.stands ? (root.width - self.width) / 2 : 18px, self.width, parent.width); y: root.stands ? 18px : (root.height - self.height) / 2;
+        width: root.stands ? 130px : 116px; paths: Routines.ring; line: 6; focus-tint: #ffffff; rest-tint: #7df0f7; prepare-tint: #f3f59a;
+    }
+    texts := VerticalLayout {
+        x: Theme.side(root.stands ? 8px : 152px, self.width, parent.width); y: root.stands ? 158px : 0px; width: root.width - (root.stands ? 16px : 160px); height: root.stands ? root.height - 170px : root.height; alignment: center;
+        FitLabel { text: Routines.total; color: white; room: texts.width; size: root.stands ? Theme.page-title-size : Theme.big-number-size; font-weight: 700; horizontal-alignment: root.stands ? TextHorizontalAlignment.center : Theme.start; }
+        for fact in Routines.facts: Label { text: fact; color: white; font-size: Theme.text-size; horizontal-alignment: root.stands ? TextHorizontalAlignment.center : Theme.start; wrap: word-wrap; }
+    }
+}
+
+component StepCard inherits Rectangle {
+    in property <StepRow> step;
+    in property <int> k;
+    in property <bool> only;
+    in property <bool> last;
+    // The kind and the time have a line each.
+    in property <bool> tight;
+    property <bool> open;
+    height: inside.preferred-height;
+    Card { border-radius: 20px; }
+    inside := VerticalLayout {
+        padding: 12px; spacing: 6px;
+        Line {
+            spacing: 4px;
+            VerticalLayout { alignment: center; Rectangle { width: 12px; height: 12px; border-radius: 6px; background: root.step.kind == 0 ? Theme.focus : Theme.rest; } }
+            TextBox {
+                horizontal-stretch: 1; plain: true; weight: 600; longest: 24;
+                value: root.step.name; label: @tr("Step {} name", root.k + 1);
+                entered(text) => { Routines.name-step(root.k, text); }
+            }
+            SignButton { label: @tr("Move {} up", root.step.name); icon: "M12 7l7 8H5z"; tint: Theme.soft; enabled: root.k > 0; clicked => { if (self.enabled) { Routines.move-step(root.k, false); } } }
+            SignButton { label: @tr("Move {} down", root.step.name); icon: "M12 17L5 9h14z"; tint: Theme.soft; enabled: !root.last; clicked => { if (self.enabled) { Routines.move-step(root.k, true); } } }
+            SignButton { label: @tr("Delete {}", root.step.name); icon: "M9 3h6v2h5v2H4V5h5zM6 8h12v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM8 10v9h8v-9zM10 11h1.500v7H10zM12.500 11H14v7h-1.500z"; tint: Theme.soft; enabled: !root.only; clicked => { if (self.enabled) { Routines.delete-step(root.k); } } }
+        }
+        if root.tight: Segments { fill: true; choices: [@tr("Focus"), @tr("Rest")]; current: root.step.kind; picked(kind) => { Routines.set-kind(root.k, kind); } }
+        Line {
+            spacing: 4px;
+            if !root.tight: Segments { yields: true; choices: [@tr("Focus"), @tr("Rest")]; current: root.step.kind; picked(kind) => { Routines.set-kind(root.k, kind); } }
+            Rectangle { horizontal-stretch: 1; }
+            Stepper {
+                value: root.step.length; label: @tr("time for {}", root.step.name);
+                step(n) => { Routines.step-length(root.k, n); }
+                entered(text) => { Routines.enter-length(root.k, text); }
+            }
+        }
+        if Routines.treadmill: Line {
+            height: 44px;
+            Label { text: @tr("Use the treadmill for this step"); color: Theme.ink; font-size: Theme.row-size; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+            Toggle { label: @tr("Use the treadmill for this step"); on: root.step.moves; switched(on) => { Routines.set-moves(root.k, on); } }
+        }
+        if Routines.treadmill && root.step.moves: Line {
+            height: 44px;
+            Label { text: @tr("Speed"); color: Theme.ink; font-size: Theme.row-size; vertical-alignment: center; horizontal-stretch: 1; }
+            SignButton { label: @tr("Slower, {}", root.step.name); icon: "M6 11h12v2H6z"; clicked => { if (self.enabled) { Routines.step-speed(root.k, -1); } } }
+            Label { width: 82px; text: @tr("{} km/h", root.step.speed.to-fixed(1)); color: Theme.ink; font-size: Theme.row-size; font-weight: 600; vertical-alignment: center; horizontal-alignment: center; }
+            SignButton { label: @tr("Faster, {}", root.step.name); icon: "M11 6h2v5h5v2h-5v5h-2v-5H6v-2h5z"; clicked => { if (self.enabled) { Routines.step-speed(root.k, 1); } } }
+        }
+        Press {
+            height: max(40px, about.preferred-height + 8px); border-radius: 12px; label: root.step.name + ": " + root.step.about;
+            accessible-expandable: true; accessible-expanded: root.open;
+            clicked => { root.open = !root.open; }
+            Icon { x: Theme.side(0px, self.width, parent.width); width: 18px; height: 18px; tint: Theme.soft; commands: root.open ? "M7 14l5-5 5 5z" : "M7 10l5 5 5-5z"; }
+            about := Label { x: Theme.side(24px, self.width, parent.width); width: parent.width - 28px; text: root.step.about; color: Theme.soft; font-size: Theme.text-size; wrap: word-wrap; }
+        }
+        if root.open: AppList {
+            label: @tr("Scene"); choices: root.step.walks ? Scenes.walk-names : Scenes.step-names; chosen: root.step.scene;
+            picked(n) => { Routines.set-step-scene(root.k, n); }
+        }
+        if root.open: Line {
+            padding-left: 16px; padding-right: 16px; height: 48px;
+            Label { text: @tr("Start this step manually"); color: Theme.ink; font-size: Theme.row-size; vertical-alignment: center; horizontal-stretch: 1; wrap: word-wrap; }
+            Toggle { label: @tr("Start this step manually"); on: root.step.waits; switched(on) => { Routines.set-waits(root.k, on); } }
+        }
+    }
+}
+
+component Editor inherits Rectangle {
+    in property <length> pad;
+    in property <length> scroll;
+    // The list stands beside the editor, so there is no way back to it here.
+    in property <bool> beside;
+    // With little height, the row with the main action goes to the top, and the numbers are in the list and under Length.
+    in property <bool> low;
+    in property <length> foot;
+    property <bool> column: root.width >= 560px && !root.low;
+    property <length> room: root.width - 2 * root.pad - (root.column ? 196px : 0px);
+
+    category := Text { visible: false; text: @tr("Category"); font-size: Theme.button-size; }
+    view := Flickable {
+        x: Theme.side(0px, self.width, parent.width); y: root.low ? 69px : 0px; height: root.height - 69px;
+        content-y: -root.scroll;
+        content-width: self.width; content-height: rows.preferred-height;
+        rows := VerticalLayout {
+            y: 0; x: Theme.side(root.pad, self.width, parent.width); width: root.room; padding-top: 16px; padding-bottom: 20px + root.foot; spacing: 12px; alignment: start;
+            if !root.beside: TitleBar { title: @tr("Routines"); to: @tr("all routines"); size: 20px; back => { Routines.list(); } }
+            if !root.column && !root.low: Summary { }
+            Flat {
+                VerticalLayout {
+                    padding-left: 16px; padding-right: 16px; padding-top: 12px;
+                    TextBox { value: Routines.name; label: @tr("Name"); placeholder: @tr("Routine name"); size: 17px; edited(text) => { Routines.set-name(text); } }
+                    if root.room >= 330px: Field {
+                        label: @tr("Category"); last: true;
+                        // The word before the choices stays whole, and the choices become smaller.
+                        Segments { yields: true; max-width: root.room - 48px - category.preferred-width; pad: root.room >= 380px ? 14px : 10px; choices: [@tr("Training"), @tr("Work"), @tr("Study")]; current: Routines.category; picked(n) => { Routines.set-category(n); } }
+                    }
+                    if root.room < 330px: Rectangle {
+                        height: 60px;
+                        Segments { fill: true; choices: [@tr("Training"), @tr("Work"), @tr("Study")]; current: Routines.category; picked(n) => { Routines.set-category(n); } }
+                    }
+                }
+            }
+            Rectangle {
+                border-radius: 20px; background: Theme.low;
+                Rectangle { border-radius: 20px; background: Theme.rest.with-alpha(0.15); }
+                Line {
+                    padding: 10px; padding-left: 14px; padding-right: 14px; spacing: 12px;
+                    VerticalLayout {
+                        alignment: center; horizontal-stretch: 1;
+                        Label { text: @tr("Use the treadmill"); color: Theme.ink; font-size: Theme.button-size; }
+                        Label { text: @tr("Set a treadmill speed for each step"); color: Theme.soft; font-size: Theme.note-size; wrap: word-wrap; }
+                    }
+                    VerticalLayout { alignment: center; Toggle { label: @tr("Use the treadmill"); on: Routines.treadmill; switched(on) => { Routines.set-treadmill(on); } } }
+                }
+            }
+            Label { text: @tr("Steps per round"); color: Theme.soft; font-size: Theme.row-size; font-weight: 600; }
+            for step[k] in Routines.steps: StepCard { tight: root.room < 330px; step: step; k: k; only: Routines.steps.length == 1; last: k == Routines.steps.length - 1; }
+            HorizontalLayout { alignment: Theme.rtl ? end : start; Pill { icon: Theme.add-icon; label: @tr("Add step"); clicked => { Routines.add-step(); } } }
+            Label { text: @tr("Duration"); color: Theme.soft; font-size: Theme.row-size; font-weight: 600; }
+            Flat {
+                VerticalLayout {
+                    padding-left: 16px; padding-right: 16px; padding-top: 4px; padding-bottom: 4px;
+                    Field { label: @tr("Rounds"); Stepper { value: Routines.rounds; label: @tr("rounds"); step(n) => { Routines.step-rounds(n); } entered(text) => { Routines.enter-rounds(text); } } }
+                    Field { label: @tr("Total time"); note: @tr("Changes the number of rounds"); Stepper { value: Routines.total-time; label: @tr("total time"); step(n) => { Routines.step-total(n); } entered(text) => { Routines.enter-total(text); } } }
+                    if Routines.message != "": Label { text: Routines.message; color: Theme.focus-word; font-size: Theme.text-size; wrap: word-wrap; }
+                    Field { label: @tr("Get-ready countdown"); note: @tr("10 seconds before the first step"); Toggle { label: @tr("Get-ready countdown"); on: Routines.prepare; switched(on) => { Routines.set-prepare(on); } } }
+                    Field { label: @tr("Skip last rest"); Toggle { label: @tr("Skip last rest"); on: Routines.skips-rest; enabled: Routines.can-skip; switched(on) => { Routines.set-skip(on); } } }
+                    Field { last: true; label: @tr("End with a long rest"); note: @tr("15 minutes"); Toggle { label: @tr("End with a long rest"); on: Routines.long-rest; switched(on) => { Routines.set-long-rest(on); } } }
+                }
+            }
+            Label { text: @tr("During the session"); color: Theme.soft; font-size: Theme.row-size; font-weight: 600; }
+            Flat {
+                VerticalLayout {
+                    padding-top: 4px; padding-bottom: 4px;
+                    AppList { label: @tr("Sound"); choices: Sounds.names; chosen: Routines.sound; picked(n) => { Routines.set-sound(n); } }
+                    AppList { label: @tr("Background"); note: @tr("Picture and sound for the whole routine"); choices: Scenes.own-names; chosen: Routines.scene; picked(n) => { Routines.set-scene(n); } }
+                    if Routines.can-slack: HorizontalLayout {
+                        padding-left: 16px; padding-right: 16px;
+                        Field { last: true; label: @tr("Set my Slack status"); note: Routines.slack-note; Toggle { label: @tr("Set my Slack status"); on: Routines.slack; switched(on) => { Routines.set-slack(on); } } }
+                    }
+                }
+            }
+            FlexboxLayout {
+                flex-direction: Theme.rtl ? row-reverse : row; flex-wrap: wrap; spacing: 10px;
+                if Routines.comes-with-app: Pill { label: @tr("Duplicate"); clicked => { Routines.copy(); } }
+                Pill { label: @tr("Export"); words: @tr("Export routine"); enabled: Routines.can-save; clicked => { if (self.enabled) { Routines.export(); } } }
+                if Routines.comes-with-app && Routines.differs: Pill { label: @tr("Restore original"); clicked => { Routines.restore(); } }
+                if !Routines.comes-with-app: Pill { label: @tr("Delete routine"); clicked => { Routines.delete(); } }
+            }
+        }
+        if root.column: Summary { x: Theme.side(root.width - root.pad - 170px, self.width, parent.width); y: 16px - view.content-y; width: 170px; stands: true; }
+    }
+    // What to do with the routine stays in reach.
+    Rectangle {
+        y: root.low ? 0px : root.height - 69px; height: 69px; background: Theme.page;
+        Rectangle { y: root.low ? 68px : 0px; height: 1px; background: Theme.line; }
+        Line {
+            padding-left: root.pad; padding-right: root.pad; padding-top: 13px; padding-bottom: 12px; spacing: 10px;
+            Pill { label: Routines.changed-by-you ? @tr("Save") : @tr("Saved"); enabled: Routines.changed-by-you && Routines.can-save; clicked => { if (self.enabled) { Routines.save(); } } }
+            Pill { horizontal-stretch: 1; main: true; icon: Routines.changed-by-you ? "" : Theme.play-icon; enabled: Routines.can-save; label: Routines.changed-by-you ? @tr("Save and start") : @tr("Start"); clicked => { if (self.enabled) { Routines.start(); } } }
+        }
+    }
+}
+
+export component RoutinesScreen inherits Rectangle {
+    in property <length> scroll;
+    // The room for a bar that floats over the end of the screen.
+    in property <length> foot;
+    // Whether the window is wide enough for the list and the editor beside each other.
+    // The width of the right half in a window with little height. The bar stands in it, so it covers nothing of the left one.
+    in property <length> half;
+    property <bool> low: root.height < 540px;
+    property <bool> both: root.width >= 620px;
+    property <length> list-width: root.both && root.low ? root.width - root.half : root.both ? clamp(root.width * 0.36, 290px, 340px) : root.width;
+    if root.both || !Routines.editing: List { x: Theme.side(0px, self.width, parent.width); width: root.list-width; height: root.height; foot: root.low && root.both ? 12px : root.foot; pad: 20px; beside: root.both; }
+    if root.both: Rectangle { x: Theme.side(root.list-width, self.width, parent.width); width: 1px; background: Theme.line; }
+    if root.both || Routines.editing: Editor { scroll: root.scroll; x: Theme.side(root.both ? root.list-width : 0px, self.width, parent.width); y: 0; width: root.width - (root.both ? root.list-width : 0px); height: root.height - (root.low ? 0px : root.foot); low: root.low; foot: root.low ? root.foot : 0px; pad: root.both && !root.low ? 26px : 20px; beside: root.both; }
+}

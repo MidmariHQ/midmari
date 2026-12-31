@@ -1,0 +1,177 @@
+import { Theme } from "../theme/theme.slint";
+import { Press, Icon, Card, Label, FitLabel, Line } from "base.slint";
+
+component State inherits Rectangle {
+    in property <bool> hovered; in property <bool> pressed;
+    background: Theme.ink.with-alpha(root.pressed ? 0.16 : root.hovered ? 0.08 : 0);
+}
+
+export component Tile inherits Press {
+    in property <string> text;
+    in property <string> icon;
+    height: 66px; border-radius: 18px;
+    Card {
+        border-radius: 18px;
+        State { border-radius: 18px; hovered: root.hovered; pressed: root.pressed; }
+        Icon { x: (parent.width - 20px) / 2; y: 13px; width: 20px; height: 20px; commands: root.icon; }
+        FitLabel { room: root.width - 10px; x: 0; width: 100%; horizontal-alignment: center; y: 38px; height: 18px; vertical-alignment: center; text: root.text; color: Theme.ink; font-weight: 500; }
+    }
+}
+
+export component IconButton inherits Press {
+    in property <string> icon;
+    in property <bool> lit;
+    width: 48px; height: 48px; border-radius: 16px;
+    Card {
+        border-radius: 16px;
+        State { border-radius: 16px; hovered: root.hovered; pressed: root.pressed; }
+        Icon { width: 20px; height: 20px; commands: root.icon; tint: root.lit ? Theme.focus-word : Theme.ink; }
+    }
+}
+
+// Play and pause in one sign. Each half of the triangle turns into a bar.
+component PlayPause inherits Path {
+    in property <bool> running;
+    in property <color> tint;
+    property <float> t: root.running ? 1 : 0;
+    animate t { duration: Theme.slide; easing: ease-in-out; }
+    viewbox-width: 24; viewbox-height: 24;
+    fill: root.tint;
+    // The halves of the triangle overlap, so no line shows between them.
+    MoveTo { x: 8 - root.t; y: 5; }
+    LineTo { x: 14 - 3.5 * root.t; y: 8.82 - 3.82 * root.t; }
+    LineTo { x: 14 - 3.5 * root.t; y: 15.18 + 3.82 * root.t; }
+    LineTo { x: 8 - root.t; y: 19; }
+    Close { }
+    MoveTo { x: 13.5; y: 8.5 - 3.5 * root.t; }
+    LineTo { x: 19 - 2 * root.t; y: 12 - 7 * root.t; }
+    LineTo { x: 19 - 2 * root.t; y: 12 + 7 * root.t; }
+    LineTo { x: 13.5; y: 15.5 + 3.5 * root.t; }
+    Close { }
+}
+
+export component WideButton inherits Press {
+    // A session runs, so the button pauses.
+    in property <bool> running;
+    in property <color> tint;
+    in property <color> on-tint;
+    border-radius: self.height / 2;
+    background: root.pressed ? root.tint.darker(10%) : root.hovered ? root.tint.brighter(6%) : root.tint;
+    Line {
+        alignment: center; spacing: 10px;
+        VerticalLayout { alignment: center; PlayPause { width: 20px; height: 20px; running: root.running; tint: root.on-tint; } }
+        Label { text: root.label; color: root.on-tint; font-size: Theme.part-size; font-weight: 600; vertical-alignment: center; }
+    }
+}
+
+// A button for an action that everybody knows from its icon, such as a plus. The label is for a screen reader.
+export component RoundPill inherits Press {
+    in property <string> icon;
+    in property <color> tint: Theme.ink;
+    width: 44px; height: 44px; border-radius: 22px;
+    // The circle is smaller than what a finger can press, so that it keeps away from the text in a low row.
+    Rectangle {
+        width: 36px; height: 36px; border-radius: 18px; background: Theme.fill;
+        State { border-radius: 18px; hovered: root.hovered; pressed: root.pressed; }
+    }
+    Icon { width: 20px; height: 20px; commands: root.icon; tint: root.tint; }
+}
+
+// A button of a card or a dialog.
+export component Pill inherits Press {
+    // What a screen reader says, when the label alone is not clear.
+    in property <string> words;
+    accessible-label: root.words != "" ? root.words : root.label;
+    // It stands before the label.
+    in property <string> icon;
+    in property <bool> main;
+    in property <bool> enabled: true;
+    accessible-enabled: root.enabled;
+    height: 44px; border-radius: 22px;
+    property <length> beside: root.icon != "" ? 24px : 0px;
+    min-width: face.preferred-width + root.beside + 36px;
+    opacity: root.enabled ? 1 : 0.45;
+    background: root.main ? Theme.focus : Theme.fill;
+    State { border-radius: 22px; hovered: root.hovered && root.enabled; pressed: root.pressed && root.enabled; }
+    if root.icon != "": Icon {
+        x: Theme.side((root.width - face.width - root.beside) / 2 - 2px, self.width, root.width);
+        width: 20px; height: 20px; commands: root.icon; tint: root.main ? Theme.on-focus : Theme.ink;
+    }
+    face := Label { x: (root.width - self.width + (Theme.rtl ? -root.beside : root.beside)) / 2; text: root.label; color: root.main ? Theme.on-focus : Theme.ink; font-size: Theme.row-size; font-weight: root.main ? 600 : 500; }
+}
+
+// A press by accident does nothing here: the button acts after a second, and shows how much of it is over.
+export component HoldButton inherits Press {
+    in property <string> icon;
+    callback held;
+    // Space held down counts like a finger.
+    property <bool> down: root.pressed || root.key-down;
+    property <bool> over;
+    changed down => { root.over = false; }
+    property <float> part: root.down ? 1 : 0;
+    animate part { duration: root.down ? 1s : 150ms; }
+    height: 66px; border-radius: 18px;
+    // A screen reader needs two taps for an action, so that is no accident.
+    accessible-action-default => { root.held(); }
+    Timer { interval: 1s; running: root.down && !root.over; triggered => { root.over = true; root.held(); } }
+    Card {
+        border-radius: 18px; clip: true;
+        Rectangle { x: Theme.side(0px, self.width, parent.width); width: parent.width * root.part; background: Theme.focus.with-alpha(0.34); }
+        Icon { x: (parent.width - 20px) / 2; y: 13px; width: 20px; height: 20px; commands: root.icon; }
+        FitLabel { room: root.width - 20px; size: 14px; x: 0; width: 100%; horizontal-alignment: center; y: 38px; height: 18px; vertical-alignment: center; text: root.label; color: Theme.ink; font-weight: 600; }
+    }
+}
+
+// Slower and faster, beside the lap track. The button is larger than its circle, so a finger hits it.
+export component SpeedButton inherits Press {
+    in property <string> icon;
+    // The speed cannot go further.
+    in property <bool> at-end;
+    callback step;
+    property <bool> held;
+    border-radius: self.width / 2;
+    accessible-enabled: !root.at-end;
+    clicked => { if (!root.held) { root.step(); } }
+    changed pressed => { root.held = false; }
+    Timer {
+        interval: root.held ? 120ms : 450ms; running: root.pressed;
+        triggered => { root.held = true; root.step(); }
+    }
+    Card {
+        width: parent.width * 0.75; height: self.width; border-radius: self.width / 2;
+        opacity: root.at-end ? 0.45 : 1;
+        State { border-radius: self.width / 2; hovered: root.hovered && !root.at-end; pressed: root.pressed && !root.at-end; }
+        Icon { width: parent.width * 0.5; height: self.width; commands: root.icon; }
+    }
+}
+
+// Start and Pause in the mini window.
+export component RoundButton inherits Press {
+    // A session runs, so the button pauses.
+    in property <bool> running;
+    in property <color> tint;
+    in property <color> on-tint;
+    width: 44px; height: 44px; border-radius: 22px;
+    background: root.pressed ? root.tint.darker(10%) : root.hovered ? root.tint.brighter(6%) : root.tint;
+    PlayPause { width: 20px; height: 20px; running: root.running; tint: root.on-tint; }
+}
+
+// Start and Pause in portrait: raised over the middle of the bar.
+export component HexButton inherits Press {
+    // A session runs, so the button pauses.
+    in property <bool> running;
+    in property <color> tint;
+    in property <color> on-tint;
+    // For a low bar, which has no room for the word.
+    in property <bool> small;
+    width: root.small ? 60px : 92px; height: root.small ? 64px : 98px; border-radius: 14px;
+    Path {
+        x: root.small ? 0px : 10px; y: 0; width: root.small ? 60px : 72px; height: root.small ? 64px : 76px; viewbox-width: 72; viewbox-height: 76;
+        fill: root.pressed ? root.tint.darker(10%) : root.hovered ? root.tint.brighter(6%) : root.tint;
+        commands: "M31.59 3.16A9 9 0 0 1 40.41 3.16L64.41 16.66A9 9 0 0 1 69 24.5L69 51.5A9 9 0 0 1 64.41 59.34L40.41 72.84A9 9 0 0 1 31.59 72.84L7.59 59.34A9 9 0 0 1 3 51.5L3 24.5A9 9 0 0 1 7.59 16.66Z";
+    }
+    PlayPause { x: (root.width - 28px) / 2; y: root.small ? 18px : 24px; width: 28px; height: 28px; running: root.running; tint: root.on-tint; }
+    // A long word stays away from the names beside it. The width is fixed, because on Android a label that follows its text
+    // keeps the width of the word before.
+    if !root.small: FitLabel { room: 76px; x: 0; width: 100%; horizontal-alignment: center; y: 78px; height: 18px; vertical-alignment: center; text: root.label; color: Theme.ink; font-weight: 600; }
+}

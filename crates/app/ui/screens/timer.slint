@@ -1,0 +1,642 @@
+import { SceneBook } from "scenes.slint";
+import { Theme, Role } from "../theme/theme.slint";
+import { Ring, ArcData } from "../components/ring.slint";
+import { Digits } from "../components/digits.slint";
+import { Card, Label, Line, Keys } from "../components/base.slint";
+import { Tile, Pill, IconButton, WideButton, RoundButton, HexButton, SpeedButton, HoldButton } from "../components/buttons.slint";
+import { Chip, ChipData } from "../components/chip.slint";
+import { NavBar } from "../components/navigation.slint";
+import { Hexa, Pose } from "../components/hexa.slint";
+import { Summary, GoalNote, TaskNote } from "../components/summary.slint";
+import { Notice, Notices, NoticeCard } from "../components/notice.slint";
+import { Toast } from "../components/toast.slint";
+import { DayScreen, MyDay } from "day.slint";
+import { StatsScreen, Stats } from "stats.slint";
+import { RoutinesScreen, Routines } from "routines.slint";
+import { WelcomeScreen } from "welcome.slint";
+import { SettingsPanel, SettingsScreen } from "settings.slint";
+import { Dialog } from "../components/dialog.slint";
+import { MillBook } from "../components/mills.slint";
+import { MillChooser } from "treadmills.slint";
+import { ControlTheme } from "../controls/form.slint";
+import { Track } from "../components/track.slint";
+import { Backdrop, Scenes, SceneLook, Place } from "../components/scene.slint";
+
+// The session, something that it runs into, free time after it, or anything else of the day.
+export enum Blocks { other, session, clash, gap }
+
+export struct DayBlock { top: float, size: float, text: string, note: string, kind: Blocks,
+    // The share of the block before the first meeting that the session runs into.
+    free: float }
+
+// A full hour of Today, from 0 to 1.
+export struct HourMark { at: float, text: string }
+
+component Glow inherits Rectangle {
+    in property <color> tint;
+    in property <color> outer;
+    in property <float> level;
+    property <float> shown: root.level;
+    animate shown { duration: Theme.fade; }
+    background: @radial-gradient(circle root.width / 2, root.tint.with-alpha((Theme.light ? 0.4 : 0.25) * root.shown) 0%, root.outer.with-alpha((Theme.light ? 0.18 : 0.15) * root.shown) 55%, root.outer.with-alpha(0) 100%);
+}
+
+export component TimerWindow inherits Window {
+    in property <string> routine;
+    in property <[string]> routines;
+    in property <string> routine-info;
+    in property <[ChipData]> chips;
+    in property <string> step;
+    in property <string> m1: "0"; in property <string> m2: "0"; in property <string> s1: "0"; in property <string> s2: "0";
+    in property <int> roll-count; in property <float> rolled: 1;
+    in property <string> line1; in property <string> ends;
+    // The line over the lap track, in parts.
+    in property <string> next;
+    // A short message in the place of the next step.
+    in property <string> note;
+    in property <string> action;
+    in property <Role> role: Role.focus;
+    in property <bool> ready; in property <bool> running; in property <bool> paused; in property <bool> waiting; in property <bool> finished;
+    in property <[ArcData]> arcs;
+    in property <[string]> waves;
+    in property <float> dot; in property <float> dot-from;
+    /// A dot for each round. Without dots, the words say the round.
+    in property <int> dots; in property <int> round;
+    in property <int> intro-count; in property <int> burst-count; in property <int> pulse-count;
+    in property <float> breath: 1;
+    in property <bool> walk;
+    in property <string> lap-focus; in property <string> lap-rest;
+    in property <string> lap-marks;
+    in property <string> lap-meters;
+    in property <string> speed;
+    in property <bool> slowest; in property <bool> fastest;
+    in property <float> phase;
+    in property <[DayBlock]> day;
+    in property <[HourMark]> hours;
+    in property <float> now;
+    in property <string> warning;
+    in-out property <bool> keep-awake: true;
+    // What the system supports.
+    in property <bool> can-keep-awake: true;
+    // Shows a menu that makes the time run faster.
+    in property <bool> testing;
+    in property <SceneLook> view;
+    // Your choice, for every step. It starts with the scene that the routine gives to the step.
+    in-out property <int> look;
+    out property <bool> scene: root.view.place != Place.glow && !root.mini;
+    out property <length> ring-size: ring.width;
+
+    // 0 for the timer, 1 for My day, 2 for Routines, 3 for Stats.
+    in property <int> screen;
+    // The welcome screen covers every other one until a person starts or skips it.
+    in property <bool> welcome;
+    property <bool> greets: root.welcome && !root.mini;
+    // The mini window and the full screen show the timer only.
+    out property <bool> home: root.screen == 0 || root.mini || root.full;
+    callback visit(int);
+    // Where a screen starts to show, for the checks.
+    in property <length> scroll;
+    // A message with an action.
+    in property <string> toast; in property <string> toast-word;
+    callback undo;
+
+    // The finished session is in the history, so it can get a note.
+    in property <bool> kept;
+    in property <GoalNote> goal; in property <TaskNote> task; in property <string> session-note;
+    callback set-session-note(string); callback finish-task(bool);
+
+    // The notice before the belt starts, a problem with the treadmill, or a meeting that starts soon.
+    in property <Notice> notice;
+    // The scene stands still while the computer runs on its battery.
+    in property <bool> saves-battery;
+    callback answer-notice(int);
+    // The session cannot start or go on, because nobody knows whether the belt is still.
+    in property <bool> blocked;
+    callback use-sample;
+
+    // Against a touch by accident beside a treadmill. A locked screen takes two things: a pause, which stops the belt, and
+    // the long press that ends the lock. It holds only while the session is what a person looks at.
+    in-out property <bool> locked;
+    property <bool> can-lock: root.live && root.screen == 0 && root.low && !SettingsPanel.open && !root.asks && !root.picks;
+    changed can-lock => { if (!root.can-lock) { root.locked = false; } }
+    changed locked => { if (!SettingsPanel.open) { keys.focus(); } }
+
+    callback main-action; callback skip; callback back; callback add-minute; callback stop; callback change-speed(int);
+    callback pick-routine(int); callback pick-speed(int); callback pick-size(int); callback go-to(int);
+    // Opens this window, and brings the app to the front.
+    callback open;
+    callback open-settings;
+    callback leave-app;
+    callback open-about;
+    callback quit;
+    // The shortcut that works in every app.
+    callback keys-pressed;
+    // Another thread has something for the app.
+    callback news;
+    // After the finish: a rest of 5 minutes, or back to the start.
+    callback take-rest; callback close-finish;
+    // A question that cannot wait. It has no title when it is closed.
+    in property <string> ask-title;
+    in property <string> ask-text;
+    in property <[string]> ask-answers;
+    // The number of the answer, or -1 for Escape.
+    callback answer(int);
+    // One of the choices that the settings show too.
+    callback choice-changed;
+    callback switch-theme;
+    // Shows today beside the ring in a large landscape window.
+    in-out property <bool> today;
+    changed today => { root.choice-changed(); }
+    property <bool> light: Theme.light;
+    property <bool> less-motion: Theme.less-motion;
+    changed keep-awake => { root.choice-changed(); }
+    changed look => { root.choice-changed(); }
+    changed less-motion => { root.choice-changed(); }
+
+    title: "Midmari";
+    icon: @image-url("../../../../assets/icon.svg");
+    default-font-family: Theme.font;
+    preferred-width: 420px; preferred-height: 760px;
+    min-width: 300px; min-height: 104px;
+    background: Theme.page;
+    always-on-top: root.mini;
+
+    // What the system draws over the edges of the window, such as the clock of a phone. Pictures go under it, and nothing else.
+    in property <length> safe-top: root.safe-area-insets.top;
+    in property <length> safe-bottom: root.safe-area-insets.bottom;
+    in property <length> safe-left: root.safe-area-insets.left;
+    in property <length> safe-right: root.safe-area-insets.right;
+    // The same two where a line of text starts and where it ends.
+    property <length> safe-start: Theme.rtl ? root.safe-right : root.safe-left;
+    property <length> safe-end: Theme.rtl ? root.safe-left : root.safe-right;
+    in property <bool> has-menu: true;
+
+    out property <bool> mini: root.height < 200px;
+    // The menu or F11 opens this view. iOS calls every window full screen.
+    property <bool> full: root.full-screen && !root.mini && SettingsPanel.desktop;
+    property <bool> landscape: root.width > root.height;
+    // The shapes of the window: `short` puts the controls beside the ring, `tall` puts today under it.
+    property <bool> short: root.landscape && root.height <= 540px && !root.mini;
+    property <bool> wide: root.landscape && root.width >= 820px && !root.short && !root.mini && !root.full;
+    property <bool> tall: !root.landscape && root.width >= 640px && root.height >= 900px && !root.full;
+    property <bool> portrait: !root.landscape && !root.mini && !root.full;
+    property <bool> roomy: root.landscape && !root.short && !root.mini && !root.full;
+    // One bar floats at the bottom of every screen, with the main button in its middle.
+    property <bool> low: !root.mini && !root.full;
+    property <length> edge: root.roomy ? 14px : root.short || root.width < 380px ? 8px : 12px;
+    property <length> bar-h: root.short ? 56px : 80px;
+    property <length> bar-top: root.height - root.bar-h - root.edge - root.safe-bottom;
+    // What the bar takes at the bottom, with the room over it.
+    property <length> foot: root.bar-h + root.edge + root.safe-bottom + (root.live && !root.short ? 34px : root.edge);
+    // On every screen of a short window, the right half is the column of the bar, so the left half is free down to its end.
+    property <length> half: root.short ? root.side-w + 40px : 0px;
+    property <bool> live: root.running || root.paused || root.waiting;
+    property <color> step-color: Theme.of(root.role);
+    property <color> step-word: Theme.word-of(root.role);
+    property <color> on-step: Theme.on(root.role);
+    animate step-color, step-word { duration: Theme.fade; }
+    property <string> padlock: "M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M9 10h6V8a3 3 0 0 0-6 0z";
+
+    property <length> left: (root.mini ? 12px : root.roomy ? 28px : 20px) + root.safe-start;
+    // How far today came in from the side, from 0 to 1.
+    property <float> beside: root.today ? 1 : 0;
+    animate beside { duration: Theme.slide; easing: ease-out; }
+    property <length> right: (root.wide ? 28px + 336px * root.beside : root.roomy ? 28px : root.mini ? 0px : 20px) + root.safe-end;
+    property <length> side-w: (root.width - root.left - root.safe-end - 20px - 34px) / 2.05;
+    // The column of the controls: beside the ring when the window is short, or under it.
+    property <length> col-from: root.short ? root.width - 20px - root.safe-end - root.side-w : root.left;
+    property <length> col-x: Theme.side(root.col-from, root.col-w, root.width);
+    property <length> col-w: root.short ? root.side-w : root.width - root.left - root.right;
+    property <length> top: (root.roomy || root.tall ? 24px : 16px) + root.safe-top;
+
+    // Without today beside the ring, a line under it says that the session would run into a meeting.
+    property <bool> runs-into: root.warning != "" && !root.live && !root.tall && root.beside == 0;
+    property <bool> summed: root.finished && root.kept && !root.full && !root.mini;
+    // With little height, the goal and the task leave the room to the ring and the title. With a little more, the task
+    // takes the place of the goal.
+    property <bool> roomy-end: root.height >= (root.short ? 372px : 640px);
+    property <bool> task-fits: root.task.name != "" && root.roomy-end;
+    property <bool> goal-fits: root.goal.title != "" && root.roomy-end && (root.task.name == "" || root.height >= (root.tall ? 980px : root.portrait ? 700px : 800px));
+    property <length> summary: root.summed ? 56px + (root.goal-fits ? 70px : 0px) + (root.task-fits ? 70px : 0px) : 0px;
+    // In a short window the summary can take the place of the line under it.
+    property <bool> squeezed: root.short && root.summed && (root.summary > 100px || root.height < 346px);
+    property <length> controls-h: (root.low ? 119px + (root.tall ? 0px : 20px) : 175px) + (root.short ? 0px : root.summary);
+    property <length> below: root.safe-bottom + (root.low ? 80px + root.edge + (root.tall ? 262px : 0px) : 60px);
+    // The chips stand in the line of the title when it has room for them, so the ring keeps its size.
+    property <float> lifted: root.roomy && root.width - 56px - (root.wide && root.today ? 336px : 0px) >= 680px ? 1 : 0;
+    animate lifted { duration: Theme.slide; easing: ease-out; }
+    property <length> ax: root.mini ? root.left : Theme.side(root.left, root.aw, root.width);
+    property <length> ay: root.mini ? 12px : root.short ? 16px + root.safe-top : root.full ? root.height * 4% + root.safe-top : root.top + 48px + 10px + 48px * (root.finished ? 0 : 1 - root.lifted);
+    property <length> aw: root.mini ? 80px : root.short ? root.col-from - root.left - 34px : root.col-w;
+    property <length> ah: root.mini ? root.height - 24px : root.short ? root.height - 32px - root.safe-top - root.safe-bottom : root.height - root.ay - root.below - root.controls-h - 10px;
+    property <length> middle: root.ax + root.aw / 2;
+    // Beside today, the bar stands under the ring. In a short window it stands under the controls, on every screen.
+    property <length> bar-middle: root.short ? root.col-x + root.col-w / 2 : root.home ? root.middle : root.width / 2;
+    property <length> controls-y: root.short ? (root.full ? (root.height - 175px) / 2 : root.bar-top - (root.finished ? 100px : 111px)) : root.height - root.below - root.controls-h + root.summary;
+    property <length> tiles-w: min(root.col-w, 400px);
+    property <length> tiles-x: root.col-x + (root.col-w - root.tiles-w) / 2;
+
+    // Without a menu bar of the system, the window holds this one.
+    ControlTheme { }
+    MenuBar {
+        visible: root.has-menu || root.testing;
+        Menu { title: @tr("Routine");
+            for name[k] in root.routines: MenuItem { title: name; checkable: true; checked: name == root.routine; activated => { root.pick-routine(k); } }
+        }
+        Menu { title: @tr("Size");
+            MenuItem { title: @tr("Portrait, small"); activated => { root.full-screen = false; root.pick-size(0); } }
+            MenuItem { title: @tr("Portrait, tall"); activated => { root.full-screen = false; root.pick-size(3); } }
+            MenuItem { title: @tr("Landscape, compact"); activated => { root.full-screen = false; root.pick-size(4); } }
+            MenuItem { title: @tr("Landscape, large"); activated => { root.full-screen = false; root.pick-size(1); } }
+            MenuItem { title: @tr("Mini window"); activated => { root.full-screen = false; root.pick-size(2); } }
+            MenuItem { title: @tr("Full screen"); activated => { root.full-screen = !root.full-screen; } }
+        }
+        Menu { title: @tr("Scene");
+            for name[i] in Scenes.names: MenuItem { title: name; checkable: true; checked: root.look == i; activated => { root.look = i; } }
+        }
+        Menu { title: @tr("Appearance");
+            if root.can-keep-awake: MenuItem { title: @tr("Keep the screen awake"); checkable: true; checked: root.keep-awake; activated => { root.keep-awake = !root.keep-awake; } }
+            MenuItem { title: @tr("Light mode"); checkable: true; checked: Theme.light; activated => { root.switch-theme(); } }
+            MenuItem { title: @tr("Reduce motion"); checkable: true; checked: Theme.less-motion; activated => { Theme.less-motion = !Theme.less-motion; } }
+            MenuItem { role: preferences; title: @tr("Settings"); activated => { root.open-settings(); } }
+            MenuItem { role: about; title: @tr("About Midmari"); activated => { root.open-about(); } }
+            // macOS shows these in its menu of the app, and does their work. Another system leaves them out.
+            MenuItem { role: services; title: @tr("Services"); }
+            MenuItem { role: hide; title: @tr("Hide Midmari"); }
+            MenuItem { role: hide-others; title: @tr("Hide others"); }
+            MenuItem { role: show-all; title: @tr("Show all"); }
+            MenuItem { role: MenuItemRole.quit; title: @tr("Quit Midmari"); activated => { root.quit(); } }
+        }
+        if root.testing: Menu { title: "Test";
+            MenuItem { title: "Sample treadmill"; activated => { root.use-sample(); } }
+            MenuItem { title: "Real time"; activated => { root.pick-speed(1); } }
+            MenuItem { title: "10 times"; activated => { root.pick-speed(10); } }
+            MenuItem { title: "60 times"; activated => { root.pick-speed(60); } }
+            MenuItem { title: "Go to the next change"; activated => { root.go-to(0); } }
+            MenuItem { title: "Go to the finish"; activated => { root.go-to(1); } }
+        }
+    }
+
+    forward-focus: keys;
+    // When Stop or the finish removes the control that has the focus, the keys go back to the window.
+    changed live => { if (!SettingsPanel.open) { keys.focus(); } }
+    property <bool> asks: root.ask-title != "" && !root.mini;
+    // The question for a treadmill.
+    property <bool> picks: MillBook.picks && !root.mini;
+    changed picks => { if (!root.picks && !SettingsPanel.open) { keys.focus(); } }
+    changed asks => { if (!root.asks && !SettingsPanel.open) { keys.focus(); } }
+    // How far the settings came in from the side, from 0 to 1.
+    // On a locked screen the button only pauses, because a start can move the belt.
+    property <bool> offers-main: (root.home || root.live) && (!root.locked || root.running);
+    // How far the button is out of the bar.
+    property <float> raised: root.offers-main ? 1 : 0;
+    animate raised { duration: Theme.slide; easing: ease-in-out; }
+    property <float> drawer: SettingsPanel.open ? 1 : 0;
+    animate drawer { duration: Theme.slide; easing: ease-out; }
+    // In a narrow window the settings cover everything, because the rest beside them shows nothing useful.
+    property <length> drawer-w: root.width < 520px ? root.width : 420px + root.safe-end;
+    property <bool> settings-open: SettingsPanel.open;
+    changed settings-open => { if (!self.settings-open) { keys.focus(); } }
+    // The mini window has no room for them.
+    changed mini => { if (root.mini && SettingsPanel.open) { SettingsPanel.leave(); } }
+
+    keys := FocusScope {
+        focus-on-tab-navigation: false;
+        key-pressed(e) => {
+            if (root.locked) {
+                if (e.text == Key.Tab || e.text == Key.Backtab) { return reject; }
+                if (e.text == " " && root.running) { root.main-action(); }
+                return accept;
+            }
+            if (e.text == "," && e.modifiers.control) { root.open-settings(); return accept; }
+            // It goes back, as the arrow at the top does.
+            if (Keys.goes-back(e.text) && !root.home && !root.greets) {
+                if (root.screen == 1 && MyDay.detail > 0) { MyDay.close(); return accept; }
+                if (root.screen == 2 && Routines.editing) { Routines.list(); return accept; }
+                if (root.screen == 3 && Stats.detail > 0) { Stats.leave(); return accept; }
+                root.visit(0);
+                return accept;
+            }
+            if (e.text == Key.F11 && SettingsPanel.desktop && !root.greets) { root.full-screen = !root.full-screen; return accept; }
+            // Nothing is behind this screen, and without an answer here Android ends the app and its session.
+            if (e.text == Key.Back) { root.leave-app(); return accept; }
+            if (!root.home || root.greets) { return reject; }
+            if (e.text == " ") { root.main-action(); return accept; }
+            if (e.text == Key.RightArrow) { root.skip(); return accept; }
+            if (e.text == Key.LeftArrow) { root.back(); return accept; }
+            if (e.text == Key.UpArrow && root.walk) { root.change-speed(1); return accept; }
+            if (e.text == Key.DownArrow && root.walk) { root.change-speed(-1); return accept; }
+            if (e.text == Key.Escape) { root.full-screen = false; return accept; }
+            reject
+        }
+
+        // An invisible part is not drawn, and does not draw the window again.
+        Rectangle { visible: root.home && !root.greets;
+        if !root.mini: Backdrop {
+            width: 100%; height: 100%;
+            look: root.view;
+            stage: { right: Theme.rtl ? root.width : root.wide ? root.width - 336px * root.beside : root.short ? root.middle + ring.width * 0.52 : root.width, cx: root.middle, cy: ring.y + ring.height / 2, ring: ring.width, calm: min(root.height, ring.y + ring.height), veil-top: root.full ? 0px : root.top + 100px, beside: root.short };
+            // The page of a scene has a moving preview of its own, and two at once cost too much.
+            moving: root.live && !Theme.less-motion && !root.saves-battery && !(SettingsPanel.open && SceneBook.page == 2); phase: root.phase;
+        }
+        for f in [true, false]: Glow {
+            width: ring.width * 2.7; height: self.width;
+            x: root.middle - self.width / 2;
+            y: root.ay + root.ah / 2 - self.height / 2;
+            tint: f ? (Theme.light ? #ffb08a : #ff7a3d) : (Theme.light ? #8fdce8 : #2fc6e0);
+            outer: f ? (Theme.light ? #ffcdb8 : #c44070) : (Theme.light ? #bfeaf0 : #4a5fd0);
+            level: f == (root.role == Role.rest) ? 0 : root.ready || root.paused || root.waiting ? 0.35 : root.scene ? 0.6 : 1;
+            opacity: root.breath;
+        }
+
+        ring := Ring {
+            width: min(root.aw, root.ah); height: self.width;
+            x: root.middle - self.width / 2;
+            y: root.ay + (root.ah - self.height) / 2;
+            arcs: root.arcs; waves: root.waves; dot: root.dot; dot-from: root.dot-from; dot-role: root.role;
+            running: root.running; paused: root.paused || root.waiting; finished: root.finished;
+            intro-count: root.intro-count; burst-count: root.burst-count;
+        }
+
+        if !root.mini: VerticalLayout {
+            width: ring.width * 0.84;
+            x: ring.x + (ring.width - self.width) / 2;
+            y: ring.y + (ring.height - self.preferred-height) / 2;
+            height: self.preferred-height;
+            if root.finished && !root.full: HorizontalLayout { alignment: center; Hexa { width: ring.width * 0.3; pose: Pose.cheers; } }
+            Digits { m1: root.m1; m2: root.m2; s1: root.s1; s2: root.s2; roll-count: root.roll-count; rolled: root.rolled; size: ring.width * (root.walk ? 0.19 : root.finished && !root.full ? 0.17 : 0.224); pulse-count: root.pulse-count; }
+            Label { text: root.step; accessible-role: text; accessible-label: root.step; color: root.step-word; font-weight: 600; font-size: max(Theme.text-size, ring.width * 0.062); horizontal-alignment: center; }
+            Label { text: root.ends == "" ? root.line1 : root.line1 + (ring.width < 230px ? "\n" : "    ") + root.ends; color: Theme.soft; font-size: max(Theme.note-size, ring.width * 0.041); horizontal-alignment: center; }
+            if root.walk: HorizontalLayout {
+                property <length> button: clamp(ring.width * 0.14, 48px, 80px);
+                property <bool> buttons: root.live && !root.locked && ring.width >= 280px;
+                alignment: center; padding-top: ring.width * 0.012;
+                if buttons: SpeedButton { width: button; height: button; label: @tr("Slower, {}", root.speed); at-end: root.slowest; icon: "M5 10.8h14v2.4H5z"; step => { root.change-speed(-1); } }
+                VerticalLayout { alignment: center; Track { width: ring.width * 0.43; height: self.width / 2.12; dial: ring.width; marks: root.lap-marks; focus-part: root.lap-focus; rest-part: root.lap-rest; meters: root.lap-meters; } }
+                if buttons: SpeedButton { width: button; height: button; label: @tr("Faster, {}", root.speed); at-end: root.fastest; icon: "M10.8 5h2.4v5.8H19v2.4h-5.800V19h-2.400v-5.800H5v-2.400h5.800z"; step => { root.change-speed(1); } }
+            }
+            if root.dots > 0: HorizontalLayout {
+                property <length> dot: min(ring.width * 0.02, ring.width * 0.46 / root.dots);
+                alignment: center; spacing: dot * 0.8; padding-top: ring.width * 0.024;
+                for k in root.dots: Rectangle {
+                    width: dot; height: self.width; border-radius: self.width / 2;
+                    background: k < root.round ? root.step-color : Theme.line;
+                }
+            }
+        }
+
+        // header: in the middle in portrait, at the left in landscape
+        if !root.mini && !root.full: Rectangle {
+            cache-rendering-hint: true;
+            x: root.col-x; y: root.top; height: 48px; width: root.col-w;
+            Label { x: Theme.side(root.portrait ? 56px : 0px, self.width, parent.width); width: parent.width - (root.portrait ? 112px : root.lifted > 0 ? parent.width / 2 + (root.col-w >= 960px ? 270px : 170px) : root.wide ? 166px : 110px); y: 1px; text: root.routine; color: Theme.ink; font-family: Theme.title-font; font-size: Theme.part-size; font-weight: 600; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
+            Label { x: Theme.side(root.portrait ? 56px : 0px, self.width, parent.width); width: parent.width - (root.portrait ? 112px : root.lifted > 0 ? parent.width / 2 + (root.col-w >= 960px ? 270px : 170px) : root.wide ? 166px : 110px); y: 26px; text: root.routine-info; color: Theme.soft; font-size: Theme.text-size; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
+            // While a session goes on, the lock takes the place of the theme, which the settings hold too.
+            if root.live && !root.locked: IconButton {
+                x: Theme.side(root.portrait ? 0px : parent.width - (root.wide ? 160px : 104px), self.width, parent.width); y: 0;
+                label: @tr("Lock screen"); icon: root.padlock;
+                clicked => { root.locked = true; }
+            }
+            if !root.live: IconButton {
+                x: Theme.side(root.portrait ? 0px : parent.width - (root.wide ? 160px : 104px), self.width, parent.width); y: 0;
+                // The picture is the theme that a click brings.
+                label: Theme.light ? @tr("Switch to dark mode") : @tr("Switch to light mode");
+                icon: Theme.light ? "M20.500 14.500A9 9 0 1 1 9.500 3.500a7 7 0 0 0 11 11z" : "M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z M11 1.500h2v3h-2z M11 19.500h2v3h-2z M1.500 11h3v2h-3z M19.500 11h3v2h-3z";
+                clicked => { root.switch-theme(); }
+            }
+            if root.wide && !root.locked: IconButton {
+                x: Theme.side(parent.width - 104px, self.width, parent.width); y: 0; label: (root.today ? @tr("Hide today") : @tr("Show today")) + (root.warning != "" ? ", " + root.warning : "");
+                icon: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M5 6v12h9V6z M16 6v12h3V6z";
+                clicked => { root.today = !root.today; }
+                // The session runs into a meeting, and the panel that says so is closed.
+                if root.warning != "" && !root.today: Rectangle { x: Theme.side(34px, self.width, parent.width); y: 6px; width: 8px; height: 8px; border-radius: 4px; background: Theme.prepare; }
+            }
+            if !root.locked: IconButton {
+                x: Theme.side(parent.width - 48px, self.width, parent.width); y: 0; label: @tr("Settings");
+                icon: "M4 7h9.2a3 3 0 0 1 5.6 0H20v2h-1.2a3 3 0 0 1-5.6 0H4z M4 15h1.2a3 3 0 0 1 5.6 0H20v2h-9.2a3 3 0 0 1-5.6 0H4z";
+                clicked => { root.open-settings(); }
+            }
+        }
+        if !root.mini && !root.full && !root.finished && !(root.short && root.top + 100px > root.controls-y): Line {
+            cache-rendering-hint: true;
+            property <int> most: root.tall || (root.roomy && (root.lifted == 0 || root.col-w >= 960px)) ? 4 : root.short && root.col-w < 280px ? 1 : 2;
+            x: root.col-x; y: root.top + (root.short ? 56px : 62px - 55px * root.lifted); width: root.col-w; height: 34px; spacing: 8px;
+            alignment: root.short ? start : center;
+            for chip[k] in root.chips: Rectangle {
+                width: k < most ? c.preferred-width : 0px; visible: k < most;
+                c := Chip { data: chip; width: self.preferred-width; }
+            }
+            if root.chips.length > most: Card {
+                height: 34px; width: more.preferred-width + 24px; border-radius: 12px;
+                more := Label { text: "+" + (root.chips.length - most); color: Theme.ink; font-size: Theme.text-size; font-weight: 500; }
+            }
+        }
+
+        // controls: first the next step or the wide button, then four equal tiles
+        if !root.mini && !root.low: WideButton {
+            width: min(300px, root.col-w); height: 64px;
+            x: root.col-x + (root.col-w - self.width) / 2; y: root.controls-y;
+            label: root.action; opacity: root.blocked ? 0.45 : 1; running: root.running; tint: root.step-color; on-tint: root.on-step;
+            clicked => { root.main-action(); }
+        }
+        // The words stand on their own ground, because a scene goes on behind them.
+        if !root.mini && !root.squeezed && words.text != "": Rectangle {
+            width: min(root.col-w, words.preferred-width + 24px); height: words.height + 6px;
+            x: root.col-x + (root.col-w - self.width) / 2; y: words.y - 3px;
+            border-radius: 12px; background: Theme.veil.with-alpha(0.72);
+        }
+        words := Label {
+            visible: !root.mini && !root.squeezed;
+            x: root.col-x + 12px; y: root.controls-y + (root.low ? 0px : 154px); width: root.col-w - 24px;
+            text: root.toast != "" ? "" : root.note != "" ? root.note : root.runs-into ? root.warning : root.next; color: Theme.soft; font-size: Theme.row-size; horizontal-alignment: center; overflow: elide;
+            // The end of a session and the warning have a longer line, and room for two rows.
+            height: min(40px, self.preferred-height); wrap: root.finished || root.runs-into ? word-wrap : no-wrap;
+        }
+        if root.locked: HoldButton {
+            x: root.tiles-x; width: root.tiles-w; y: root.controls-y + 33px;
+            label: @tr("Hold to unlock"); icon: root.padlock;
+            held => { root.locked = false; }
+        }
+        if !root.mini && root.live && !root.locked: Rectangle {
+            cache-rendering-hint: true;
+            property <length> one: (self.width - 30px) / 4;
+            x: root.tiles-x; width: root.tiles-w; height: 66px;
+            y: root.controls-y + (root.low ? 33px : 76px);
+            Tile { x: 0; width: parent.one; text: @tr("Back"); label: @tr("Previous step"); icon: "M6 5h2.5v14H6z M20 5v14L9.5 12z"; clicked => { root.back(); } }
+            Tile { x: parent.one + 10px; width: parent.one; text: @tr("Skip"); label: @tr("Skip step"); icon: "M15.5 5H18v14h-2.5z M4 5l10.5 7L4 19z"; clicked => { root.skip(); } }
+            Tile { x: 2 * (parent.one + 10px); width: parent.one; text: @tr("1 minute"); label: @tr("Add 1 minute"); icon: Theme.add-icon; clicked => { root.add-minute(); } }
+            Tile { x: 3 * (parent.one + 10px); width: parent.one; text: @tr("Stop"); label: @tr("Stop"); icon: "M9 7h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"; clicked => { root.stop(); } }
+        }
+
+        if !root.mini && !root.full && root.finished: Line {
+            x: root.col-x; width: root.col-w; height: 44px;
+            y: root.controls-y + (root.low ? 44px : 88px);
+            alignment: center; spacing: 10px;
+            Pill { label: @tr("Rest 5 min"); clicked => { root.take-rest(); } }
+            Pill { label: @tr("Done"); clicked => { root.close-finish(); } }
+        }
+
+        if root.summed: Summary {
+            x: root.tiles-x; width: root.tiles-w; height: root.summary; y: root.controls-y - root.summary + (root.squeezed ? 34px : -10px);
+            goal: root.goal-fits ? root.goal : { }; task: root.task-fits ? root.task : { }; note: root.session-note;
+            finish-task(done) => { root.finish-task(done); }
+            set-note(text) => { root.set-session-note(text); }
+        }
+
+        // mini window
+        if root.mini: Rectangle {
+            x: 104px; width: 80px; height: 56px; y: (root.height - self.height) / 2;
+            Label { x: 0; y: 0; text: root.m1 + root.m2 + ":" + root.s1 + root.s2; color: Theme.ink; font-size: Theme.number-size; font-weight: 700; }
+            Label { x: 0; y: 34px; width: 80px; text: root.step; color: root.step-word; font-size: Theme.text-size; font-weight: 600; overflow: elide; }
+        }
+        if root.mini: RoundButton {
+            x: root.width - 106px; y: (root.height - 44px) / 2; label: root.action; tint: root.step-color; on-tint: root.on-step;
+            running: root.running; clicked => { root.main-action(); }
+        }
+        if root.mini && root.live: IconButton {
+            x: root.width - 54px; y: (root.height - 44px) / 2; width: 44px; height: 44px; label: @tr("Skip step");
+            icon: "M15.5 5H18v14h-2.5z M4 5l10.5 7L4 19z"; clicked => { root.skip(); }
+        }
+
+        // today: a side panel that runs down beside the ring, or a card that runs across under it
+        if (root.wide && root.beside > 0) || root.tall: Card {
+            cache-rendering-hint: true;
+            property <length> inset: root.wide ? 24px : 20px;
+            property <length> inner: self.width - 2 * inset;
+            x: Theme.side(root.wide ? root.width - 336px * root.beside : 30px, self.width, root.width);
+            y: root.wide ? 0px : root.height - 342px - root.edge - root.safe-bottom;
+            width: root.wide ? 336px : root.width - 60px;
+            height: root.wide ? root.height : 240px;
+            border-radius: root.wide ? 0px : 24px;
+            border-width: root.wide ? 0px : 1px;
+            background: root.wide ? Theme.page : Theme.card;
+            drop-shadow-blur: root.wide ? 0px : 18px;
+            drop-shadow-color: root.wide ? transparent : Theme.shadow;
+            if root.wide: Rectangle { x: Theme.side(0px, self.width, parent.width); width: 1px; background: Theme.line; }
+            Label { x: Theme.side(inset, self.width, parent.width); y: root.wide ? 24px : 18px; text: @tr("Today"); color: Theme.ink; font-family: Theme.title-font; font-size: Theme.part-size; font-weight: 600; }
+            area := Rectangle {
+                x: Theme.side(inset, self.width, parent.width); width: inner;
+                y: root.wide ? 62px : 56px;
+                height: root.wide ? parent.height - 86px - (root.warning != "" ? 60px : 0px) : 112px;
+                for hour in root.hours: Label {
+                    x: Theme.side(root.wide ? 0px : area.width * hour.at - self.width / 2, self.width, parent.width);
+                    y: root.wide ? area.height * hour.at - self.height / 2 : 0px;
+                    text: hour.text; color: Theme.soft; font-size: Theme.note-size;
+                }
+                // A meeting that the session runs into is an outline over it, so the time they share stays visible.
+                for b in root.day: Rectangle {
+                    property <length> long: max(74px, area.width * b.size - 3px);
+                    // A block that is too narrow for its name grows away from the session, so it never seems to run into it.
+                    x: Theme.side(root.wide ? 52px : b.top < root.day[0].top ? area.width * (b.top + b.size) - 3px - long : area.width * b.top, self.width, parent.width);
+                    y: root.wide ? min(area.height * b.top, area.height - self.height) : 34px;
+                    width: root.wide ? area.width - 52px : min(long, area.width * (1 - b.top));
+                    height: root.wide ? max(28px, area.height * b.size - 3px) : 78px;
+                    // At the end of the line, a block with no room for its name waits for the time to move on.
+                    visible: b.size > 0 && self.width >= 40px;
+                    border-radius: 9px;
+                    background: b.kind == Blocks.session ? root.step-color.with-alpha(0.24) : b.kind == Blocks.gap ? transparent : Theme.fill;
+                    border-width: b.kind == Blocks.clash ? 2px : b.kind == Blocks.gap ? 1px : 0px;
+                    border-color: b.kind == Blocks.clash ? root.step-color : Theme.line;
+                    Rectangle {
+                        x: Theme.side(0px, self.width, parent.width); y: 0; clip: true;
+                        width: root.wide ? parent.width : parent.width * b.free;
+                        height: root.wide ? parent.height * b.free : parent.height;
+                        VerticalLayout {
+                            padding-left: Theme.rtl ? 6px : 10px; padding-right: Theme.rtl ? 10px : 6px; padding-top: 5px; alignment: start;
+                            Label { text: b.text; color: b.kind == Blocks.gap ? Theme.soft : Theme.ink; font-size: Theme.text-size; wrap: word-wrap; }
+                            if b.note != "": Label { text: b.note; color: Theme.soft; font-size: Theme.note-size; wrap: word-wrap; }
+                        }
+                    }
+                }
+                if root.now <= 1: Rectangle {
+                    x: Theme.side(root.wide ? 40px : area.width * root.now - 4px, self.width, parent.width);
+                    y: root.wide ? area.height * root.now - 4px : 24px;
+                    width: 8px; height: 8px; border-radius: 4px; background: root.step-color;
+                }
+            }
+            if root.warning != "": Rectangle {
+                x: Theme.side(inset, self.width, parent.width); y: parent.height - (root.wide ? 70px : 64px); width: inner; height: 46px; border-radius: 12px; background: Theme.fill;
+                Label { x: Theme.side(12px, self.width, parent.width); width: parent.width - 24px; text: root.warning; color: Theme.ink; font-size: Theme.text-size; wrap: word-wrap; }
+            }
+        }
+
+        }
+
+        if !root.home && !root.greets: Rectangle {
+            y: root.safe-top; height: root.height - self.y;
+            x: root.safe-left; width: root.width - self.x - root.safe-right;
+            if root.screen == 3: StatsScreen { scroll: root.scroll; foot: root.foot; half: root.half; }
+            if root.screen == 1: DayScreen { scroll: root.scroll; foot: root.foot; half: root.half; }
+            if root.screen == 2: RoutinesScreen { scroll: root.scroll; foot: root.foot; half: root.half; }
+        }
+
+        // Rows do not go on under a bar that fills the width. What shows there would only be a part of one.
+        if root.low && (root.short || !root.wide) && !root.home && !root.greets: Rectangle {
+            property <bool> half-only: root.short && root.width - root.safe-left - root.safe-right >= 620px;
+            width: self.half-only ? root.half + root.safe-end - 1px : root.width; height: root.height - self.y;
+            x: Theme.side(root.width - self.width, self.width, root.width); y: root.bar-top - 16px;
+            background: @linear-gradient(180deg, Theme.page.with-alpha(0) 0%, Theme.page 20%, Theme.page 100%);
+        }
+        if root.low && !root.greets && !root.locked: NavBar {
+            cache-rendering-hint: true;
+            current: root.screen; button: root.home || root.live; tint: root.home ? root.step-color : Theme.focus;
+            picked(n) => { root.visit(n); }
+            x: root.bar-middle - self.width / 2; y: root.bar-top;
+            width: min(600px, root.short || root.wide ? root.col-w : root.width - 2 * root.edge); height: root.bar-h; slim: root.short;
+        }
+        // It rises out of the bar while the items make room, and sinks back into it.
+        if root.low && root.raised > 0 && !root.greets: HexButton {
+            x: root.bar-middle - self.width / 2; y: root.bar-top - (root.short ? 4px : 27px) + (1 - root.raised) * 32px; small: root.short;
+            transform-scale: 0.4 + 0.6 * root.raised;
+            label: root.action; opacity: root.raised * (root.blocked ? 0.45 : 1); running: root.running; tint: root.step-color; on-tint: root.on-step;
+            clicked => { if (root.offers-main) { root.main-action(); } }
+        }
+    }
+    if root.greets: Rectangle {
+        background: Theme.page;
+        WelcomeScreen {
+            x: root.safe-left; width: root.width - self.x - root.safe-right;
+            y: root.safe-top; height: root.height - self.y - root.safe-bottom;
+        }
+    }
+    if root.drawer > 0 && !root.mini: Rectangle {
+        width: 100%; height: 100%;
+        background: Theme.shade.with-alpha(0.6 * root.drawer);
+        // A click beside the settings closes them.
+        TouchArea { clicked => { SettingsPanel.leave(); } }
+        Rectangle {
+            x: Theme.side(root.width - root.drawer-w * root.drawer, self.width, parent.width); y: 0;
+            width: root.drawer-w; height: 100%; background: Theme.page;
+            SettingsScreen {
+                x: Theme.rtl || root.drawer-w == root.width ? root.safe-left : 0px;
+                width: parent.width - self.x - (Theme.rtl && root.drawer-w < root.width ? 0px : root.safe-right);
+                y: root.safe-top; height: parent.height - self.y;
+                waits: root.asks || root.picks;
+            }
+        }
+    }
+    if root.picks: MillChooser { width: 100%; height: 100%; safe: max(root.safe-top, root.safe-bottom); }
+    // What the belt does wrong comes over every question.
+    if root.notice.kind != Notices.none: NoticeCard {
+        width: root.mini ? root.width : min(520px, root.width - 24px);
+        x: (root.width - self.width) / 2; y: root.mini ? 0px : 12px + root.safe-top;
+        small: root.mini; height: root.mini ? root.height : self.preferred-height;
+        // An answer to a problem can start the belt, so it waits for the end of the lock. "Not yet" keeps the belt still.
+        card: { kind: root.notice.kind, count: root.notice.count, left: root.notice.left, title: root.notice.title, brief: root.notice.brief, text: root.notice.text, more: root.notice.more, role: root.notice.role, answers: root.locked ? [] : root.notice.answers };
+        answer(n) => { root.answer-notice(n); }
+    }
+    if root.toast != "" && !root.mini: Toast {
+        property <length> start: root.home ? root.left : 20px;
+        width: min(460px, root.width - self.start - 20px);
+        x: Theme.side(self.start + (root.width - self.start - 20px - self.width) / 2, self.width, parent.width);
+        y: root.height - root.safe-bottom - self.height - (root.low ? root.edge + (root.short ? 112px : 158px) : 78px);
+        text: root.toast; word: root.locked ? "" : root.toast-word;
+        act => { root.undo(); }
+    }
+    if root.asks: Dialog {
+        width: 100%; height: 100%;
+        title: root.ask-title; text: root.ask-text; answers: root.ask-answers;
+        arcs: root.arcs; dot: root.dot; dot-role: root.role;
+        answer(n) => { root.answer(n); }
+    }
+}

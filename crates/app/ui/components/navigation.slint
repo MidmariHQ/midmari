@@ -1,0 +1,73 @@
+import { Theme } from "../theme/theme.slint";
+import { Press, FitLabel } from "base.slint";
+
+component NavItem inherits Press {
+    in property <string> icon;
+    in property <bool> current;
+    // What the name can take before it meets the next one.
+    in property <length> room;
+    // A low bar has less room over the icon, and drops the names when they do not fit.
+    in property <bool> slim;
+    in property <bool> named: true;
+    property <length> icon-y: !root.slim ? 3px : root.named ? 6px : 15px;
+    width: min(80px, root.room); height: root.slim ? 56px : 60px; border-radius: 16px;
+    Rectangle { y: root.slim ? root.icon-y - 3px : 0px; width: min(60px, root.width); height: 32px; border-radius: 16px; background: root.hovered ? Theme.ink.with-alpha(0.08) : transparent; }
+    Path {
+        // Slint makes a path smaller by the width of its stroke, so this adds it back.
+        y: root.icon-y; width: 26px; height: 26px; viewbox-width: 24; viewbox-height: 24;
+        stroke: root.current ? Theme.ink : Theme.soft; stroke-width: 2px; stroke-line-cap: round; stroke-line-join: round;
+        commands: root.icon;
+        animate stroke { duration: Theme.slide; }
+    }
+    if root.named: FitLabel { room: root.room; y: root.slim ? 33px : 36px; height: 18px; vertical-alignment: center; text: root.label; color: root.current ? Theme.ink : Theme.soft; font-weight: root.current ? 600 : 500; animate color { duration: Theme.slide; } }
+}
+
+// The way between the screens. It floats over the open one, away from the edges of the window.
+export component NavBar inherits Rectangle {
+    in property <color> tint;
+    in property <int> current;
+    callback picked(int);
+    // Room for a button in the middle of the bar.
+    in property <bool> button;
+    // In a window with little height.
+    in property <bool> slim;
+    property <length> gap: root.button ? (root.slim ? 68px : 94px) : 0px;
+    animate gap { duration: Theme.slide; easing: ease-in-out; }
+    property <length> step: min(110px, (root.width - root.gap - 8px) / 4);
+    // Where the light is, counted in items. It moves, and a change of the size of the window does not move it.
+    property <float> at: root.current;
+    animate at { duration: Theme.slide; easing: ease-in-out; }
+    property <length> start: (root.width - 4 * root.step - root.gap) / 2;
+    // The names show together or not at all, and the same on every screen, so the room beside the button counts always.
+    property <[string]> names: [@tr("Timer"), @tr("My day"), @tr("Routines"), @tr("Stats")];
+    property <bool> named: !root.slim || max(a.preferred-width, b.preferred-width, c.preferred-width, d.preferred-width) <= (root.width - 76px) / 4 - 5px;
+    a := Text { visible: false; text: root.names[0]; font-size: Theme.tiny-size; font-weight: 600; }
+    b := Text { visible: false; text: root.names[1]; font-size: Theme.tiny-size; font-weight: 600; }
+    c := Text { visible: false; text: root.names[2]; font-size: Theme.tiny-size; font-weight: 600; }
+    d := Text { visible: false; text: root.names[3]; font-size: Theme.tiny-size; font-weight: 600; }
+    Rectangle {
+        background: Theme.card;
+        border-radius: 26px; border-width: 1px; border-color: Theme.edge;
+        drop-shadow-blur: 24px; drop-shadow-offset-y: 6px; drop-shadow-color: Theme.shadow;
+        // A click between two items does not reach the screen under the bar.
+        TouchArea { }
+    }
+    // A light on the open screen, with a mark at the edge of the bar.
+    Rectangle {
+        x: Theme.side(root.start + (root.at + 0.5) * root.step + clamp(root.at - 1, 0, 1) * root.gap - self.width / 2, self.width, parent.width);
+        y: 0px; width: 100px; height: root.slim ? 56px : 80px;
+        background: @radial-gradient(circle 40px, root.tint.with-alpha(0.3) 0%, root.tint.with-alpha(0) 100%);
+        Rectangle { y: 0px; width: 26px; height: 3px; border-bottom-left-radius: 3px; border-bottom-right-radius: 3px; background: root.tint; }
+    }
+    for item[k] in [
+        { name: root.names[0], icon: "M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M9.5 2h5" },
+        { name: root.names[1], icon: "M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4" },
+        { name: root.names[2], icon: "M4 6h.01M4 12h.01M4 18h.01M9 6h11M9 12h11M9 18h11" },
+        { name: root.names[3], icon: "M5 20v-7M12 20V4M19 20v-11" },
+    ]: NavItem {
+        x: Theme.side(root.start + k * root.step + (k > 1 ? root.gap : 0px) + (root.step - self.width) / 2, self.width, parent.width);
+        y: root.slim ? 0px : 10px; room: root.step - (root.slim ? 5px : 9px); slim: root.slim; named: root.named;
+        label: item.name; icon: item.icon; current: k == root.current;
+        clicked => { root.picked(k); }
+    }
+}

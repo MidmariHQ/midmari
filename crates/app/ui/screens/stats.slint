@@ -1,0 +1,364 @@
+import { TitleBar } from "../components/title.slint";
+import { Theme } from "../theme/theme.slint";
+import { Press, Icon, Label, FitLabel, Line } from "../components/base.slint";
+import { Pill, RoundPill } from "../components/buttons.slint";
+import { MiniRing, RingPaths, CategoryMark, Flat, Hero, Heading } from "../components/marks.slint";
+import { Hexa, Pose } from "../components/hexa.slint";
+import { Segments, TextBox, Stepper, Field, Toggle } from "../controls/fields.slint";
+import { AppList } from "../controls/form.slint";
+
+// A day of the chart, from 0 to 1. A day that no goal asks for has a goal of -1.
+export struct Bar { day: int, size: float, goal: float, text: string, strong: bool, picked: bool, spoken: string, value: string, note: string }
+export struct ChartLine { at: float, text: string }
+export struct Fact { value: string, text: string }
+export struct CategoryRow { name: string, share: float, value: string, picked: bool }
+export struct GoalRow { id: string, title: string, now: string, streak: string, part: string, category: int }
+export struct HistoryRow { id: string, name: string, about: string, task: string, note: string, ring: RingPaths }
+export struct HistoryDay { name: string, value: string, rows: [HistoryRow] }
+
+// What the stats show: 0 the numbers, 1 a wait, 2 an error, 3 nothing yet.
+export global Stats {
+    in property <int> state;
+    in property <string> first-action;
+    in property <int> range;
+    in property <int> category;
+    in property <string> period; in property <string> total; in property <string> compared;
+    in property <bool> can-earlier; in property <bool> can-later;
+    in property <[Bar]> bars; in property <[ChartLine]> lines; in property <string> goal-line;
+    in property <[Fact]> facts;
+    in property <[CategoryRow]> categories;
+    in property <[GoalRow]> goals;
+    in property <[HistoryDay]> days; in property <bool> more; in property <string> picked-day;
+
+    // The side: 0 the lists, 1 a goal, 2 a session, 3 a past session to add.
+    in property <int> detail;
+    in property <bool> goal-is-new; in property <int> goal-measure; in property <string> goal-amount; in property <string> goal-hours;
+    in property <int> goal-period; in property <int> goal-category; in property <bool> goal-weekdays;
+    in property <string> name; in property <string> focus; in property <[string]> session-facts; in property <RingPaths> ring;
+    in property <string> note; in property <bool> can-run;
+    in property <[string]> past-routines; in property <int> past-routine; in property <string> past-day; in property <string> past-weekday;
+    in property <string> past-start; in property <string> past-minutes; in property <string> past-ends;
+
+    callback set-range(int); callback set-category(int); callback move-period(int); callback pick-day(int); callback all-days; callback show-more;
+    callback open-goal(string); callback new-goal; callback set-goal-measure(int); callback step-goal(int); callback enter-goal(string);
+    callback set-goal-period(int); callback set-goal-category(int); callback set-goal-weekdays(bool); callback put-goal; callback delete-goal;
+    callback open-session(string); callback set-note(string); callback run-again; callback delete-session; callback close;
+    callback new-past; callback pick-past-routine(int); callback step-past-day(int); callback enter-past-day(string); callback step-past-start(int);
+    callback enter-past-start(string); callback step-past-minutes(int); callback enter-past-minutes(string); callback add-past;
+    callback export; callback first;
+    // The way back keeps the changes of a goal. Only a new one goes away.
+    public function leave() { if (root.detail == 1 && !root.goal-is-new) { root.put-goal(); } else { root.close(); } }
+}
+
+component Arrow inherits Press {
+    in property <string> icon;
+    in property <bool> enabled;
+    width: 44px; height: 44px; border-radius: 22px;
+    accessible-enabled: root.enabled; opacity: root.enabled ? 1 : 0.35;
+    background: root.hovered && root.enabled ? #00000070 : #00000047;
+    Icon { width: 18px; height: 18px; commands: root.icon; tint: white; }
+}
+
+component Chart inherits Flat {
+    in property <length> plot: 196px;
+    in property <bool> month: Stats.range == 1;
+    property <int> at: -1;
+    // The bars grow when the period changes.
+    property <float> grown: 1;
+    height: root.plot + 60px + (Stats.goal-line != "" ? 22px : 0px);
+    // A language with longer names for the hour and the minute moves the bars away from them.
+    property <length> names: max(50px, unit.preferred-width + 20px);
+    unit := Text { visible: false; text: Stats.lines.length > 1 ? Stats.lines[1].text : ""; font-size: Theme.note-size; }
+    today := FitLabel { visible: false; room: 60px; text: Stats.bars.length > 0 ? Stats.bars[Stats.bars.length - 1].text : ""; font-weight: 600; }
+    area := Rectangle {
+        x: Theme.side(root.names, self.width, parent.width); y: 18px; width: parent.width - root.names - 16px; height: root.plot;
+        for line in Stats.lines: Rectangle {
+            y: parent.height * (1 - line.at); x: Theme.side(0px, self.width, parent.width); height: 1px; background: Theme.line;
+            Label { x: Theme.side(14px - root.names, self.width, parent.width); y: -9px; width: root.names - 18px; height: 18px; text: line.text; color: Theme.soft; font-size: Theme.note-size; }
+        }
+        for bar[k] in Stats.bars: Press {
+            property <length> step: parent.width / Stats.bars.length;
+            x: Theme.side(k * self.step, self.width, parent.width); y: 0; width: self.step - 1px; height: parent.height; border-radius: 6px;
+            label: bar.spoken; accessible-checkable: true; accessible-checked: bar.picked;
+            background: self.hovered || bar.picked ? Theme.fill : transparent;
+            clicked => { Stats.pick-day(bar.day); }
+            changed hovered => { if (self.hovered) { root.at = k; } else if (root.at == k) { root.at = -1; } }
+            Rectangle {
+                width: min(26px, parent.width * 0.72); height: parent.height * bar.size; y: parent.height - self.height;
+                background: Theme.focus; border-top-left-radius: 4px; border-top-right-radius: 4px;
+                animate height { duration: Theme.less-motion ? 0ms : 500ms; easing: ease-out; }
+            }
+            if bar.goal >= 0: Rectangle { width: min(38px, parent.width * 0.96); height: 2px; y: parent.height * (1 - bar.goal) - 1px; background: Theme.ink; }
+            if bar.text != "": FitLabel {
+                // In a month, a date gives way to the word for today. In a week, that word may use the margin of the card.
+                visible: !root.month || k == Stats.bars.length - 1 || (k + 0.5) * parent.step + self.width / 2 + 3px <= area.width - today.width;
+                room: root.month ? 60px : parent.width + (bar.strong ? 12px : -5px); y: parent.height + 5px; height: 18px; vertical-alignment: center; text: bar.text;
+                x: Theme.side(root.month && k == Stats.bars.length - 1 ? parent.width - self.width : (parent.width - self.width) / 2 + (bar.strong ? clamp((self.width - parent.width) / 2, 0px, 12px) : 0px), self.width, parent.width);
+                color: bar.strong || bar.picked ? Theme.ink : Theme.soft; font-weight: bar.strong || bar.picked ? 600 : 400;
+            }
+        }
+        if root.at >= 0: Rectangle {
+            property <length> middle: (root.at + 0.5) * area.width / Stats.bars.length;
+            width: tip.preferred-width; height: tip.preferred-height; y: -8px;
+            x: Theme.side(clamp(self.middle - self.width / 2, -40px, area.width - self.width + 8px), self.width, parent.width);
+            background: Theme.ink; border-radius: 10px;
+            tip := VerticalLayout {
+                padding: 8px; padding-left: 12px; padding-right: 12px;
+                Label { text: Stats.bars[root.at].value; color: Theme.page; font-size: Theme.row-size; font-weight: 600; }
+                Label { text: Stats.bars[root.at].note; color: Theme.page; font-size: Theme.note-size; }
+            }
+        }
+    }
+    if Stats.goal-line != "": Rectangle {
+        x: Theme.side(16px, self.width, parent.width); y: root.height - 34px; height: 20px; width: root.width - 32px;
+        Rectangle { x: Theme.side(0px, self.width, parent.width); width: 18px; height: 2px; background: Theme.ink; }
+        Label { x: Theme.side(26px, self.width, parent.width); text: Stats.goal-line; color: Theme.soft; font-size: Theme.note-size; }
+    }
+}
+
+component Title inherits Label { text: @tr("Stats"); color: Theme.ink; font-family: Theme.title-font; font-size: Theme.page-title-size; font-weight: 600; height: 40px; vertical-alignment: center; }
+
+component Range inherits Segments { choices: [@tr("7 days"), @tr("30 days")]; current: Stats.range; picked(n) => { Stats.set-range(n); } }
+
+component Numbers inherits VerticalLayout {
+    in property <length> plot: 196px;
+    in property <bool> small;
+    spacing: 12px; alignment: start;
+    // With little height, the title and the period share a line.
+    if root.small: Line {
+        height: 44px;
+        Title { horizontal-stretch: 1; }
+        Range { }
+    }
+    if !root.small: Rectangle {
+        height: 44px;
+        Range { x: Theme.side(0px, self.width, parent.width); width: self.preferred-width; }
+    }
+    Hero {
+        height: (root.small ? 94px : 120px) + compared.preferred-height;
+        Label { x: Theme.side(18px, self.width, parent.width); y: 16px; width: parent.width - 130px; text: Stats.period; color: white; font-size: Theme.row-size; font-weight: 500; overflow: elide; }
+        Arrow { x: Theme.side(parent.width - 104px, self.width, parent.width); y: 12px; label: @tr("Earlier"); icon: Theme.previous-icon; enabled: Stats.can-earlier; clicked => { if (self.enabled) { Stats.move-period(1); } } }
+        Arrow { x: Theme.side(parent.width - 56px, self.width, parent.width); y: 12px; label: @tr("Later"); icon: Theme.next-icon; enabled: Stats.can-later; clicked => { if (self.enabled) { Stats.move-period(-1); } } }
+        FitLabel { x: Theme.side(18px, self.width, parent.width); y: root.small ? 42px : 54px; room: parent.width - 36px; text: Stats.total; color: white; size: root.small ? Theme.big-number-size : Theme.total-size; font-weight: 700; }
+        compared := Label { x: Theme.side(18px, self.width, parent.width); y: parent.height - self.height - 14px; width: parent.width - 36px; height: self.preferred-height; text: Stats.compared; color: white; font-size: Theme.text-size; wrap: word-wrap; }
+    }
+    Chart { plot: root.plot; }
+    Line {
+        spacing: 10px;
+        for fact in Stats.facts: Flat {
+            border-radius: 18px; horizontal-stretch: 1; preferred-width: 0px; height: 74px;
+            VerticalLayout {
+                x: 0; y: 0; width: parent.width; height: parent.height;
+                padding-left: Theme.rtl ? 4px : 12px; padding-right: Theme.rtl ? 12px : 4px; alignment: center;
+                FitLabel { room: parent.width - 16px; text: fact.value; color: Theme.ink; size: Theme.part-size; font-weight: 600; }
+                Label { text: fact.text; color: Theme.soft; font-size: Theme.note-size; wrap: word-wrap; }
+            }
+        }
+    }
+    Heading { text: @tr("By category"); }
+    Flat {
+        VerticalLayout {
+            padding: 6px;
+            for row[k] in Stats.categories: Press {
+                height: 46px; border-radius: 16px; label: row.name + ", " + row.value;
+                accessible-checkable: true; accessible-checked: row.picked;
+                background: row.picked || self.hovered ? Theme.fill : transparent;
+                clicked => { Stats.set-category(row.picked ? 0 : k + 1); }
+                CategoryMark { x: Theme.side(10px, self.width, parent.width); category: k; }
+                FitLabel { x: Theme.side(54px, self.width, parent.width); room: 74px; size: 15px; text: row.name; color: Theme.ink; }
+                Rectangle { x: Theme.side(134px, self.width, parent.width); width: max(2px, (parent.width - 134px - 112px) * row.share); height: 8px; border-top-left-radius: Theme.rtl ? 4px : 0px; border-bottom-left-radius: self.border-top-left-radius; border-top-right-radius: 4px - self.border-top-left-radius; border-bottom-right-radius: self.border-top-right-radius; background: Theme.of-category(k); }
+                FitLabel { x: Theme.side(parent.width - self.width - 12px, self.width, parent.width); room: 92px; text: row.value; color: Theme.ink; size: Theme.row-size; }
+            }
+        }
+    }
+}
+
+component Lists inherits VerticalLayout {
+    spacing: 8px; alignment: start;
+    Line {
+        height: 44px;
+        Heading { text: @tr("Goals"); vertical-alignment: center; horizontal-stretch: 1; }
+        if Stats.goals.length > 0: VerticalLayout { alignment: center; RoundPill { label: @tr("Add goal"); icon: Theme.add-icon; clicked => { Stats.new-goal(); } } }
+    }
+    for goal in Stats.goals: Press {
+        height: about.preferred-height + 24px; border-radius: 20px; label: goal.title + ", " + goal.now + ", " + goal.streak;
+        clicked => { Stats.open-goal(goal.id); }
+        Flat { border-radius: 20px; }
+        Rectangle { border-radius: 20px; background: parent.hovered ? Theme.fill : transparent; }
+        MiniRing { x: Theme.side(14px, self.width, parent.width); width: 54px; paths: { focus: goal.part, rest: "", prepare: "", open: "M50 6A44 44 0 1 1 49.99 6" }; }
+        if goal.category >= 0: CategoryMark { x: Theme.side(25px, self.width, parent.width); category: goal.category; bare: true; }
+        about := VerticalLayout {
+            x: Theme.side(82px, self.width, parent.width); width: parent.width - 94px; alignment: center;
+            Label { text: goal.title; color: Theme.ink; font-size: Theme.button-size; font-weight: 600; wrap: word-wrap; }
+            Label { text: goal.now; color: Theme.soft; font-size: Theme.text-size; wrap: word-wrap; }
+            Label { text: goal.streak; color: Theme.soft; font-size: Theme.text-size; wrap: word-wrap; }
+        }
+    }
+    if Stats.goals.length == 0: Label { text: @tr("No goals yet. Set a goal for focus time or number of sessions."); color: Theme.soft; font-size: Theme.text-size; wrap: word-wrap; }
+    if Stats.goals.length == 0: HorizontalLayout { alignment: Theme.rtl ? end : start; Pill { icon: Theme.add-icon; label: @tr("Add goal"); clicked => { Stats.new-goal(); } } }
+    Line {
+        height: 52px;
+        Heading { text: @tr("History"); vertical-alignment: center; horizontal-stretch: 1; }
+        spacing: 8px;
+        VerticalLayout { alignment: center; RoundPill { label: @tr("Add a past session"); icon: Theme.add-icon; clicked => { Stats.new-past(); } } }
+        VerticalLayout { alignment: center; Pill { label: @tr("Export"); words: @tr("Export history"); clicked => { Stats.export(); } } }
+    }
+    if Stats.picked-day != "": HorizontalLayout { alignment: Theme.rtl ? end : start; Pill { label: Stats.picked-day; clicked => { Stats.all-days(); } } }
+    for day in Stats.days: Flat {
+        VerticalLayout {
+            padding: 6px;
+            Line {
+                padding-left: 10px; padding-right: 10px; height: 30px;
+                Label { text: day.name; color: Theme.ink; font-size: Theme.text-size; font-weight: 600; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+                Label { text: day.value; color: Theme.soft; font-size: Theme.text-size; vertical-alignment: center; }
+            }
+            for row in day.rows: Press {
+                height: words.preferred-height + 16px; border-radius: 16px; label: row.name + ", " + row.about;
+                background: self.hovered ? Theme.fill : transparent;
+                clicked => { Stats.open-session(row.id); }
+                MiniRing { x: Theme.side(10px, self.width, parent.width); width: 42px; paths: row.ring; }
+                words := VerticalLayout {
+                    x: Theme.side(64px, self.width, parent.width); width: parent.width - 74px; alignment: center;
+                    Label { text: row.name; color: Theme.ink; font-size: Theme.button-size; font-weight: 600; overflow: elide; }
+                    Label { text: row.about; color: Theme.soft; font-size: Theme.text-size; wrap: word-wrap; }
+                    if row.task != "": Label { text: row.task; color: Theme.soft; font-size: Theme.text-size; overflow: elide; }
+                    if row.note != "": Label { text: row.note; color: Theme.ink; font-size: Theme.text-size; wrap: word-wrap; }
+                }
+            }
+        }
+    }
+    if Stats.days.length == 0: Label { text: @tr("No sessions yet."); color: Theme.soft; font-size: Theme.text-size; }
+    if Stats.more: HorizontalLayout { alignment: Theme.rtl ? end : start; Pill { label: @tr("Show more"); clicked => { Stats.show-more(); } } }
+}
+
+component GoalForm inherits VerticalLayout {
+    spacing: 10px; alignment: start;
+    TitleBar { title: Stats.goal-is-new ? @tr("New goal") : @tr("Goal"); to: @tr("Stats"); back => { Stats.leave(); } }
+    Flat {
+        VerticalLayout {
+            padding: 12px; padding-left: 16px; padding-right: 16px; spacing: 8px;
+            Segments { fill: true; choices: [@tr("Focus time"), @tr("Sessions")]; current: Stats.goal-measure; picked(n) => { Stats.set-goal-measure(n); } }
+            Field {
+                label: Stats.goal-measure == 0 ? @tr("Minutes") : @tr("Sessions"); note: Stats.goal-hours; last: true;
+                Stepper { box-width: 64px; value: Stats.goal-amount; label: @tr("goal"); step(n) => { Stats.step-goal(n); } entered(text) => { Stats.enter-goal(text); } }
+            }
+            Segments { fill: true; choices: [@tr("Every day"), @tr("Every week")]; current: Stats.goal-period; picked(n) => { Stats.set-goal-period(n); } }
+            Segments { fill: true; pad: 6px; choices: [@tr("All"), @tr("Training"), @tr("Work"), @tr("Study")]; current: Stats.goal-category; picked(n) => { Stats.set-goal-category(n); } }
+            if Stats.goal-period == 0: Field {
+                label: @tr("Only on weekdays"); note: @tr("Days off on weekends don't break your streak"); last: true;
+                Toggle { label: @tr("Only on weekdays"); on: Stats.goal-weekdays; switched(on) => { Stats.set-goal-weekdays(on); } }
+            }
+        }
+    }
+    Line {
+        alignment: start; spacing: 10px;
+        if Stats.goal-is-new: Pill { main: true; label: @tr("Add"); clicked => { Stats.put-goal(); } }
+        if Stats.goal-is-new: Pill { label: @tr("Cancel"); clicked => { Stats.close(); } }
+        if !Stats.goal-is-new: Pill { main: true; label: @tr("Done"); clicked => { Stats.put-goal(); } }
+        if !Stats.goal-is-new: Pill { label: @tr("Delete"); clicked => { Stats.delete-goal(); } }
+    }
+}
+
+component SessionForm inherits VerticalLayout {
+    spacing: 10px; alignment: start;
+    TitleBar { title: Stats.name; to: @tr("Stats"); back => { Stats.leave(); } }
+    Hero {
+        height: 150px;
+        MiniRing { x: Theme.side(16px, self.width, parent.width); width: 104px; paths: Stats.ring; line: 6; focus-tint: #ffffff; rest-tint: #7df0f7; prepare-tint: #f3f59a; }
+        VerticalLayout {
+            x: Theme.side(136px, self.width, parent.width); width: parent.width - 144px; alignment: center;
+            Label { text: Stats.focus; color: white; font-size: Theme.number-size; font-weight: 700; overflow: elide; }
+            for fact in Stats.session-facts: Label { text: fact; color: white; font-size: Theme.text-size; wrap: word-wrap; }
+        }
+    }
+    Heading { text: @tr("Note"); }
+    TextBox { value: Stats.note; label: @tr("Note"); placeholder: @tr("How did it go?"); longest: 500; size: 15px; edited(text) => { Stats.set-note(text); } }
+    Line {
+        alignment: start; spacing: 10px;
+        Pill { main: true; label: @tr("Done"); clicked => { Stats.close(); } }
+        if Stats.can-run: Pill { icon: Theme.play-icon; label: @tr("Start again"); clicked => { Stats.run-again(); } }
+    }
+    HorizontalLayout { alignment: Theme.rtl ? end : start; Pill { label: @tr("Delete"); clicked => { Stats.delete-session(); } } }
+}
+
+component PastForm inherits VerticalLayout {
+    spacing: 10px; alignment: start;
+    TitleBar { title: @tr("Past session"); to: @tr("Stats"); back => { Stats.leave(); } }
+    Flat {
+        VerticalLayout {
+            padding-top: 4px; padding-bottom: 4px;
+            AppList { label: @tr("Routine"); choices: Stats.past-routines; chosen: Stats.past-routine; picked(n) => { Stats.pick-past-routine(n); } }
+            HorizontalLayout {
+                padding-left: Theme.rtl ? 8px : 16px; padding-right: Theme.rtl ? 16px : 8px;
+                VerticalLayout {
+                    Field { label: @tr("Date"); note: Stats.past-weekday; Stepper { box-width: 122px; value: Stats.past-day; label: @tr("date"); step(n) => { Stats.step-past-day(n); } entered(text) => { Stats.enter-past-day(text); } } }
+                    Field { label: @tr("Starts"); Stepper { value: Stats.past-start; label: @tr("start"); step(n) => { Stats.step-past-start(n); } entered(text) => { Stats.enter-past-start(text); } } }
+                    Field { label: @tr("Minutes"); note: Stats.past-ends; last: true; Stepper { value: Stats.past-minutes; label: @tr("minutes"); step(n) => { Stats.step-past-minutes(n); } entered(text) => { Stats.enter-past-minutes(text); } } }
+                }
+            }
+        }
+    }
+    Line {
+        alignment: start; spacing: 10px;
+        Pill { main: true; label: @tr("Add"); clicked => { Stats.add-past(); } }
+        Pill { label: @tr("Cancel"); clicked => { Stats.close(); } }
+    }
+}
+
+component Nothing inherits VerticalLayout {
+    in property <bool> small;
+    alignment: center; spacing: 16px;
+    HorizontalLayout { alignment: center; Hexa { width: root.small ? 104px : 170px; pose: Stats.state == 2 ? Pose.puzzled : Pose.waves; } }
+    Line {
+        alignment: center;
+        Label {
+            width: 300px; horizontal-alignment: center; wrap: word-wrap; color: Theme.soft; font-size: Theme.button-size;
+            text: Stats.state == 2 ? @tr("Couldn't load your history. The timer still works.") : @tr("Nothing here yet. Finish a session to see your focus time.");
+        }
+    }
+    if Stats.state == 3: Line { alignment: center; Pill { main: true; label: Stats.first-action; clicked => { Stats.first(); } } }
+    if Stats.state == 3: Line { alignment: center; Pill { label: @tr("Add a past session"); clicked => { Stats.new-past(); } } }
+}
+
+export component StatsScreen inherits Rectangle {
+    in property <length> scroll;
+    // The room for a bar that floats over the end of the screen.
+    in property <length> foot;
+    // The width of the right half in a window with little height. The bar stands in it, so it covers nothing of the left one.
+    in property <length> half;
+    property <bool> both: root.width >= 620px;
+    property <bool> low: root.height < 540px;
+    property <length> pad: root.both ? 28px : 20px;
+    property <length> side: root.both && root.low ? root.half : root.both ? clamp(root.width * 0.36, 316px, 340px) : 0px;
+    property <bool> full: Stats.state == 0;
+
+    if root.full && (root.both || Stats.detail == 0): Flickable {
+        x: Theme.side(0px, self.width, parent.width); y: 0; width: root.width - root.side;
+        content-y: -root.scroll;
+        content-width: self.width; content-height: page.preferred-height + (root.low && root.both ? 0px : root.foot);
+        page := VerticalLayout {
+            y: 0; width: root.width - root.side; padding: root.pad; padding-top: 16px; spacing: 12px; alignment: start;
+            if !root.low: Title { }
+            Numbers { plot: root.low ? 128px : root.both && root.height > 900px ? 420px : root.both ? 240px : 196px; small: root.low; }
+            if !root.both: Rectangle { height: 6px; }
+            if !root.both: Lists { }
+        }
+    }
+    if root.full && root.both: Rectangle { x: Theme.side(root.width - root.side, self.width, parent.width); width: 1px; background: Theme.line; }
+    if root.full && (root.both || Stats.detail > 0): Flickable {
+        x: Theme.side(root.width - self.width, self.width, parent.width); y: 0; width: root.both ? root.side : root.width;
+        content-width: self.width; content-height: aside.preferred-height + root.foot;
+        // The lists and each detail share this place, and each starts at its top.
+        property <int> shows: Stats.detail;
+        changed shows => { self.content-y = 0; }
+        aside := VerticalLayout {
+            y: 0; width: root.both ? root.side : root.width; padding: 20px; alignment: start;
+            if Stats.detail == 0: Lists { }
+            if Stats.detail == 1: GoalForm { }
+            if Stats.detail == 2: SessionForm { }
+            if Stats.detail == 3: PastForm { }
+        }
+    }
+    if Stats.state >= 2: Nothing { small: root.low; }
+    if Stats.state == 1: Label { text: @tr("Loading your history"); color: Theme.soft; font-size: Theme.button-size; }
+}

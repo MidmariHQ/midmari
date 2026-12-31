@@ -1,0 +1,43 @@
+import { Palette } from "std-widgets.slint";
+
+export component Tray inherits SystemTrayIcon {
+    // The same mark in two colors, for a dark and for a light bar.
+    in property <image> white; in property <image> black;
+    in property <string> time;
+    in property <bool> live;
+    in property <string> line1; in property <string> line2;
+    in property <string> action;
+    // The planned routine that comes next, with its time.
+    in property <string> planned;
+    // The routines that the menu offers when no session runs.
+    in property <[string]> others;
+    in property <bool> awake;
+    in property <bool> can-keep-awake;
+    callback main-action; callback skip; callback add-minute; callback stop;
+    callback start-planned; callback start(int);
+    callback open; callback mini; callback switch-awake; callback settings; callback quit;
+
+    icon: Palette.color-scheme == ColorScheme.light ? root.black : root.white;
+    title: root.time;
+    tooltip: "Midmari";
+    // Only for a system that opens the menu with the other button.
+    clicked => { root.open(); }
+    Menu {
+        if root.live: MenuItem { title: root.line1; enabled: false; }
+        if root.live: MenuItem { title: root.line2; enabled: false; }
+        if root.live: MenuSeparator { }
+        if !root.live && root.planned != "": MenuItem { title: root.planned; activated => { root.start-planned(); } }
+        MenuItem { title: root.action; activated => { root.main-action(); } }
+        if root.live: MenuItem { title: @tr("Skip step"); activated => { root.skip(); } }
+        if root.live: MenuItem { title: @tr("Add 1 minute"); activated => { root.add-minute(); } }
+        if root.live: MenuItem { title: @tr("Stop"); activated => { root.stop(); } }
+        for name[k] in root.live ? [] : root.others: MenuItem { title: @tr("Start {}", name); activated => { root.start(k); } }
+        MenuSeparator { }
+        MenuItem { title: @tr("Open Midmari"); activated => { root.open(); } }
+        MenuItem { title: @tr("Mini window"); activated => { root.mini(); } }
+        if root.can-keep-awake: MenuItem { title: @tr("Keep the screen awake"); checkable: true; checked: root.awake; activated => { root.switch-awake(); } }
+        MenuSeparator { }
+        MenuItem { title: @tr("Settings"); activated => { root.settings(); } }
+        MenuItem { title: @tr("Quit"); activated => { root.quit(); } }
+    }
+}

@@ -1,0 +1,17 @@
+import { Theme } from "../theme/theme.slint";
+
+// Something goes on for a while, and nobody knows how long. A spoke changes ten times a second, so little is drawn.
+export component Spinner inherits Rectangle {
+    in property <string> label;
+    property <int> step;
+    width: 20px; height: 20px;
+    accessible-role: text; accessible-label: root.label;
+    Timer { interval: 100ms; running: true; triggered => { root.step = mod(root.step + 1, 8); } }
+    for k in 8: Path {
+        viewbox-width: 20; viewbox-height: 20;
+        stroke: Theme.ink; stroke-width: 2px; stroke-line-cap: round;
+        opacity: 1 - 0.11 * mod(root.step - k + 8, 8);
+        MoveTo { x: 10 + 4.5 * cos(k * 45deg); y: 10 + 4.5 * sin(k * 45deg); }
+        LineTo { x: 10 + 8 * cos(k * 45deg); y: 10 + 8 * sin(k * 45deg); }
+    }
+}

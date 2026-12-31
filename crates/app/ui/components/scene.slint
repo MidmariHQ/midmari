@@ -1,0 +1,198 @@
+import { Theme } from "../theme/theme.slint";
+import { Stage, Moves, Movement, Passing } from "movers.slint";
+
+// `own` is a picture that a person added.
+export enum Place { glow, rain, snow, autumn, lanterns, desert, train, sea, beach, north, hills, ramadan, own }
+
+// Everything that shows of one scene: its picture, and what moves over it in each theme. The key is different for
+// each look, so a new one fades in. In a scene that rests, the parts of the picture itself stand still too.
+export struct SceneLook { key: string, place: Place, dark: image, light: image, moves-dark: [Moves], moves-light: [Moves], rests: bool }
+
+// The choices in the menus, the settings, and the routines.
+export global Scenes {
+    // The first one is "Same as routine".
+    in property <[string]> names;
+    // The choices of a routine start with "None", and those of a step with "Same as routine".
+    // A step on the treadmill has a scene of its own without a choice, so its list starts with "Automatic".
+    in property <[string]> own-names;
+    in property <[string]> step-names;
+    in property <[string]> walk-names;
+}
+
+// Portrait and landscape have their own picture. The picture fills the window, and its middle stands under the ring.
+component Picture inherits Rectangle {
+    in property <image> wide;
+    in property <image> tall;
+    in property <bool> portrait;
+    in property <length> cx;
+    in property <length> unit;
+    in property <length> top;
+    property <length> long: (root.portrait ? 552.6 : 1600) * root.unit;
+    clip: true;
+    Image {
+        width: root.long; height: 1000 * root.unit; image-fit: fill;
+        x: clamp(root.cx - root.long * (root.portrait ? 0.5 : 0.42), root.width - root.long, 0px);
+        y: root.top;
+        source: root.portrait ? root.tall : root.wide;
+    }
+}
+
+component Still inherits Rectangle {
+    in property <SceneLook> look;
+    property <Place> place: root.look.place;
+    in property <length> cx;
+    in property <length> unit;
+    in property <length> top;
+    in property <bool> portrait;
+    background: Theme.page;
+    cache-rendering-hint: true;
+    if root.place == Place.own: Image { width: 100%; height: 100%; image-fit: cover; source: Theme.light ? root.look.light : root.look.dark; }
+    if root.place == Place.rain: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/rain-light.jpg") : @image-url("../scenes/rain-dark.jpg"); tall: self.wide; }
+    if root.place == Place.snow: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/snow-wide-light.jpg") : @image-url("../scenes/snow-wide-dark.jpg"); tall: Theme.light ? @image-url("../scenes/snow-tall-light.jpg") : @image-url("../scenes/snow-tall-dark.jpg"); }
+    if root.place == Place.autumn: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/autumn-wide-light.jpg") : @image-url("../scenes/autumn-wide-dark.jpg"); tall: Theme.light ? @image-url("../scenes/autumn-tall-light.jpg") : @image-url("../scenes/autumn-tall-dark.jpg"); }
+    if root.place == Place.lanterns: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/lanterns-wide-light.jpg") : @image-url("../scenes/lanterns-wide-dark.jpg"); tall: Theme.light ? @image-url("../scenes/lanterns-tall-light.jpg") : @image-url("../scenes/lanterns-tall-dark.jpg"); }
+    if root.place == Place.desert: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/desert-wide-light.jpg") : @image-url("../scenes/desert-wide-dark.jpg"); tall: Theme.light ? @image-url("../scenes/desert-tall-light.jpg") : @image-url("../scenes/desert-tall-dark.jpg"); }
+    if root.place == Place.train: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/train-wide-light.jpg") : @image-url("../scenes/train-wide-dark.jpg"); tall: Theme.light ? @image-url("../scenes/train-tall-light.jpg") : @image-url("../scenes/train-tall-dark.jpg"); }
+    if root.place == Place.sea: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/sea-wide-light.jpg") : @image-url("../scenes/sea-wide-dark.jpg"); tall: Theme.light ? @image-url("../scenes/sea-tall-light.jpg") : @image-url("../scenes/sea-tall-dark.jpg"); }
+    if root.place == Place.beach: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/beach-wide-light.jpg") : @image-url("../scenes/beach-wide-dark.jpg"); tall: Theme.light ? @image-url("../scenes/beach-tall-light.jpg") : @image-url("../scenes/beach-tall-dark.jpg"); }
+    if root.place == Place.north: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/north-wide-light.jpg") : @image-url("../scenes/north-wide-dark.jpg"); tall: Theme.light ? @image-url("../scenes/north-tall-light.jpg") : @image-url("../scenes/north-tall-dark.jpg"); }
+    if root.place == Place.ramadan: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/ramadan-wide-light.jpg") : @image-url("../scenes/ramadan-wide-dark.jpg"); tall: Theme.light ? @image-url("../scenes/ramadan-tall-light.jpg") : @image-url("../scenes/ramadan-tall-dark.jpg"); }
+    if root.place == Place.hills: Picture { portrait: root.portrait; cx: root.cx; unit: root.unit; top: root.top; wide: Theme.light ? @image-url("../scenes/hills-light.jpg") : @image-url("../scenes/hills-dark.jpg"); tall: self.wide; }
+}
+
+component Veil inherits Rectangle {
+    in property <Place> place;
+    in property <Stage> stage;
+    // A painted picture has many colors, so it needs calmer ground than rain or hills.
+    property <bool> painted: root.place != Place.rain && root.place != Place.hills;
+    property <float> calmness: root.painted ? 0.55 : 0.78;
+    // A painted picture goes on under the ring, and fades out over half of the room there.
+    property <length> faded: root.stage.calm + (root.painted ? max(0px, root.height - root.stage.calm) * 0.5 : 0px);
+    cache-rendering-hint: true;
+    // The view takes the color of the page towards the bottom, so the controls stand on calm ground.
+    if root.place != Place.hills: Rectangle {
+        y: max(0px, root.stage.calm - root.stage.ring * (root.painted ? 0.06 : 0.5)); height: root.faded - self.y;
+        background: @linear-gradient(180deg, Theme.page.with-alpha(0), Theme.page.with-alpha(root.calmness));
+    }
+    if root.place != Place.hills: Rectangle {
+        y: root.faded; height: root.height - root.faded;
+        background: @linear-gradient(180deg, Theme.page.with-alpha(root.calmness), Theme.page.with-alpha(root.painted ? 0.85 : 0.96));
+    }
+    // Calm ground behind the time, and behind the words at the top or at the side.
+    Rectangle {
+        // A picture with many colors needs calm ground under the ring too.
+        property <float> rim: root.painted ? (Theme.light ? 0.66 : 0.58) : (Theme.light ? 0.27 : 0.22);
+        x: root.stage.cx - root.stage.ring / 2; y: root.stage.cy - root.stage.ring / 2; width: root.stage.ring; height: root.stage.ring;
+        background: @radial-gradient(circle root.stage.ring / 2, Theme.veil.with-alpha(Theme.light ? 0.86 : root.painted ? 0.84 : 0.72) 0%, Theme.veil.with-alpha(Theme.light || root.painted ? 0.8 : 0.64) 72%, Theme.veil.with-alpha(rim) 90.5%, Theme.veil.with-alpha(0) 100%);
+    }
+    if !root.stage.beside: Rectangle {
+        y: 0; height: root.stage.veil-top;
+        background: @linear-gradient(180deg, Theme.veil.with-alpha(0.82) 0%, Theme.veil.with-alpha(0.7) 60%, Theme.veil.with-alpha(0) 100%);
+    }
+    if root.stage.beside: Rectangle {
+        property <float> side: root.painted ? 0.93 : 0.8;
+        x: root.stage.cx + root.stage.ring / 2; width: root.width - self.x;
+        background: @linear-gradient(90deg, Theme.veil.with-alpha(0) 0%, Theme.veil.with-alpha(side) 18%, Theme.veil.with-alpha(side) 100%);
+    }
+}
+
+// A still picture that fills the window, with a few small parts that move while a session runs.
+component Scene inherits Rectangle {
+    in property <SceneLook> look;
+    property <Place> place: root.look.place;
+    in property <Stage> stage;
+    in property <bool> moving;
+    in property <float> phase;
+
+    // The rainy room and the hills have one picture for every shape of the window.
+    property <bool> portrait: root.painted && root.width < root.height * 0.7;
+    // A thousandth of the height of the picture, and the place of its top. The ground of a painted picture meets the
+    // lower edge of the ring.
+    property <length> unit: max(root.height / 1000, root.width / (root.portrait ? 552.6 : 1600));
+    property <bool> painted: root.place != Place.rain && root.place != Place.hills;
+    property <length> top: min((root.height - 1000 * root.unit) / 2, root.painted ? root.stage.calm - 660 * root.unit : root.height);
+    property <float> now: root.moving && !root.look.rests ? root.phase : 0;
+
+    Still { look: root.look; cx: root.stage.cx; unit: root.unit; top: root.top; portrait: root.portrait; }
+    if root.place == Place.train: Passing {
+        source: Theme.light ? @image-url("../scenes/train-near-light.png") : @image-url("../scenes/train-near-dark.png");
+        y: root.top + 480 * root.unit; height: 520 * root.unit; unit: root.unit; phase: root.now; speed: 38;
+    }
+    // Two curtains pass each other, and each grows brighter and darker, so the lights seem to wave.
+    if root.place == Place.north && !Theme.light: Rectangle {
+        for c in [{ speed: 9, wave: 13 }, { speed: -14, wave: 19 }]: Passing {
+            source: @image-url("../scenes/north-lights.png");
+            opacity: 0.6 + 0.4 * sin(root.now / c.wave * 360deg);
+            y: root.top; height: 340 * root.unit; unit: root.unit; phase: root.now; speed: c.speed;
+        }
+    }
+    Veil { place: root.place; stage: root.stage; }
+    for kind in root.moving ? (Theme.light ? root.look.moves-light : root.look.moves-dark) : []: Movement {
+        kind: kind; stage: root.stage; phase: root.phase;
+        dunes: min(root.top + 600 * root.unit, root.stage.calm - 60 * root.unit); depth: 100 * root.unit;
+    }
+}
+
+// A scene in a small frame, without a ring or words over it.
+export component Preview inherits Rectangle {
+    in property <SceneLook> look;
+    property <float> phase;
+    clip: true; background: Theme.fill;
+    Scene {
+        look: root.look; moving: !Theme.less-motion; phase: root.phase;
+        stage: { right: root.width, cx: root.width / 2, cy: -100px, ring: 0px, calm: root.height, veil-top: 0px, beside: false };
+    }
+    // A clip inside another one loses its round corners, so a frame in the color of the page draws them.
+    Rectangle {
+        x: -20px; y: -20px; width: root.width + 40px; height: root.height + 40px;
+        border-width: 20px; border-radius: 40px; border-color: Theme.page;
+    }
+    Timer { interval: 50ms; running: !Theme.less-motion; triggered => { root.phase += 0.05; } }
+}
+
+// Shows one scene, and fades to the next one. A new scene goes into the layer that is free. When the fade is over, the
+// old scene leaves its layer, so it costs nothing.
+export component Backdrop inherits Rectangle {
+    in property <SceneLook> look;
+    in property <Stage> stage;
+    in property <bool> moving;
+    in property <float> phase;
+
+    property <SceneLook> under;
+    property <SceneLook> over;
+    property <bool> on-over: false;
+    property <string> shown: root.on-over ? root.over.key : root.under.key;
+    property <string> key: root.look.key;
+
+    // A change during a fade waits until the fade is over, so no picture jumps.
+    function follow() {
+        if (root.key != root.shown && !fading.running) {
+            if (root.on-over) { root.under = root.look; } else { root.over = root.look; }
+            root.on-over = !root.on-over;
+            fading.running = true;
+        }
+    }
+    init => { root.under = root.look; }
+    changed key => { root.follow(); }
+
+    fading := Timer {
+        interval: max(Theme.scene-fade, 1ms); running: false;
+        triggered => {
+            self.running = false;
+            if (root.on-over) { root.under = { key: "" }; } else { root.over = { key: "" }; }
+            root.follow();
+        }
+    }
+    // Both layers always exist, because a layer that appears with its scene would not fade.
+    Rectangle {
+        // The layer over it covers it, except when the next scene is none.
+        opacity: root.on-over && root.over.place == Place.glow ? 0 : 1;
+        animate opacity { duration: Theme.scene-fade; easing: ease-in-out; }
+        if root.under.place != Place.glow: Scene { look: root.under; stage: root.stage; moving: root.moving; phase: root.phase; }
+    }
+    Rectangle {
+        opacity: root.on-over ? 1 : 0;
+        animate opacity { duration: Theme.scene-fade; easing: ease-in-out; }
+        if root.over.place != Place.glow: Scene { look: root.over; stage: root.stage; moving: root.moving; phase: root.phase; }
+    }
+}

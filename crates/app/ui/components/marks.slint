@@ -1,0 +1,107 @@
+import { Theme } from "../theme/theme.slint";
+import { Label } from "base.slint";
+
+// The steps of a session as a small ring: one path for each kind, and one for what did not run.
+export struct RingPaths { focus: string, rest: string, prepare: string, open: string }
+
+component Arc inherits Path {
+    in property <length> size;
+    // Slint makes a path smaller by the width of its stroke, so this adds it back.
+    width: root.size + self.stroke-width; height: self.width;
+    x: -self.stroke-width / 2; y: self.x;
+    viewbox-width: 100; viewbox-height: 100;
+}
+
+export component MiniRing inherits Rectangle {
+    in property <RingPaths> paths;
+    // The width of the line, of a ring that is 100 wide.
+    in property <float> line: 9;
+    in property <color> focus-tint: Theme.focus;
+    in property <color> rest-tint: Theme.rest;
+    in property <color> prepare-tint: Theme.prepare;
+    property <length> stroke: root.width * root.line / 100;
+    height: root.width;
+    if root.paths.open != "": Arc { size: root.width; commands: root.paths.open; stroke: Theme.ink.with-alpha(0.22); stroke-width: root.stroke; }
+    if root.paths.focus != "": Arc { size: root.width; commands: root.paths.focus; stroke: root.focus-tint; stroke-width: root.stroke; }
+    if root.paths.rest != "": Arc { size: root.width; commands: root.paths.rest; stroke: root.rest-tint; stroke-width: root.stroke; }
+    if root.paths.prepare != "": Arc { size: root.width; commands: root.paths.prepare; stroke: root.prepare-tint; stroke-width: root.stroke; }
+}
+
+// The sign of a category: 0 for training, 1 for work, 2 for study.
+export component CategoryMark inherits Rectangle {
+    in property <int> category;
+    in property <bool> bare;
+    property <color> tint: Theme.of-category(root.category);
+    width: 32px; height: 32px; border-radius: 16px;
+    background: root.bare ? transparent : root.tint.with-alpha(0.18);
+    Path {
+        width: 20px; height: 20px; viewbox-width: 24; viewbox-height: 24;
+        stroke: root.tint; stroke-width: 2px; stroke-line-cap: round; stroke-line-join: round;
+        commands: root.category == 0 ? "M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"
+            : root.category == 1 ? "M5 8h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V5h6v3M4 13h16"
+            : "M12 7c-2-1.500-5-2-8-2v13c3 0 6 .5 8 2 2-1.500 5-2 8-2V5c-3 0-6 .5-8 2zM12 7v13";
+    }
+}
+
+// A quiet card, for rows.
+export component Flat inherits Rectangle {
+    background: Theme.low;
+    border-radius: 22px;
+    drop-shadow-blur: Theme.light ? 18px : 0px; drop-shadow-offset-y: 6px; drop-shadow-color: Theme.light ? Theme.shadow : transparent;
+}
+
+// A wave of color behind a corner of the glass card. Its size follows the card, up to a limit.
+component Wave inherits Path {
+    stroke-width: 0px;
+}
+
+// The same wave as the glass shows it, with soft edges. The picture has a margin of 40 around the wave for them.
+component Glow inherits Image {
+    image-fit: fill;
+    // White text on the brightest spot keeps a contrast of 4.5 to 1.
+    opacity: 0.55;
+}
+
+// The card with the numbers that matter most on a screen: dark glass over two waves of color, which come out behind it.
+export component Hero inherits Rectangle {
+    property <length> out: 9px;
+    // A path keeps its proportions, so the height and the width go together.
+    property <length> first-height: min(root.height * 0.78, root.width * 0.4, 190px);
+    property <length> first-width: root.first-height * 140 / 120;
+    property <length> last-height: min(root.height * 0.8, root.width * 0.42, 200px);
+    property <length> last-width: root.last-height * 180 / 130;
+    Wave {
+        x: -root.out; y: -root.out; width: root.first-width; height: root.first-height;
+        viewbox-width: 140; viewbox-height: 120;
+        fill: @linear-gradient(130deg, #ff8a1f 0%, #ff3d5a 50%, #e0189a 100%);
+        commands: "M0 58C0 20 18 0 62 0C122 0 146 14 132 42C116 72 92 74 72 100C56 120 0 128 0 58Z";
+    }
+    Wave {
+        x: root.width - self.width + root.out; y: root.height - self.height + root.out; width: root.last-width; height: root.last-height;
+        viewbox-width: 180; viewbox-height: 130;
+        fill: @linear-gradient(50deg, #d81b9c 0%, #ff4a4a 50%, #ff9a2a 100%);
+        commands: "M180 52C180 108 158 130 104 130C44 130 -8 126 4 100C18 70 64 90 96 62C122 40 180 -14 180 52Z";
+    }
+    Rectangle { border-radius: 24px; background: #37325f; drop-shadow-blur: 18px; drop-shadow-offset-y: 8px; drop-shadow-color: #00000055; }
+    Rectangle {
+        border-radius: 24px; clip: true;
+        background: @linear-gradient(120deg, #4a4577 0%, #353160 55%, #37325f 100%);
+        Glow {
+            source: @image-url("glow-first.png");
+            x: -root.out - self.width * 40 / 220; y: -root.out - self.height * 40 / 200;
+            width: root.first-width * 220 / 140; height: root.first-height * 200 / 120;
+        }
+        Glow {
+            source: @image-url("glow-last.png");
+            x: root.width + root.out - self.width * 220 / 260; y: root.height + root.out - self.height * 170 / 210;
+            width: root.last-width * 260 / 180; height: root.last-height * 210 / 130;
+        }
+    }
+    // The light on the edge of the glass.
+    Rectangle { border-radius: 24px; border-width: 1px; border-color: #ffffff3d; }
+    @children
+}
+
+export component Heading inherits Label {
+    color: Theme.ink; font-size: Theme.part-size; font-weight: 600;
+}

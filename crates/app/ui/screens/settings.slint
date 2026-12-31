@@ -1,0 +1,387 @@
+import { TitleBar } from "../components/title.slint";
+import { Scenes } from "../components/scene.slint";
+import { Theme } from "../theme/theme.slint";
+import { Group } from "../components/group.slint";
+import { Sounds } from "../components/sounds.slint";
+import { AboutSlint } from "std-widgets.slint";
+import { SceneBook, SceneStrip, ScenesPage, ScenePage } from "scenes.slint";
+import { MillBook } from "../components/mills.slint";
+import { MillsPage, MillPage } from "treadmills.slint";
+import { Pill, RoundPill } from "../components/buttons.slint";
+import { Press, Icon, Label, Line, Keys } from "../components/base.slint";
+import { Hexa, Pose } from "../components/hexa.slint";
+import { Stepper } from "../controls/fields.slint";
+import { AppSwitch, AppSlider, AppField, AppList, AppAction } from "../controls/form.slint";
+
+export struct CalendarRow { name: string, on: bool }
+export struct LinkRow { name: string, note: string, bad: bool }
+
+// What the settings show and change.
+export global SettingsPanel {
+    // Whether the panel shows, and the way to close it.
+    in property <bool> open; callback leave;
+    // A computer. A phone has no login, no shortcut for every app, and no power supply to come back to.
+    in property <bool> desktop: true;
+    // The system has a folder for downloads.
+    in property <bool> downloads: true;
+    // Whether the system opens the app at login, and whether it waits for the person to allow it.
+    in-out property <bool> login; in property <bool> login-waits; in property <bool> can-login: true;
+    callback set-login(bool); callback allow-login;
+    // The keys that work in every app, such as "⌃⌥M", or nothing.
+    in property <string> keys; in property <string> keys-problem; in property <string> modifiers: @tr("Control, Option, and Command");
+    in property <bool> keying; in property <bool> can-keys: true;
+    callback set-keys; callback leave-keys; callback remove-keys;
+    // Whether the page about the app is open.
+    in-out property <bool> about;
+    in property <string> version;
+    in-out property <bool> awake: true;
+    in-out property <int> look: 1;
+    // The system first, and then the languages in the order of the app.
+    in-out property <int> language;
+    in-out property <int> scene;
+    in-out property <bool> less-motion;
+    in-out property <bool> save-battery: true;
+    in-out property <int> sound;
+    in-out property <bool> alerts: true;
+    in-out property <float> alert-volume: 100;
+    in-out property <bool> scene-sound: true;
+    in-out property <float> scene-volume: 100;
+    in property <bool> can-make-way: true;
+    in-out property <bool> makes-way: true;
+    in-out property <bool> notify: true;
+    in property <string> notify-note;
+    // The words of the button that asks for the permission, or nothing.
+    in property <string> notify-action;
+    in property <bool> can-notify: true;
+    in property <bool> can-keep-awake: true;
+    // The system asks every app for less motion.
+    in property <bool> system-less-motion;
+
+    // Whether the app offers calendars and Slack.
+    in property <bool> accounts;
+    // The connected workspace of Slack, or no name.
+    in property <string> slack-name; in property <string> slack-problem;
+    in property <bool> slack-offered: true; in property <bool> slack-waits; in property <bool> slack-again;
+    in-out property <string> slack-status: @tr("Focusing"); in-out property <bool> slack-quiet: true;
+    callback connect-slack; callback leave-slack; callback disconnect-slack;
+    // The working hours, such as "09:00".
+    in property <string> work-starts: "09:00"; in property <string> work-ends: "18:00";
+    in-out property <int> free-around: 1;
+    // Whether the hours end, and the steps or the new time.
+    callback step-hours(bool, int); callback enter-hours(bool, string);
+    // The calendar of the system, and the calendars in it.
+    in property <bool> has-calendar: true; in property <bool> calendar-on; in property <bool> calendar-refused;
+    in property <string> calendar-note; in property <[CalendarRow]> calendars;
+    in property <[LinkRow]> links; in property <bool> link-waits; in property <string> link-problem;
+    // The calendar for the planned routines. The first choice is none.
+    in property <[string]> own-calendars; in property <int> own-calendar; in property <string> own-note;
+    callback pick-own-calendar(int);
+    callback connect-calendar; callback leave-calendar; callback read-calendars; callback show-calendar(int, bool);
+    callback add-link(string); callback remove-link(int);
+    // Shows the style of the menus.
+    in property <bool> testing;
+    in property <string> style;
+
+    // What the app keeps, such as "12 sessions". Nothing when it keeps nothing.
+    in property <string> kept;
+    in property <string> data-note;
+    // What the last import added, or why it failed.
+    in property <string> import-note;
+    callback export; callback import; callback delete-all;
+
+    // One of the values changed.
+    callback changed-by-hand;
+    // Plays the sound of focus, rest, or finish: 0, 1, or 2.
+    callback listen(int);
+    callback allow-notifications;
+}
+
+// The row that opens the page about the app.
+component AboutRow inherits Press {
+    label: @tr("About Midmari {}", SettingsPanel.version);
+    height: 60px; border-radius: 16px;
+    background: self.pressed ? Theme.ink.with-alpha(0.16) : self.hovered ? Theme.ink.with-alpha(0.08) : transparent;
+    Line {
+        padding-left: 14px; padding-right: 14px; spacing: 12px;
+        VerticalLayout { alignment: center; Hexa { width: 38px; pose: Pose.waves; } }
+        VerticalLayout {
+            alignment: center; spacing: 2px; horizontal-stretch: 1;
+            Label { text: "Midmari \{SettingsPanel.version}"; color: Theme.ink; font-size: Theme.row-size; font-weight: 500; overflow: elide; accessible-role: none; }
+            Label { text: @tr("What Midmari does"); color: Theme.soft; font-size: Theme.note-size; overflow: elide; accessible-role: none; }
+        }
+        VerticalLayout { alignment: center; Icon { width: 20px; height: 20px; tint: Theme.soft; commands: Theme.next-icon; } }
+    }
+}
+
+component AboutPage inherits Flickable {
+    content-width: self.width; content-height: max(root.height, words.preferred-height);
+    words := VerticalLayout {
+        y: 0; width: root.width; height: max(root.height, self.preferred-height);
+        padding: 20px; spacing: 20px;
+        TitleBar { title: @tr("About"); to: @tr("Settings"); size: 24px; back => { SettingsPanel.about = false; } }
+        VerticalLayout {
+            spacing: 4px; padding-top: 12px; vertical-stretch: 0; alignment: start;
+            HorizontalLayout { alignment: center; Hexa { width: 120px; pose: Pose.waves; } }
+            Rectangle { height: 8px; }
+            Label { text: "Midmari"; color: Theme.ink; font-size: Theme.number-size; font-weight: 700; horizontal-alignment: center; }
+            Label { text: @tr("Version {}", SettingsPanel.version); color: Theme.soft; font-size: Theme.row-size; horizontal-alignment: center; }
+            Label { text: "© 2026 Mohamed Rekiba"; color: Theme.soft; font-size: Theme.row-size; horizontal-alignment: center; }
+        }
+        VerticalLayout {
+            spacing: 14px; padding-left: 12px; padding-right: 12px; vertical-stretch: 0; alignment: start;
+            Label { text: @tr("Midmari means “my track” in Arabic. It times your work, study, and training sessions and helps you plan your day around them."); color: Theme.ink; font-size: Theme.row-size; horizontal-alignment: center; wrap: word-wrap; }
+        }
+        Rectangle { vertical-stretch: 1; }
+        // The license of Slint asks for this. Its logo is never less than 48 pixels high.
+        HorizontalLayout { alignment: center; AboutSlint { width: 128px; } }
+    }
+}
+
+// One page of the panel. It comes in from the right, over the page before it, which moves a little to the left.
+component Page inherits Rectangle {
+    // 1 when the page is still outside, 0 when it is open, and less when another one covers it.
+    in property <float> away;
+    x: (Theme.rtl ? -1 : 1) * self.away * self.width * (self.away > 0 ? 1 : 0.3); y: 0;
+    background: Theme.page; clip: true;
+}
+
+// The settings, in a panel at the side of the window where a line of text ends.
+export component SettingsScreen inherits Rectangle {
+    // A question over the window has the keys.
+    in property <bool> waits;
+    // The own sound that asks before it goes, or -1.
+    property <int> removes: -1;
+    property <bool> asks-to-delete;
+
+    background: Theme.page; clip: true;
+    // Keeps the pointer away from the screen under it.
+    TouchArea { }
+    init => { keys.focus(); }
+    // The page that shows. It is between two numbers while one page slides over the other.
+    property <float> at: SceneBook.page;
+    animate at { duration: Theme.slide; easing: ease-out; }
+    property <float> mills-at: MillBook.page;
+    animate mills-at { duration: Theme.slide; easing: ease-out; }
+    property <float> about-at: SettingsPanel.about ? 1 : 0;
+    animate about-at { duration: Theme.slide; easing: ease-out; }
+    property <bool> about: SettingsPanel.about;
+    changed about => { keys.focus(); }
+    // The control with the focus can be on the page that leaves.
+    property <int> page: SceneBook.page;
+    changed page => { keys.focus(); }
+    property <int> mill-page: MillBook.page;
+    changed mill-page => { keys.focus(); }
+    changed waits => { if (!root.waits) { keys.focus(); } }
+    // Tab stays in the panel: at one end it goes on from the other.
+    FocusScope { width: 0; height: 0; focus-gained(why) => { if (why == FocusReason.tab-navigation) { end.focus(); } } }
+    // It goes back, as the arrow does.
+    keys := FocusScope {
+    focus-on-tab-navigation: false;
+    key-pressed(e) => { if (Keys.goes-back(e.text)) { if (SettingsPanel.about) { SettingsPanel.about = false; } else if (SceneBook.page > 0) { SceneBook.turn(SceneBook.page - 1); } else if (MillBook.page > 0) { MillBook.turn(MillBook.page - 1); } else { SettingsPanel.leave(); } return accept; } reject }
+    Page {
+    visible: root.at < 1 && root.mills-at < 1 && root.about-at < 1; away: -max(root.at, root.mills-at, root.about-at);
+    Flickable {
+        // Without a width of its own, a page is as wide as its longest word, such as a path, and moves to the side.
+        content-width: self.width; content-height: list.preferred-height;
+        list := VerticalLayout {
+            y: 0;
+            width: root.width;
+            padding: 20px; spacing: 20px; alignment: start;
+            TitleBar { title: @tr("Settings"); to: "Midmari"; size: 24px; back => { SettingsPanel.leave(); } }
+            Group {
+                title: @tr("General");
+                if SettingsPanel.desktop: AppSwitch {
+                    label: @tr("Open at login"); enabled: SettingsPanel.can-login; checked <=> SettingsPanel.login;
+                    note: SettingsPanel.can-login ? "" : @tr("Not available on this system. Add Midmari to your startup apps manually.");
+                    toggled(on) => { SettingsPanel.set-login(on); }
+                }
+                if SettingsPanel.login-waits: AppAction { label: @tr("Waiting for your permission"); note: @tr("Turn on Midmari in your system's login items"); Pill { label: @tr("Open System Settings"); main: true; clicked => { SettingsPanel.allow-login(); } } }
+                if SettingsPanel.desktop: AppAction {
+                    label: @tr("Shortcut"); bad: SettingsPanel.keys-problem != "" && SettingsPanel.can-keys;
+                    note: !SettingsPanel.can-keys ? @tr("Your system doesn't support shortcuts for all apps. The mini window has the same controls.")
+                        : SettingsPanel.keys-problem != "" ? SettingsPanel.keys-problem
+                        : SettingsPanel.keying ? @tr("Hold two of these keys: {}. Then press another key", SettingsPanel.modifiers) : @tr("Start and pause from any app");
+                    if SettingsPanel.can-keys && !SettingsPanel.keying: Pill { label: SettingsPanel.keys != "" ? SettingsPanel.keys : @tr("Set"); words: SettingsPanel.keys != "" ? @tr("Change the shortcut {}", SettingsPanel.keys) : @tr("Set a shortcut"); clicked => { SettingsPanel.set-keys(); } }
+                    if SettingsPanel.can-keys && !SettingsPanel.keying && SettingsPanel.keys != "": Pill { label: @tr("Remove"); words: @tr("Remove shortcut"); clicked => { SettingsPanel.remove-keys(); } }
+                    if SettingsPanel.keying: Pill { label: @tr("Cancel"); words: @tr("Keep current shortcut"); clicked => { SettingsPanel.leave-keys(); } }
+                }
+                AppSwitch {
+                    label: @tr("Keep the screen awake"); enabled: SettingsPanel.can-keep-awake; checked <=> SettingsPanel.awake;
+                    note: SettingsPanel.can-keep-awake ? SettingsPanel.desktop ? @tr("While the window is open or a session is running") : @tr("While Midmari is on screen") : @tr("Not available on this system");
+                    toggled => { SettingsPanel.changed-by-hand(); }
+                }
+            }
+            Group {
+                title: @tr("Your day");
+                AppAction { label: @tr("Workday starts"); Stepper { value: SettingsPanel.work-starts; label: @tr("start of workday"); step(n) => { SettingsPanel.step-hours(false, n); } entered(text) => { SettingsPanel.enter-hours(false, text); } } }
+                AppAction { label: @tr("Workday ends"); Stepper { value: SettingsPanel.work-ends; label: @tr("end of workday"); step(n) => { SettingsPanel.step-hours(true, n); } entered(text) => { SettingsPanel.enter-hours(true, text); } } }
+                AppList { label: @tr("Buffer around meetings"); choices: [@tr("None"), @tr("5 min"), @tr("10 min"), @tr("15 min")]; current <=> SettingsPanel.free-around; picked => { SettingsPanel.changed-by-hand(); } }
+            }
+            if SettingsPanel.accounts: Group {
+                title: @tr("Calendars");
+                if SettingsPanel.has-calendar: AppAction {
+                    label: @tr("Calendar app"); note: SettingsPanel.calendar-note; bad: SettingsPanel.calendar-refused;
+                    if !SettingsPanel.calendar-on: Pill { label: @tr("Connect"); words: @tr("Connect calendar"); clicked => { SettingsPanel.connect-calendar(); } }
+                    if SettingsPanel.calendar-refused: Pill { label: @tr("Allow"); words: @tr("Allow calendar access"); main: true; clicked => { SettingsPanel.connect-calendar(); } }
+                    if SettingsPanel.calendar-on && !SettingsPanel.calendar-refused: Pill { label: @tr("Disconnect"); words: @tr("Disconnect calendar"); clicked => { SettingsPanel.leave-calendar(); } }
+                }
+                if SettingsPanel.calendar-refused: AppAction { label: @tr("Continue without calendar access"); Pill { label: @tr("Disconnect"); words: @tr("Disconnect calendar"); clicked => { SettingsPanel.leave-calendar(); } } }
+                for calendar[k] in SettingsPanel.calendars: AppSwitch { label: calendar.name; checked: calendar.on; toggled(on) => { SettingsPanel.show-calendar(k, on); } }
+                if SettingsPanel.calendar-on && SettingsPanel.own-calendars.length > 1: AppList { label: @tr("Add routines to a calendar"); note: SettingsPanel.own-note; choices: SettingsPanel.own-calendars; chosen: SettingsPanel.own-calendar; picked(n) => { SettingsPanel.pick-own-calendar(n); } }
+                for link[k] in SettingsPanel.links: AppAction {
+                    label: link.name; note: link.note; bad: link.bad;
+                    if link.bad: Pill { label: @tr("Try again"); words: @tr("Reload {}", link.name); main: true; clicked => { SettingsPanel.read-calendars(); } }
+                    Pill { label: @tr("Remove"); words: @tr("Remove the calendar {}", link.name); clicked => { SettingsPanel.remove-link(k); } }
+                }
+                address := AppField {
+                    // A new link is in the list, so the field is free for the next one.
+                    property <int> count: SettingsPanel.links.length;
+                    changed count => { self.text = ""; }
+                    label: @tr("Calendar link"); note: @tr("Paste a calendar link (ICS). It's kept in your system's secure storage."); placeholder: @tr("Paste a calendar link");
+                }
+                AppAction {
+                    note: SettingsPanel.link-problem != "" ? SettingsPanel.link-problem : SettingsPanel.link-waits ? @tr("Loading calendar") : ""; bad: SettingsPanel.link-problem != "";
+                    // Nobody types such an address, and a phone has no key to paste it.
+                    Pill {
+                        property <bool> empty: address.text == "";
+                        label: self.empty ? @tr("Paste") : @tr("Add"); words: self.empty ? @tr("Paste a calendar link") : @tr("Add calendar link");
+                        enabled: !SettingsPanel.link-waits;
+                        clicked => { if (self.empty) { address.paste(); } else if (self.enabled) { SettingsPanel.add-link(address.text); } }
+                    }
+                }
+            }
+            Group {
+                title: @tr("Appearance");
+                // A language has its own name in every language, so a person always finds it.
+                AppList {
+                    label: @tr("Language");
+                    choices: [@tr("System"), "العربية", "Deutsch", "English", "Français", "हिन्दी", "Русский", "Türkçe", "中文"];
+                    current <=> SettingsPanel.language; picked => { SettingsPanel.changed-by-hand(); }
+                }
+                AppList { label: @tr("Theme"); choices: [@tr("System"), @tr("Dark"), @tr("Light")]; current <=> SettingsPanel.look; picked => { SettingsPanel.changed-by-hand(); } }
+                AppSwitch {
+                    label: @tr("Reduce motion"); enabled: !SettingsPanel.system-less-motion; checked <=> SettingsPanel.less-motion;
+                    note: SettingsPanel.system-less-motion ? @tr("Turned on in your system settings") : @tr("Short fades instead of animations");
+                    toggled => { SettingsPanel.changed-by-hand(); }
+                }
+                if SettingsPanel.desktop: AppSwitch { label: @tr("Save battery"); note: @tr("Turns off scene animations on battery power"); checked <=> SettingsPanel.save-battery; toggled => { SettingsPanel.changed-by-hand(); } }
+            }
+            Group {
+                title: @tr("Alerts");
+                AppSwitch { label: @tr("Alert sound"); checked <=> SettingsPanel.alerts; toggled => { SettingsPanel.changed-by-hand(); } }
+                AppList { label: @tr("Sound"); note: @tr("For presets and new routines"); choices: Sounds.names; current <=> SettingsPanel.sound; picked => { SettingsPanel.changed-by-hand(); SettingsPanel.listen(0); } }
+                AppSlider {
+                    label: @tr("Volume"); enabled: SettingsPanel.alerts; minimum: 5; maximum: 100; step: 5; value <=> SettingsPanel.alert-volume;
+                    value-text: SettingsPanel.alert-volume + " %";
+                    edited => { SettingsPanel.changed-by-hand(); }
+                }
+                AppAction {
+                    label: @tr("Preview"); under: true;
+                    for name[k] in [@tr("Focus"), @tr("Rest"), @tr("Finish")]: Pill { label: name; words: @tr("Preview {}", name); clicked => { SettingsPanel.listen(k); } }
+                }
+                AppSwitch { label: @tr("Notifications"); note: SettingsPanel.notify-note; enabled: SettingsPanel.can-notify; checked <=> SettingsPanel.notify; toggled => { SettingsPanel.changed-by-hand(); } }
+                if SettingsPanel.notify && SettingsPanel.notify-action != "": AppAction {
+                    label: @tr("System permission");
+                    Pill { label: SettingsPanel.notify-action; main: true; clicked => { SettingsPanel.allow-notifications(); } }
+                }
+            }
+            Group {
+                title: @tr("Scenes");
+                AppAction { label: @tr("Scene"); note: @tr("For presets and new routines"); Pill { label: @tr("All scenes"); words: @tr("View and edit all scenes"); clicked => { SceneBook.turn(1); } } }
+                SceneStrip { names: Scenes.names; current <=> SettingsPanel.scene; picked => { SettingsPanel.changed-by-hand(); } }
+                AppSwitch { label: @tr("Scene sound"); note: @tr("Rain and other background sounds"); checked <=> SettingsPanel.scene-sound; toggled => { SettingsPanel.changed-by-hand(); } }
+                AppSlider {
+                    label: @tr("Scene volume"); enabled: SettingsPanel.scene-sound; minimum: 5; maximum: 100; step: 5; value <=> SettingsPanel.scene-volume;
+                    value-text: SettingsPanel.scene-volume + " %";
+                    edited => { SettingsPanel.changed-by-hand(); }
+                }
+                AppSwitch { label: @tr("Mute when other apps play"); note: SettingsPanel.can-make-way ? @tr("Mutes scenes while another app plays audio") : @tr("Your system doesn't tell Midmari when other apps play audio"); enabled: SettingsPanel.scene-sound && SettingsPanel.can-make-way; checked <=> SettingsPanel.makes-way; toggled => { SettingsPanel.changed-by-hand(); } }
+            }
+            Group {
+                title: @tr("Your sounds");
+                for name[k] in Sounds.own: AppAction {
+                    label: root.removes == k ? @tr("Remove {}?", name) : name;
+                    note: root.removes == k ? @tr("Alerts that use this sound will play the bell. Scenes that use it will be silent.") : "";
+                    if root.removes != k: RoundPill { label: @tr("Play {}", name); icon: Theme.play-icon; clicked => { Sounds.play(k); } }
+                    if root.removes == k: Pill { label: @tr("Keep"); words: @tr("Keep {}", name); clicked => { root.removes = -1; } }
+                    Pill {
+                        label: @tr("Remove"); words: root.removes == k ? @tr("Yes, remove {}", name) : @tr("Remove {}", name); main: root.removes == k;
+                        clicked => { if (root.removes == k) { root.removes = -1; Sounds.remove(k); } else { root.removes = k; } }
+                    }
+                }
+                AppAction {
+                    label: @tr("Add sound"); bad: Sounds.problem != "";
+                    note: Sounds.problem != "" ? Sounds.problem : Sounds.adding ? @tr("Loading sound") : @tr("For alerts and scenes: MP3, WAV, FLAC, OGG, or M4A. Midmari keeps its own copy.");
+                    Pill { label: @tr("Choose"); words: @tr("Choose a sound"); clicked => { Sounds.add(false); } }
+                }
+            }
+            Group {
+                title: @tr("Treadmills");
+                AppAction {
+                    label: MillBook.main.name; note: MillBook.main.note; bad: MillBook.main.bad;
+                    if MillBook.cards.length > 0: Pill { label: @tr("All treadmills"); words: @tr("View all treadmills or add one"); clicked => { MillBook.turn(1); } }
+                    if MillBook.cards.length == 0: Pill { label: @tr("Add"); words: @tr("Add treadmill"); clicked => { MillBook.turn(1); } }
+                }
+            }
+            if SettingsPanel.accounts: Group {
+                title: @tr("Slack");
+                if SettingsPanel.slack-name != "": AppAction {
+                    label: SettingsPanel.slack-name; note: SettingsPanel.slack-problem != "" ? SettingsPanel.slack-problem : @tr("Connected"); bad: SettingsPanel.slack-problem != "";
+                    if SettingsPanel.slack-again: Pill { label: @tr("Connect"); words: @tr("Reconnect Slack"); main: true; clicked => { SettingsPanel.connect-slack(); } }
+                    if !SettingsPanel.slack-again: Pill { label: @tr("Disconnect"); words: @tr("Disconnect Slack"); clicked => { SettingsPanel.disconnect-slack(); } }
+                }
+                if SettingsPanel.slack-again: AppAction { label: @tr("Use Midmari without Slack"); Pill { label: @tr("Disconnect"); words: @tr("Disconnect Slack"); clicked => { SettingsPanel.disconnect-slack(); } } }
+                if SettingsPanel.slack-name == "" && !SettingsPanel.slack-waits: AppAction {
+                    label: @tr("Slack"); bad: SettingsPanel.slack-problem != "";
+                    note: !SettingsPanel.slack-offered ? @tr("Slack isn't available in this version of Midmari") : SettingsPanel.slack-problem != "" ? SettingsPanel.slack-problem : @tr("Shows that you're focusing and pauses Slack notifications");
+                    if SettingsPanel.slack-offered: Pill { label: @tr("Connect"); words: @tr("Connect Slack"); clicked => { SettingsPanel.connect-slack(); } }
+                }
+                if SettingsPanel.slack-waits: AppAction {
+                    label: @tr("Slack"); note: @tr("Authorize Midmari in your browser");
+                    Pill { label: @tr("Cancel"); words: @tr("Cancel Slack connection"); clicked => { SettingsPanel.leave-slack(); } }
+                }
+                if SettingsPanel.slack-name != "": AppField { label: @tr("Status during focus"); note: @tr("The end time is added after your text"); placeholder: @tr("Focusing"); text <=> SettingsPanel.slack-status; edited => { SettingsPanel.changed-by-hand(); } }
+                if SettingsPanel.slack-name != "": AppSwitch { label: @tr("Pause Slack notifications"); note: @tr("During focus steps"); checked <=> SettingsPanel.slack-quiet; toggled => { SettingsPanel.changed-by-hand(); } }
+                if SettingsPanel.slack-name != "": AppAction { note: @tr("Turn this on for each routine separately."); }
+            }
+            Group {
+                title: @tr("Data");
+                AppAction {
+                    label: @tr("Export"); note: SettingsPanel.data-note != "" ? SettingsPanel.data-note : SettingsPanel.downloads ? @tr("All your data in one file, in Downloads. Pictures and sounds aren't included.") : @tr("All your data in one file, in the Files app under Midmari. Pictures and sounds aren't included.");
+                    Pill { label: @tr("Export"); clicked => { SettingsPanel.export(); } }
+                }
+                AppAction {
+                    label: @tr("Import"); note: SettingsPanel.import-note != "" ? SettingsPanel.import-note : @tr("Adds only what isn't on this device yet");
+                    Pill { label: @tr("Import"); clicked => { SettingsPanel.import(); } }
+                }
+                if SettingsPanel.kept != "": AppAction {
+                    label: root.asks-to-delete ? @tr("Delete everything?") : @tr("Delete everything");
+                    note: root.asks-to-delete ? @tr("{}. This can't be undone.", SettingsPanel.kept) : SettingsPanel.kept;
+                    if root.asks-to-delete: Pill { label: @tr("Keep"); words: @tr("Keep everything"); clicked => { root.asks-to-delete = false; } }
+                    Pill { label: @tr("Delete"); words: root.asks-to-delete ? @tr("Yes, delete everything") : @tr("Delete everything"); main: root.asks-to-delete; clicked => {
+                        if (root.asks-to-delete) { SettingsPanel.delete-all(); }
+                        root.asks-to-delete = !root.asks-to-delete;
+                    } }
+                }
+            }
+            Group {
+                title: @tr("About");
+                AboutRow { clicked => { SettingsPanel.about = true; } }
+            }
+            if SettingsPanel.testing: Label { text: SettingsPanel.style; color: Theme.soft; font-size: Theme.note-size; }
+        }
+    }
+    }
+    if root.at > 0 && root.at < 2: Page { width: root.width; height: root.height; away: 1 - root.at; ScenesPage { } }
+    if root.at > 1: Page { width: root.width; height: root.height; away: 2 - root.at; ScenePage { } }
+    if root.mills-at > 0 && root.mills-at < 2: Page { width: root.width; height: root.height; away: 1 - root.mills-at; MillsPage { } }
+    if root.mills-at > 1: Page { width: root.width; height: root.height; away: 2 - root.mills-at; MillPage { } }
+    if root.about-at > 0: Page { width: root.width; height: root.height; away: 1 - root.about-at; AboutPage { } }
+    end := FocusScope {
+        width: 0; height: 0;
+        focus-gained(why) => { if (why == FocusReason.tab-navigation) { keys.focus(); } }
+        key-pressed(e) => { if (e.text == Key.Tab) { keys.focus(); return accept; } reject }
+    }
+    }
+    Rectangle { x: Theme.side(0px, self.width, parent.width); width: 1px; background: Theme.line; }
+}
