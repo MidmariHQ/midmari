@@ -1,0 +1,116 @@
+# Release
+
+How a version of Midmari gets to other computers.
+
+## What a release has
+
+A release is on the page of the public repository, [MidmariHQ/packages](https://github.com/MidmariHQ/packages/releases), because nobody outside can download from this one. It has a text that says what is new, and the files for each system.
+
+For Macs with an Apple chip, it has one `.dmg`. A person opens the file and drags the app into the Applications folder. Homebrew installs the same file, and the `.AppImage` on Linux:
+
+```sh
+brew install --cask midmarihq/tap/midmari
+```
+
+For Linux, it has four files, each for Intel and for ARM:
+
+| File | For | Needs |
+|---|---|---|
+| `.deb` | Debian and Ubuntu | Debian 12, Ubuntu 22.04, or newer |
+| `.rpm` | Fedora and openSUSE | glibc 2.35 or newer |
+| `.pkg.tar.zst` | Arch Linux and systems based on it | A system that is up to date |
+| `.AppImage` | Other Linux systems, or use without an installation | glibc 2.35 or newer, and the usual desktop libraries |
+
+Three repositories have the same packages, for APT, DNF, and Zypper. With one of them, Midmari updates with the rest of the system. The [install page](https://github.com/MidmariHQ/packages#install) has the commands. [Decision 0032](adr/0032-downloads-on-pages.md) says why Arch has none.
+
+A package brings the libraries that it needs from the system. An AppImage uses the ones that are there, as every desktop has them.
+
+For Windows 11, it has one installer. It installs for one person, without an administrator, and puts the app in the Start menu. Its last page has a checkbox for a shortcut on the desktop. A person who removed the shortcut does not get it back with an update. A newer installer replaces the app and keeps the history. When Midmari runs, the installer asks the person to quit it first. An uninstall also keeps the history, the settings, and the tokens: "Delete everything" in the app removes them.
+
+`SHA256SUMS` has the checksum of each file.
+
+The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `https://apps.midmari.rekiba.me/` and the name always give the newest file, and the website links to it. `newest.json` beside them has the version and the size of each file.
+
+## Make a release
+
+1. Write what is new for the people who use the app in [What's new](whats-new.md), under the number of the version. Merge it to `main`.
+2. Merge the pull request of release-please. It sets the version and writes `CHANGELOG.md`, which is for this repository only.
+3. The workflow `Release` builds the files and puts them in a draft of the public repository. The draft becomes public when every file is there, so nobody finds half of a release.
+4. The workflow writes the new version and its checksums into `Casks/midmari.rb` of [MidmariHQ/homebrew-tap](https://github.com/MidmariHQ/homebrew-tap), with `scripts/cask.sh`. A trial leaves the cask as it is.
+5. The new release starts the workflow `Downloads` of `packages`. It puts the files on `apps.midmari.rekiba.me`, with the signed Linux repositories from the two newest releases. A new text of a release starts it too, so a file for a Mac that comes later gets there.
+
+The workflow stops before the builds when the version has no text, or when the variable `PUBLIC_REPOSITORY` is empty. Correct it, and run the failed jobs again on GitHub.
+
+**Try it first.** Start the workflow `Release` by hand on `main`. It builds the same files and leaves a draft with the name `trial-` and a number. Only people who can write to the public repository see it. Delete it after the check.
+
+`make installer` builds the same file on your own Mac, `make package` the Linux files on your own Linux, and `make windows` the installer for Windows.
+
+## The licenses
+
+Most libraries ask for their license text beside the app. `make installer`, `make package`, and `make windows` write one list with all of them, with the licenses of Midmari, Slint, the fonts, and the recordings. It is `LICENSES.txt` in the app and in the package, and `Licenses.txt` beside the app in `Midmari.dmg` and on Windows.
+
+`scripts/licenses.sh` writes the list. cargo-about takes the text from the package of each library, and gives the address of its source, which the license of Symphonia requires. Some packages have no text, or a text without the name of the author, so `assets/notices.txt` holds it.
+
+`make check` writes the list too, for every system. It stops when a library has no text:
+
+1. Open the address that it names, at the version in `Cargo.lock`.
+2. Copy the license, with the names of the authors, to `assets/notices.txt`, under a line with that address.
+
+After a new version of a library in `assets/notices.txt`, compare its text with the source. The check does not see a change there.
+
+## Sign the app
+
+Without a certificate, the app has a signature that only your own computer trusts. On another Mac, macOS then refuses to open it, until the person allows it in System Settings, under Privacy & Security.
+
+On a Mac, the cask for Homebrew removes the mark of a download from the app, so macOS opens it. [Decision 0031](adr/0031-homebrew-tap.md) says why. Take that step out of `scripts/cask.sh` when the app is signed.
+
+To sign the app:
+
+1. Get a paid [Apple Developer account](https://developer.apple.com/support/enrollment/).
+2. Create a certificate of the type "Developer ID Application". Add it to your keychain.
+3. Store the login for notarization, the check by Apple, in your keychain:
+   ```sh
+   xcrun notarytool store-credentials midmari
+   ```
+4. Set `MIDMARI_SIGN_IDENTITY` to the name of the certificate, and `MIDMARI_NOTARY_PROFILE` to `midmari`.
+5. Run `make installer`. It signs the app, sends it to Apple, and adds the answer to the file.
+
+The release job does not sign yet. It needs the certificate as a secret of the repository. [GitHub](github.md) has the other settings.
+
+## Check a release on macOS
+
+Use a Mac, or a new user on a Mac, that never had Midmari:
+
+1. Download the file from the release page with a browser, because macOS checks only downloaded files.
+2. Drag the app into the Applications folder, and open it. The welcome screen opens.
+3. Start a routine. macOS asks for the permission for notifications.
+4. Pause a video in another app, and start a routine with a scene that sounds. macOS asks for the permission to record the sound of the system. The scene sounds, goes quiet while the video plays, and comes back after it.
+5. In Settings, turn on "Open at login", and set a shortcut. Log out and in again.
+6. Press the shortcut in another app. The session starts.
+
+## Check a release on Windows
+
+Use a Windows 11 that never had Midmari:
+
+1. Download the file from the release page with a browser. Windows warns about an unknown publisher, because the installer has no certificate. Choose "More info", and then "Run anyway".
+2. The installer needs no administrator. At the end, it opens the app and adds a shortcut to the desktop. Midmari is in the Start menu, under "All".
+3. Start a routine, and close the window. The tray icon stays, and a click on it opens the window.
+4. Let a step end while the window is closed. A notification shows, and a click on it opens the window.
+5. In Settings, turn on "Open at login", and set a shortcut. Restart the computer.
+6. Install it again. The history is still there.
+7. Uninstall it in the settings of Windows. The app leaves the Start menu and the desktop, and nothing opens at login.
+
+## Check a release on Linux
+
+Use a computer that never had Midmari. Do it once on KDE, which shows tray icons, and once on GNOME, which needs an extension for them:
+
+1. Install the package: `sudo apt install ./Midmari-*.deb`, `sudo dnf install ./Midmari-*.rpm` on Fedora, or `sudo pacman -U ./Midmari-*.pkg.tar.zst` on Arch. The app is in the app menu, with its icon. Make the AppImage executable with `chmod +x`, and open it.
+2. Open the app, start a routine, and close the window. With a tray icon, the session goes on. Without one, the app ends.
+3. With a tray icon, open the app again from the app menu. The same session shows.
+4. Let a step end while another app is in front. A notification shows, and a click on it opens the window.
+5. Leave the computer alone during a session. The screen stays on.
+6. Let the computer sleep during a session. After it wakes, the app asks whether to resume.
+7. Change the desktop from dark to light. The app follows.
+8. In Settings, turn on "Open at login". Log out and in again. The app opens, and on KDE its tray icon shows.
+9. Install the version before this one from the repository. Update the system. It installs this version.
+10. On X11, set a shortcut, and press it in another app.

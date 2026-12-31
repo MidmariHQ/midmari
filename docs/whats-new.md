@@ -1,0 +1,16 @@
+# What's new
+
+What each version brings, for the people who use Midmari. The release page shows the text of its version.
+
+## 0.2.0
+
+The first version of Midmari, for macOS, Windows, and Linux.
+
+- **Routines:** start one that comes with the app, or make your own with the steps, the rounds, and the sounds that you want.
+- **Scenes:** a picture and a sound for the whole routine, such as rain or waves. The sound goes quiet while another app plays.
+- **My day:** your tasks and your plan for today, and the routine that fits in your free time.
+- **Stats:** goals, streaks, and the history of your sessions.
+- **Treadmill:** a Bluetooth treadmill changes its speed with each step of your walk, little by little.
+- **Languages:** English, Arabic, French, German, Turkish, Chinese, Hindi, and Russian.
+
+Your data stays on your computer.
