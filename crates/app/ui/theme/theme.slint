@@ -1,0 +1,100 @@
+import "./UbuntuSans.ttf";
+import "./NotoNaskhArabic.ttf";
+import "./NotoKufiArabic.ttf";
+import "./NotoSansDevanagari.ttf";
+import "./NotoSansSC.ttf";
+
+// The kind of a step decides its color.
+export enum Role { prepare, focus, rest }
+
+export global Theme {
+    in-out property <bool> light: false;
+    in-out property <bool> less-motion: false;
+    // The language reads from the right.
+    in property <bool> rtl: false;
+    // Where a line of text starts.
+    out property <TextHorizontalAlignment> start: rtl ? TextHorizontalAlignment.right : TextHorizontalAlignment.start;
+    // The way to the next page, and the way back.
+    out property <string> add-icon: "M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z";
+    out property <string> close-icon: "M7 5.600L5.600 7l5 5-5 5L7 18.400l5-5 5 5 1.400-1.400-5-5 5-5L17 5.600l-5 5z";
+    out property <string> play-icon: "M8 5l11 7-11 7z";
+    out property <string> next-icon: rtl ? "M14.600 5.300L16 6.700l-5.300 5.300L16 17.300l-1.400 1.400L7.900 12z" : "M9.4 5.3L8 6.700l5.300 5.300L8 17.300l1.400 1.400L16.100 12z";
+    out property <string> previous-icon: rtl ? "M9.4 5.3L8 6.700l5.300 5.300L8 17.300l1.400 1.400L16.100 12z" : "M14.600 5.300L16 6.700l-5.300 5.300L16 17.300l-1.400 1.400L7.900 12z";
+    out property <string> back-icon: rtl ? "M4 11h12.200l-5.600-5.600L12 4l8 8-8 8-1.400-1.400 5.600-5.600H4z" : "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z";
+    // The place of a part, as far from the right as `x` is from the left when the language reads from the right.
+    public pure function side(x: length, own: length, all: length) -> length { rtl ? all - own - x : x }
+    // The code of the language, such as "ar".
+    in property <string> language: "en";
+    // The font of the titles.
+    out property <string> title-font: rtl ? "Noto Kufi Arabic" : font;
+    out property <string> font: rtl ? "Noto Naskh Arabic"
+        : language == "hi" ? "Noto Sans Devanagari"
+        : language == "zh" ? "Noto Sans SC"
+        : number-font;
+    // The countdown looks the same in every language.
+    out property <string> number-font: "Ubuntu Sans derivative Midmari";
+
+    out property <color> focus: light ? #c2410c : #ff8a4c;
+    out property <color> rest: light ? #0b7285 : #4be3ee;
+    out property <color> prepare: light ? #6b6a1c : #eef07c;
+    // Words in the color of a step: readable on the page.
+    out property <color> focus-word: light ? #9a3208 : #ffb48a;
+    out property <color> rest-word: light ? #075e6e : #6ce9f2;
+    out property <color> page: light ? #f3f4fa : #2a2940;
+    out property <color> ink: light ? #1f1e33 : #f4f3fb;
+    out property <color> soft: light ? #4b4965 : #c9c7dc;
+    out property <color> line: light ? #cfd0e0 : #4c4a69;
+    out property <color> fill: light ? #2a25600f : #ffffff14;
+    out property <color> on-focus: light ? #ffffff : #2b0f00;
+    out property <color> on-rest: light ? #ffffff : #00252a;
+    out property <color> on-prepare: light ? #ffffff : #26260a;
+    out property <color> light-dot: light ? #1f1e33 : #ffffff;
+    out property <brush> card: light ? #ffffff : @linear-gradient(145deg, #454462, #353450);
+    out property <color> edge: light ? #1f1e330d : #ffffff14;
+    out property <color> shadow: light ? #1f1e3314 : #0000002b;
+    // The part of a slider that is still free.
+    out property <color> rail: light ? #e4e5f1 : #211f33;
+    // A list that opens over the page.
+    out property <color> raised: light ? #ffffff : #403f5c;
+    // A quiet card on the page.
+    out property <color> low: light ? #ffffff : #32314b;
+    out property <color> problem: light ? #b3142f : #ff9aa8;
+    // A layer between a scene and the words on it.
+    out property <color> veil: light ? #f3f4fa : #1e1d30;
+
+    // What lies over the page behind a dialog or the settings.
+    out property <color> shade: #0d0b1a99;
+
+    // The sizes of words, from the smallest. A word in or under the ring grows with the ring.
+    out property <length> tiny-size: 11px;
+    out property <length> note-size: 13px;
+    out property <length> text-size: 14px;
+    out property <length> row-size: 15px;
+    out property <length> button-size: 16px;
+    out property <length> part-size: 18px;
+    out property <length> title-size: 20px;
+    out property <length> page-title-size: 24px;
+    // The sizes of numbers.
+    out property <length> number-size: 26px;
+    out property <length> big-number-size: 30px;
+    out property <length> total-size: 38px;
+    out property <length> small-count-size: 34px;
+    out property <length> count-size: 44px;
+
+    public pure function of(role: Role) -> color { role == Role.focus ? focus : role == Role.rest ? rest : prepare }
+    public pure function word-of(role: Role) -> color { role == Role.focus ? focus-word : role == Role.rest ? rest-word : prepare }
+    public pure function on(role: Role) -> color { role == Role.focus ? on-focus : role == Role.rest ? on-rest : on-prepare }
+
+    // Training, work, and study.
+    public pure function of-category(category: int) -> color {
+        category == 0 ? (light ? #a62c78 : #f58ad0) : category == 1 ? (light ? #5b43c4 : #aea2ff) : (light ? #1b7043 : #7ddba3)
+    }
+
+    out property <duration> fade: less-motion ? 0ms : 800ms;
+    // The settings come in from the side.
+    out property <duration> slide: less-motion ? 0ms : 280ms;
+    out property <duration> scene-fade: less-motion ? 0ms : 1600ms;
+    out property <duration> roll: less-motion ? 0ms : 160ms;
+    out property <duration> intro: less-motion ? 0ms : 1300ms;
+    out property <duration> burst: less-motion ? 0ms : 1500ms;
+}
