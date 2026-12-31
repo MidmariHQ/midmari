@@ -16,6 +16,8 @@ mod calendar;
 mod computer;
 #[cfg_attr(any(target_os = "android", target_os = "ios"), path = "keys_none.rs")]
 mod keys;
+#[cfg(any(target_os = "linux", all(test, unix)))]
+mod linux_desktop;
 #[cfg_attr(target_os = "macos", path = "macos_others.rs")]
 #[cfg_attr(target_os = "windows", path = "windows_others.rs")]
 mod others;
