@@ -1,0 +1,20 @@
+{"type":"state","title":"The states of a session",
+"desc":"A session is ready, then running. It moves to the next step by itself, or waits for you when the step has a manual start. It pauses when you ask or when the computer sleeps, and goes on when you resume. It finishes after the last step, or when you stop it.",
+"names":{"server":"Midmari"},
+"states":[
+{"id":"start","initial":true,"col":2,"row":0},
+{"id":"ready","text":"Ready\nA routine is chosen","col":1,"row":0,"kind":"you"},
+{"id":"running","text":"Running\nCounts down, and starts\nthe next step by itself","col":1,"row":1,"kind":"server"},
+{"id":"paused","text":"Paused\nKeeps the time left","col":0,"row":1,"kind":"you"},
+{"id":"waiting","text":"Waiting\nThe next step needs\nyour start","col":2,"row":1,"kind":"you"},
+{"id":"finished","text":"Finished\nShows the summary","col":1,"row":2,"kind":"server"},
+{"id":"done","final":true,"col":0,"row":2}],
+"transitions":[
+{"from":"start","to":"ready"},
+{"from":"ready","to":"running","event":"start"},
+{"from":"running","to":"paused","event":"pause or sleep","shift":-16},
+{"from":"paused","to":"running","event":"resume","shift":16},
+{"from":"running","to":"waiting","event":"step ended","guard":"manual","shift":-16},
+{"from":"waiting","to":"running","event":"start","shift":16},
+{"from":"running","to":"finished","event":"last step ended, or stop","tone":"pass"},
+{"from":"finished","to":"done"}]}

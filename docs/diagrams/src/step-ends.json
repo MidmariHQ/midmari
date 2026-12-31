@@ -1,0 +1,18 @@
+{"type":"sequence","title":"A focus step ends",
+"desc":"The controller gives the time to the session. The session returns events. The controller updates the screen, plays the sound, saves the step, and asks a background thread to restore the Slack status.",
+"names":{"server":"Midmari","check":"The rules"},
+"participants":[
+{"id":"c","text":"Controller","kind":"server"},
+{"id":"s","text":"Session","kind":"check"},
+{"id":"u","text":"Screen","kind":"server"},
+{"id":"o","text":"Sound","kind":"server"},
+{"id":"d","text":"Database","kind":"server"},
+{"id":"k","text":"Slack thread","kind":"server"}],
+"messages":[
+{"from":"c","to":"s","text":"The time is now 10:25"},
+{"from":"s","to":"c","text":"Focus finished, rest started","reply":true},
+{"from":"c","to":"u","text":"Show the rest step"},
+{"from":"c","to":"o","text":"Play the rest sound"},
+{"from":"c","to":"d","text":"Save the finished step"},
+{"from":"c","to":"k","text":"Restore the earlier status"},
+{"from":"k","to":"c","text":"Done, or a warning to show","reply":true}]}

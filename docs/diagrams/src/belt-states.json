@@ -1,0 +1,17 @@
+{"type":"state","title":"The states of the belt",
+"desc":"The belt is still until you press start, or a step with a speed begins. It counts down, then moves at the speed of the step. A step without a speed, a pause, a wait, or the end of the session slows it to a stop. When the connection is lost, the app cannot know what the belt does, so it warns until the treadmill answers again.",
+"names":{"server":"Midmari","neutral":"Treadmill"},
+"states":[
+{"id":"begin","initial":true,"col":0,"row":0},
+{"id":"still","text":"Still\nSpeed is zero, and stays zero","col":1,"row":0,"kind":"you"},
+{"id":"starting","text":"Starting\nThe treadmill counts down","col":2,"row":0,"kind":"neutral"},
+{"id":"moving","text":"Moving\nFollows the speed\nof the step","col":2,"row":1,"kind":"server"},
+{"id":"stopping","text":"Stopping\nSlows down to zero","col":1,"row":1,"kind":"neutral"},
+{"id":"lost","text":"Lost\nWarns, and sends no start","col":2,"row":2,"kind":"check"}],
+"transitions":[
+{"from":"begin","to":"still","event":"connected"},
+{"from":"still","to":"starting","event":"start, speed"},
+{"from":"starting","to":"moving","event":"speed over zero","tone":"pass"},
+{"from":"moving","to":"stopping","event":"pause, no speed"},
+{"from":"stopping","to":"still","event":"zero lasts","tone":"pass"},
+{"from":"moving","to":"lost","event":"connection lost","tone":"fail"}]}

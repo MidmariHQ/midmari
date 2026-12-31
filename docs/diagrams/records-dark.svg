@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -66 1213 1020" width="1213" height="1020" role="img" aria-labelledby="title desc" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+<title id="title">The saved records</title>
+<desc id="desc">A routine has steps. A session is one run of a routine. It copies the name and the category, so it outlives the routine. It may belong to a task, whose name it copies too, and keeps a row for each step. A goal counts sessions or their focus time. One row keeps the Slack status from before a focus step. A planned routine places a routine at a time of one day, for a task if you want. A repeat makes a planned routine on each of its days. Meetings holds only those that you add by hand.</desc>
+<style>.surface{fill:#263655}[stroke="#38bdf8"]>.surface{fill:#122c46;stroke-opacity:.92}[stroke="#38bdf8"]>[data-zone]{fill:#122c46;fill-opacity:.46}[stroke="#a78bfa"]>.surface{fill:#292343;stroke-opacity:.92}[stroke="#a78bfa"]>[data-zone]{fill:#292343;fill-opacity:.46}[stroke="#2dd4bf"]>.surface{fill:#103330;stroke-opacity:.92}[stroke="#2dd4bf"]>[data-zone]{fill:#103330;fill-opacity:.46}[stroke="#fb923c"]>.surface{fill:#37291d;stroke-opacity:.92}[stroke="#fb923c"]>[data-zone]{fill:#37291d;fill-opacity:.46}[stroke="#f472b6"]>.surface{fill:#392036;stroke-opacity:.92}[stroke="#f472b6"]>[data-zone]{fill:#392036;fill-opacity:.46}path[stroke-opacity=".42"],path[stroke-opacity=".35"]{stroke-opacity:.8}@keyframes blink{50%{opacity:.23}}@keyframes lift{50%{transform:translateY(-4px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes line{to{stroke-dashoffset:-100}}.blink{animation:blink 2s ease-in-out infinite}.lift{animation:lift 2s ease-in-out infinite}.spin{transform-box:fill-box;transform-origin:center;animation:spin 4s linear infinite}.line{animation:line 2s linear infinite}@media(prefers-reduced-motion:reduce){.blink,.lift,.spin,.line{animation:none}}</style>
+<rect x="-24" y="-66" width="1213" height="1020" fill="#0d1117"/>
+<g data-asset="one-or-many" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M233.6 117.0L331.4 117.0" stroke-opacity=".65"/><path d="M233.6 117.0L331.4 117.0" pathLength="100" stroke-dasharray="10 90" class="line" stroke-width="2"/><path d="M315.4 111.0L315.4 123.0" /><path d="M321.4 117.0L331.4 110.0M321.4 117.0L331.4 124.0" /><path d="M246.6 123.0L246.6 111.0M240.6 123.0L240.6 111.0" /></g>
+<g data-asset="one-or-many" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M233.6 465.0L331.4 465.0" stroke-opacity=".65"/><path d="M233.6 465.0L331.4 465.0" pathLength="100" stroke-dasharray="10 90" class="line" stroke-width="2"/><path d="M315.4 459.0L315.4 471.0" /><path d="M321.4 465.0L331.4 458.0M321.4 465.0L331.4 472.0" /><path d="M246.6 471.0L246.6 459.0M240.6 471.0L240.6 459.0" /></g>
+<g data-asset="zero-or-many" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M116.8 694.0L116.8 658.0" stroke-opacity=".65"/><path d="M116.8 694.0L116.8 658.0" pathLength="100" stroke-dasharray="10 90" class="line" stroke-width="2"/><path d="M116.8 658.0C114.6 658.0 112.8 656.2 112.8 654.0C112.8 651.8 114.6 650.0 116.8 650.0C119.0 650.0 120.8 651.8 120.8 654.0C120.8 656.2 119.0 658.0 116.8 658.0Z" /><path d="M116.8 650.0L116.8 632.0" /><path d="M116.8 642.0L109.8 632.0M116.8 642.0L123.8 632.0" /><path d="M116.8 694.0C119.0 694.0 120.8 695.8 120.8 698.0C120.8 700.2 119.0 702.0 116.8 702.0C114.6 702.0 112.8 700.2 112.8 698.0C112.8 695.8 114.6 694.0 116.8 694.0Z" /><path d="M116.8 702.0L116.8 716.0M122.8 709.0L110.8 709.0" /></g>
+<g data-asset="zero-or-many" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M116.8 0.0L116.8 -24.0Q116.8 -32.0 124.8 -32.0L754.4 -32.0Q757.4 -32.0 757.4 -29.0L757.4 -26.0" stroke-opacity=".65"/><path d="M116.8 0.0L116.8 -24.0Q116.8 -32.0 124.8 -32.0L754.4 -32.0Q757.4 -32.0 757.4 -29.0L757.4 -26.0" pathLength="100" stroke-dasharray="10 90" class="line" stroke-width="2"/><path d="M757.4 -26.0C759.6 -26.0 761.4 -24.2 761.4 -22.0C761.4 -19.8 759.6 -18.0 757.4 -18.0C755.2 -18.0 753.4 -19.8 753.4 -22.0C753.4 -24.2 755.2 -26.0 757.4 -26.0Z" /><path d="M757.4 -18.0L757.4 0.0" /><path d="M757.4 -10.0L764.4 -0.0M757.4 -10.0L750.4 0.0" /><path d="M122.8 -13.0L110.8 -13.0M122.8 -7.0L110.8 -7.0" /></g>
+<g data-asset="zero-or-many" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M959.6 117.0L896.6 117.0" stroke-opacity=".65"/><path d="M959.6 117.0L896.6 117.0" pathLength="100" stroke-dasharray="10 90" class="line" stroke-width="2"/><path d="M896.6 117.0C896.6 119.2 894.8 121.0 892.6 121.0C890.4 121.0 888.6 119.2 888.6 117.0C888.6 114.8 890.4 113.0 892.6 113.0C894.8 113.0 896.6 114.8 896.6 117.0Z" /><path d="M888.6 117.0L870.6 117.0" /><path d="M880.6 117.0L870.6 124.0M880.6 117.0L870.6 110.0" /><path d="M959.6 117.0C959.6 114.8 961.4 113.0 963.6 113.0C965.8 113.0 967.6 114.8 967.6 117.0C967.6 119.2 965.8 121.0 963.6 121.0C961.4 121.0 959.6 119.2 959.6 117.0Z" /><path d="M967.6 117.0L981.6 117.0M974.6 111.0L974.6 123.0" /></g>
+<g data-asset="entity"><g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="surface" d="M0.0 0.0L233.6 0.0L233.6 234.0L0.0 234.0ZM0.0 64.0L233.6 64.0M30.4 64.0L30.4 234.0" stroke-opacity=".65"/><path d="M0.0 0.0L233.6 0.0L233.6 234.0L0.0 234.0ZM0.0 64.0L233.6 64.0M30.4 64.0L30.4 234.0" pathLength="100" stroke-dasharray="10 90" class="run" style="animation-delay:-0.00s" stroke-width="4"/></g></g>
+<g data-asset="server" transform="translate(72.3 4.8) scale(0.2375)"><g fill="none" stroke="#2dd4bf" stroke-width="6.06" stroke-linecap="round" stroke-linejoin="round"><path d="M39 38h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 49h14" /><circle cx="82" cy="49" r="4" class="blink" stroke-width="12.1"/><path d="M39 68h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 79h14" /><circle cx="82" cy="79" r="4" class="blink" stroke-width="12.1"/></g></g>
+<text x="103.5" y="24.0" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#c2cee1">MIDMARI</text>
+<text x="116.8" y="50.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f6fc">routines</text>
+<text x="15.2" y="84.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK</text>
+<text x="44.4" y="84.0" font-size="12" fill="#f0f6fc">id</text>
+<text x="219.6" y="84.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="44.4" y="104.0" font-size="12" fill="#f0f6fc">name</text>
+<text x="219.6" y="104.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="44.4" y="124.0" font-size="12" fill="#f0f6fc">category</text>
+<text x="219.6" y="124.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="44.4" y="144.0" font-size="12" fill="#f0f6fc">rounds</text>
+<text x="219.6" y="144.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="44.4" y="164.0" font-size="12" fill="#f0f6fc">treadmill</text>
+<text x="219.6" y="164.0" text-anchor="end" font-size="12" fill="#c2cee1">yes or no</text>
+<text x="44.4" y="184.0" font-size="12" fill="#f0f6fc">slack</text>
+<text x="219.6" y="184.0" text-anchor="end" font-size="12" fill="#c2cee1">yes or no</text>
+<text x="44.4" y="204.0" font-size="12" fill="#f0f6fc">sound</text>
+<text x="219.6" y="204.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="44.4" y="224.0" font-size="12" fill="#f0f6fc">scene</text>
+<text x="219.6" y="224.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<g data-asset="entity"><g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="surface" d="M331.4 0.0L572.2 0.0L572.2 234.0L331.4 234.0ZM331.4 64.0L572.2 64.0M383.4 64.0L383.4 234.0" stroke-opacity=".65"/><path d="M331.4 0.0L572.2 0.0L572.2 234.0L331.4 234.0ZM331.4 64.0L572.2 64.0M383.4 64.0L383.4 234.0" pathLength="100" stroke-dasharray="10 90" class="run" style="animation-delay:-21.60s" stroke-width="4"/></g></g>
+<g data-asset="server" transform="translate(407.4 4.8) scale(0.2375)"><g fill="none" stroke="#2dd4bf" stroke-width="6.06" stroke-linecap="round" stroke-linejoin="round"><path d="M39 38h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 49h14" /><circle cx="82" cy="49" r="4" class="blink" stroke-width="12.1"/><path d="M39 68h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 79h14" /><circle cx="82" cy="79" r="4" class="blink" stroke-width="12.1"/></g></g>
+<text x="438.6" y="24.0" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#c2cee1">MIDMARI</text>
+<text x="451.8" y="50.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f6fc">steps</text>
+<text x="357.4" y="84.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK FK</text>
+<text x="397.4" y="84.0" font-size="12" fill="#f0f6fc">routine_id</text>
+<text x="558.2" y="84.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="357.4" y="104.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK</text>
+<text x="397.4" y="104.0" font-size="12" fill="#f0f6fc">position</text>
+<text x="558.2" y="104.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="397.4" y="124.0" font-size="12" fill="#f0f6fc">name</text>
+<text x="558.2" y="124.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="397.4" y="144.0" font-size="12" fill="#f0f6fc">kind</text>
+<text x="558.2" y="144.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="397.4" y="164.0" font-size="12" fill="#f0f6fc">seconds</text>
+<text x="558.2" y="164.0" text-anchor="end" font-size="12" fill="#c2cee1">number</text>
+<text x="397.4" y="184.0" font-size="12" fill="#f0f6fc">speed</text>
+<text x="558.2" y="184.0" text-anchor="end" font-size="12" fill="#c2cee1">km/h</text>
+<text x="397.4" y="204.0" font-size="12" fill="#f0f6fc">scene</text>
+<text x="558.2" y="204.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="397.4" y="224.0" font-size="12" fill="#f0f6fc">waits</text>
+<text x="558.2" y="224.0" text-anchor="end" font-size="12" fill="#c2cee1">yes or no</text>
+<g data-asset="entity"><g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="surface" d="M0.0 298.0L233.6 298.0L233.6 632.0L0.0 632.0ZM0.0 362.0L233.6 362.0M30.4 362.0L30.4 632.0" stroke-opacity=".65"/><path d="M0.0 298.0L233.6 298.0L233.6 632.0L0.0 632.0ZM0.0 362.0L233.6 362.0M30.4 362.0L30.4 632.0" pathLength="100" stroke-dasharray="10 90" class="run" style="animation-delay:-19.20s" stroke-width="4"/></g></g>
+<g data-asset="server" transform="translate(72.3 302.8) scale(0.2375)"><g fill="none" stroke="#2dd4bf" stroke-width="6.06" stroke-linecap="round" stroke-linejoin="round"><path d="M39 38h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 49h14" /><circle cx="82" cy="49" r="4" class="blink" stroke-width="12.1"/><path d="M39 68h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 79h14" /><circle cx="82" cy="79" r="4" class="blink" stroke-width="12.1"/></g></g>
+<text x="103.5" y="322.0" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#c2cee1">MIDMARI</text>
+<text x="116.8" y="348.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f6fc">sessions</text>
+<text x="15.2" y="382.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK</text>
+<text x="44.4" y="382.0" font-size="12" fill="#f0f6fc">id</text>
+<text x="219.6" y="382.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="15.2" y="402.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">FK</text>
+<text x="44.4" y="402.0" font-size="12" fill="#f0f6fc">task_id</text>
+<text x="219.6" y="402.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="44.4" y="422.0" font-size="12" fill="#f0f6fc">task_name</text>
+<text x="219.6" y="422.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="44.4" y="442.0" font-size="12" fill="#f0f6fc">routine_name</text>
+<text x="219.6" y="442.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="44.4" y="462.0" font-size="12" fill="#f0f6fc">category</text>
+<text x="219.6" y="462.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="44.4" y="482.0" font-size="12" fill="#f0f6fc">started_at</text>
+<text x="219.6" y="482.0" text-anchor="end" font-size="12" fill="#c2cee1">time</text>
+<text x="44.4" y="502.0" font-size="12" fill="#f0f6fc">day</text>
+<text x="219.6" y="502.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="44.4" y="522.0" font-size="12" fill="#f0f6fc">minute</text>
+<text x="219.6" y="522.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="44.4" y="542.0" font-size="12" fill="#f0f6fc">step</text>
+<text x="219.6" y="542.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="44.4" y="562.0" font-size="12" fill="#f0f6fc">seconds_left</text>
+<text x="219.6" y="562.0" text-anchor="end" font-size="12" fill="#c2cee1">number</text>
+<text x="44.4" y="582.0" font-size="12" fill="#f0f6fc">is_over</text>
+<text x="219.6" y="582.0" text-anchor="end" font-size="12" fill="#c2cee1">yes or no</text>
+<text x="44.4" y="602.0" font-size="12" fill="#f0f6fc">note</text>
+<text x="219.6" y="602.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="44.4" y="622.0" font-size="12" fill="#f0f6fc">by_hand</text>
+<text x="219.6" y="622.0" text-anchor="end" font-size="12" fill="#c2cee1">yes or no</text>
+<g data-asset="entity"><g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="surface" d="M331.4 348.0L572.2 348.0L572.2 582.0L331.4 582.0ZM331.4 412.0L572.2 412.0M383.4 412.0L383.4 582.0" stroke-opacity=".65"/><path d="M331.4 348.0L572.2 348.0L572.2 582.0L331.4 582.0ZM331.4 412.0L572.2 412.0M383.4 412.0L383.4 582.0" pathLength="100" stroke-dasharray="10 90" class="run" style="animation-delay:-16.80s" stroke-width="4"/></g></g>
+<g data-asset="server" transform="translate(407.4 352.8) scale(0.2375)"><g fill="none" stroke="#2dd4bf" stroke-width="6.06" stroke-linecap="round" stroke-linejoin="round"><path d="M39 38h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 49h14" /><circle cx="82" cy="49" r="4" class="blink" stroke-width="12.1"/><path d="M39 68h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 79h14" /><circle cx="82" cy="79" r="4" class="blink" stroke-width="12.1"/></g></g>
+<text x="438.6" y="372.0" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#c2cee1">MIDMARI</text>
+<text x="451.8" y="398.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f6fc">session_steps</text>
+<text x="357.4" y="432.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK FK</text>
+<text x="397.4" y="432.0" font-size="12" fill="#f0f6fc">session_id</text>
+<text x="558.2" y="432.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="357.4" y="452.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK</text>
+<text x="397.4" y="452.0" font-size="12" fill="#f0f6fc">position</text>
+<text x="558.2" y="452.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="397.4" y="472.0" font-size="12" fill="#f0f6fc">round</text>
+<text x="558.2" y="472.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="397.4" y="492.0" font-size="12" fill="#f0f6fc">kind</text>
+<text x="558.2" y="492.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="397.4" y="512.0" font-size="12" fill="#f0f6fc">seconds</text>
+<text x="558.2" y="512.0" text-anchor="end" font-size="12" fill="#c2cee1">number</text>
+<text x="397.4" y="532.0" font-size="12" fill="#f0f6fc">seconds_done</text>
+<text x="558.2" y="532.0" text-anchor="end" font-size="12" fill="#c2cee1">number</text>
+<text x="397.4" y="552.0" font-size="12" fill="#f0f6fc">speed</text>
+<text x="558.2" y="552.0" text-anchor="end" font-size="12" fill="#c2cee1">km/h</text>
+<text x="397.4" y="572.0" font-size="12" fill="#f0f6fc">meters</text>
+<text x="558.2" y="572.0" text-anchor="end" font-size="12" fill="#c2cee1">number</text>
+<g data-asset="entity"><g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="surface" d="M644.2 0.0L870.6 0.0L870.6 234.0L644.2 234.0ZM644.2 64.0L870.6 64.0M674.6 64.0L674.6 234.0" stroke-opacity=".65"/><path d="M644.2 0.0L870.6 0.0L870.6 234.0L644.2 234.0ZM644.2 64.0L870.6 64.0M674.6 64.0L674.6 234.0" pathLength="100" stroke-dasharray="10 90" class="run" style="animation-delay:-14.40s" stroke-width="4"/></g></g>
+<g data-asset="server" transform="translate(713.0 4.8) scale(0.2375)"><g fill="none" stroke="#2dd4bf" stroke-width="6.06" stroke-linecap="round" stroke-linejoin="round"><path d="M39 38h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 49h14" /><circle cx="82" cy="49" r="4" class="blink" stroke-width="12.1"/><path d="M39 68h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 79h14" /><circle cx="82" cy="79" r="4" class="blink" stroke-width="12.1"/></g></g>
+<text x="744.2" y="24.0" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#c2cee1">MIDMARI</text>
+<text x="757.4" y="50.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f6fc">planned_routines</text>
+<text x="659.4" y="84.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK</text>
+<text x="688.6" y="84.0" font-size="12" fill="#f0f6fc">id</text>
+<text x="856.6" y="84.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="659.4" y="104.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">FK</text>
+<text x="688.6" y="104.0" font-size="12" fill="#f0f6fc">routine_id</text>
+<text x="856.6" y="104.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="688.6" y="124.0" font-size="12" fill="#f0f6fc">day</text>
+<text x="856.6" y="124.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="688.6" y="144.0" font-size="12" fill="#f0f6fc">minute</text>
+<text x="856.6" y="144.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="688.6" y="164.0" font-size="12" fill="#f0f6fc">rounds</text>
+<text x="856.6" y="164.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="688.6" y="184.0" font-size="12" fill="#f0f6fc">keeps_place</text>
+<text x="856.6" y="184.0" text-anchor="end" font-size="12" fill="#c2cee1">yes or no</text>
+<text x="659.4" y="204.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">FK</text>
+<text x="688.6" y="204.0" font-size="12" fill="#f0f6fc">task_id</text>
+<text x="856.6" y="204.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="659.4" y="224.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">FK</text>
+<text x="688.6" y="224.0" font-size="12" fill="#f0f6fc">repeat_id</text>
+<text x="856.6" y="224.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<g data-asset="entity"><g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="surface" d="M644.2 378.0L870.6 378.0L870.6 552.0L644.2 552.0ZM644.2 442.0L870.6 442.0M674.6 442.0L674.6 552.0" stroke-opacity=".65"/><path d="M644.2 378.0L870.6 378.0L870.6 552.0L644.2 552.0ZM644.2 442.0L870.6 442.0M674.6 442.0L674.6 552.0" pathLength="100" stroke-dasharray="10 90" class="run" style="animation-delay:-12.00s" stroke-width="4"/></g></g>
+<g data-asset="server" transform="translate(713.0 382.8) scale(0.2375)"><g fill="none" stroke="#2dd4bf" stroke-width="6.06" stroke-linecap="round" stroke-linejoin="round"><path d="M39 38h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 49h14" /><circle cx="82" cy="49" r="4" class="blink" stroke-width="12.1"/><path d="M39 68h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 79h14" /><circle cx="82" cy="79" r="4" class="blink" stroke-width="12.1"/></g></g>
+<text x="744.2" y="402.0" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#c2cee1">MIDMARI</text>
+<text x="757.4" y="428.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f6fc">meetings</text>
+<text x="659.4" y="462.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK</text>
+<text x="688.6" y="462.0" font-size="12" fill="#f0f6fc">id</text>
+<text x="856.6" y="462.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="688.6" y="482.0" font-size="12" fill="#f0f6fc">name</text>
+<text x="856.6" y="482.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="688.6" y="502.0" font-size="12" fill="#f0f6fc">day</text>
+<text x="856.6" y="502.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="688.6" y="522.0" font-size="12" fill="#f0f6fc">minute</text>
+<text x="856.6" y="522.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="688.6" y="542.0" font-size="12" fill="#f0f6fc">minutes</text>
+<text x="856.6" y="542.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<g data-asset="entity"><g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="surface" d="M0.0 716.0L233.6 716.0L233.6 930.0L0.0 930.0ZM0.0 780.0L233.6 780.0M30.4 780.0L30.4 930.0" stroke-opacity=".65"/><path d="M0.0 716.0L233.6 716.0L233.6 930.0L0.0 930.0ZM0.0 780.0L233.6 780.0M30.4 780.0L30.4 930.0" pathLength="100" stroke-dasharray="10 90" class="run" style="animation-delay:-9.60s" stroke-width="4"/></g></g>
+<g data-asset="server" transform="translate(72.3 720.8) scale(0.2375)"><g fill="none" stroke="#2dd4bf" stroke-width="6.06" stroke-linecap="round" stroke-linejoin="round"><path d="M39 38h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 49h14" /><circle cx="82" cy="49" r="4" class="blink" stroke-width="12.1"/><path d="M39 68h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 79h14" /><circle cx="82" cy="79" r="4" class="blink" stroke-width="12.1"/></g></g>
+<text x="103.5" y="740.0" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#c2cee1">MIDMARI</text>
+<text x="116.8" y="766.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f6fc">tasks</text>
+<text x="15.2" y="800.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK</text>
+<text x="44.4" y="800.0" font-size="12" fill="#f0f6fc">id</text>
+<text x="219.6" y="800.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="44.4" y="820.0" font-size="12" fill="#f0f6fc">name</text>
+<text x="219.6" y="820.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="44.4" y="840.0" font-size="12" fill="#f0f6fc">category</text>
+<text x="219.6" y="840.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="15.2" y="860.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">FK</text>
+<text x="44.4" y="860.0" font-size="12" fill="#f0f6fc">routine_id</text>
+<text x="219.6" y="860.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="44.4" y="880.0" font-size="12" fill="#f0f6fc">minutes</text>
+<text x="219.6" y="880.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="44.4" y="900.0" font-size="12" fill="#f0f6fc">due_day</text>
+<text x="219.6" y="900.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="44.4" y="920.0" font-size="12" fill="#f0f6fc">is_done</text>
+<text x="219.6" y="920.0" text-anchor="end" font-size="12" fill="#c2cee1">yes or no</text>
+<g data-asset="entity"><g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="surface" d="M644.2 736.0L870.6 736.0L870.6 910.0L644.2 910.0ZM644.2 800.0L870.6 800.0M674.6 800.0L674.6 910.0" stroke-opacity=".65"/><path d="M644.2 736.0L870.6 736.0L870.6 910.0L644.2 910.0ZM644.2 800.0L870.6 800.0M674.6 800.0L674.6 910.0" pathLength="100" stroke-dasharray="10 90" class="run" style="animation-delay:-7.20s" stroke-width="4"/></g></g>
+<g data-asset="server" transform="translate(713.0 740.8) scale(0.2375)"><g fill="none" stroke="#2dd4bf" stroke-width="6.06" stroke-linecap="round" stroke-linejoin="round"><path d="M39 38h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 49h14" /><circle cx="82" cy="49" r="4" class="blink" stroke-width="12.1"/><path d="M39 68h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 79h14" /><circle cx="82" cy="79" r="4" class="blink" stroke-width="12.1"/></g></g>
+<text x="744.2" y="760.0" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#c2cee1">MIDMARI</text>
+<text x="757.4" y="786.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f6fc">slack_before</text>
+<text x="688.6" y="820.0" font-size="12" fill="#f0f6fc">text</text>
+<text x="856.6" y="820.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="688.6" y="840.0" font-size="12" fill="#f0f6fc">emoji</text>
+<text x="856.6" y="840.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="688.6" y="860.0" font-size="12" fill="#f0f6fc">ends_at</text>
+<text x="856.6" y="860.0" text-anchor="end" font-size="12" fill="#c2cee1">time</text>
+<text x="688.6" y="880.0" font-size="12" fill="#f0f6fc">our_text</text>
+<text x="856.6" y="880.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="688.6" y="900.0" font-size="12" fill="#f0f6fc">quiet_until</text>
+<text x="856.6" y="900.0" text-anchor="end" font-size="12" fill="#c2cee1">time</text>
+<g data-asset="entity"><g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="surface" d="M981.6 10.0L1164.8 10.0L1164.8 224.0L981.6 224.0ZM981.6 74.0L1164.8 74.0M1012.0 74.0L1012.0 224.0" stroke-opacity=".65"/><path d="M981.6 10.0L1164.8 10.0L1164.8 224.0L981.6 224.0ZM981.6 74.0L1164.8 74.0M1012.0 74.0L1012.0 224.0" pathLength="100" stroke-dasharray="10 90" class="run" style="animation-delay:-4.80s" stroke-width="4"/></g></g>
+<g data-asset="server" transform="translate(1028.8 14.8) scale(0.2375)"><g fill="none" stroke="#2dd4bf" stroke-width="6.06" stroke-linecap="round" stroke-linejoin="round"><path d="M39 38h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 49h14" /><circle cx="82" cy="49" r="4" class="blink" stroke-width="12.1"/><path d="M39 68h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 79h14" /><circle cx="82" cy="79" r="4" class="blink" stroke-width="12.1"/></g></g>
+<text x="1060.0" y="34.0" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#c2cee1">MIDMARI</text>
+<text x="1073.2" y="60.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f6fc">repeats</text>
+<text x="996.8" y="94.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK</text>
+<text x="1026.0" y="94.0" font-size="12" fill="#f0f6fc">id</text>
+<text x="1150.8" y="94.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="996.8" y="114.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">FK</text>
+<text x="1026.0" y="114.0" font-size="12" fill="#f0f6fc">routine_id</text>
+<text x="1150.8" y="114.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="996.8" y="134.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">FK</text>
+<text x="1026.0" y="134.0" font-size="12" fill="#f0f6fc">task_id</text>
+<text x="1150.8" y="134.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="1026.0" y="154.0" font-size="12" fill="#f0f6fc">minute</text>
+<text x="1150.8" y="154.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="1026.0" y="174.0" font-size="12" fill="#f0f6fc">rounds</text>
+<text x="1150.8" y="174.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="1026.0" y="194.0" font-size="12" fill="#f0f6fc">days</text>
+<text x="1150.8" y="194.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="1026.0" y="214.0" font-size="12" fill="#f0f6fc">made_day</text>
+<text x="1150.8" y="214.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<g data-asset="entity"><g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="surface" d="M331.4 726.0L572.2 726.0L572.2 920.0L331.4 920.0ZM331.4 790.0L572.2 790.0M361.8 790.0L361.8 920.0" stroke-opacity=".65"/><path d="M331.4 726.0L572.2 726.0L572.2 920.0L331.4 920.0ZM331.4 790.0L572.2 790.0M361.8 790.0L361.8 920.0" pathLength="100" stroke-dasharray="10 90" class="run" style="animation-delay:-2.40s" stroke-width="4"/></g></g>
+<g data-asset="server" transform="translate(407.4 730.8) scale(0.2375)"><g fill="none" stroke="#2dd4bf" stroke-width="6.06" stroke-linecap="round" stroke-linejoin="round"><path d="M39 38h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 49h14" /><circle cx="82" cy="49" r="4" class="blink" stroke-width="12.1"/><path d="M39 68h50q4 0 4 4v14q0 4-4 4H39q-4 0-4-4v-14q0-4 4-4zM45 79h14" /><circle cx="82" cy="79" r="4" class="blink" stroke-width="12.1"/></g></g>
+<text x="438.6" y="750.0" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#c2cee1">MIDMARI</text>
+<text x="451.8" y="776.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f6fc">goals</text>
+<text x="346.6" y="810.0" text-anchor="middle" font-size="12" font-weight="700" fill="#c2cee1">PK</text>
+<text x="375.8" y="810.0" font-size="12" fill="#f0f6fc">id</text>
+<text x="558.2" y="810.0" text-anchor="end" font-size="12" fill="#c2cee1">uuid</text>
+<text x="375.8" y="830.0" font-size="12" fill="#f0f6fc">measure</text>
+<text x="558.2" y="830.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="375.8" y="850.0" font-size="12" fill="#f0f6fc">amount</text>
+<text x="558.2" y="850.0" text-anchor="end" font-size="12" fill="#c2cee1">int</text>
+<text x="375.8" y="870.0" font-size="12" fill="#f0f6fc">period</text>
+<text x="558.2" y="870.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="375.8" y="890.0" font-size="12" fill="#f0f6fc">category</text>
+<text x="558.2" y="890.0" text-anchor="end" font-size="12" fill="#c2cee1">text</text>
+<text x="375.8" y="910.0" font-size="12" fill="#f0f6fc">weekdays</text>
+<text x="558.2" y="910.0" text-anchor="end" font-size="12" fill="#c2cee1">yes or no</text>
+<rect x="265.6" y="107.0" width="33.8" height="20" rx="3" fill="#0d1117" fill-opacity=".97"/>
+<text x="282.5" y="120.8" text-anchor="middle" font-size="11" fill="#c2cee1">has</text>
+<rect x="265.6" y="455.0" width="33.8" height="20" rx="3" fill="#0d1117" fill-opacity=".97"/>
+<text x="282.5" y="468.8" text-anchor="middle" font-size="11" fill="#c2cee1">ran</text>
+<rect x="63.6" y="664.0" width="106.4" height="20" rx="3" fill="#0d1117" fill-opacity=".97"/>
+<text x="116.8" y="677.8" text-anchor="middle" font-size="11" fill="#c2cee1">gets time from</text>
+<rect x="400.4" y="-42.0" width="73.4" height="20" rx="3" fill="#0d1117" fill-opacity=".97"/>
+<text x="437.1" y="-28.2" text-anchor="middle" font-size="11" fill="#c2cee1">is placed</text>
+<rect x="902.6" y="107.0" width="47.0" height="20" rx="3" fill="#0d1117" fill-opacity=".97"/>
+<text x="926.1" y="120.8" text-anchor="middle" font-size="11" fill="#c2cee1">makes</text>
+<style>.run{opacity:0;animation:run 24s linear infinite}@keyframes run{0%{opacity:1;stroke-dashoffset:0}8.333%{opacity:1;stroke-dashoffset:-100}8.334%{opacity:0}100%{opacity:0}}@media(prefers-reduced-motion:reduce){.run{animation:none}}</style>
+</svg>
