@@ -1,0 +1,5 @@
+/* Why the system asks. It asks in its own language, and not in the one of the app. */
+NSBluetoothAlwaysUsageDescription = "Midmari starts and stops your treadmill and sets its speed during your sessions.";
+NSCalendarsFullAccessUsageDescription = "Midmari shows your meetings in My day and plans your routines around them. It adds your planned routines to your calendar only if you turn that on.";
+NSCalendarsUsageDescription = "Midmari shows your meetings in My day and plans your routines around them. It adds your planned routines to your calendar only if you turn that on.";
+NSAudioCaptureUsageDescription = "Midmari checks how loud other apps are, so your scene goes quiet while they play. It never records or saves their sound.";

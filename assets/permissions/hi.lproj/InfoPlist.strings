@@ -1,0 +1,5 @@
+/* Why the system asks. It asks in its own language, and not in the one of the app. */
+NSBluetoothAlwaysUsageDescription = "Midmari सेशन के दौरान आपकी ट्रेडमिल शुरू करता और रोकता है, और उसकी स्पीड सेट करता है।";
+NSCalendarsFullAccessUsageDescription = "Midmari आपकी मीटिंग “मेरा दिन” में दिखाता है और उनके हिसाब से आपके रूटीन प्लान करता है। प्लान किए गए रूटीन आपके कैलेंडर में तभी जुड़ते हैं जब आप इसे चालू करते हैं।";
+NSCalendarsUsageDescription = "Midmari आपकी मीटिंग “मेरा दिन” में दिखाता है और उनके हिसाब से आपके रूटीन प्लान करता है। प्लान किए गए रूटीन आपके कैलेंडर में तभी जुड़ते हैं जब आप इसे चालू करते हैं।";
+NSAudioCaptureUsageDescription = "Midmari जाँचता है कि दूसरे ऐप का ऑडियो कितना तेज़ है, ताकि उनमें ऑडियो चलने पर दृश्य की ध्वनि बंद हो जाए। यह उनका ऑडियो कभी रिकॉर्ड या सेव नहीं करता।";

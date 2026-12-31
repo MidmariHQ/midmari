@@ -1,0 +1,5 @@
+/* Why the system asks. It asks in its own language, and not in the one of the app. */
+NSBluetoothAlwaysUsageDescription = "Midmari 会在计时期间启动和停止跑步机，并调节速度。";
+NSCalendarsFullAccessUsageDescription = "Midmari 在“我的一天”中显示你的会议，并据此安排你的方案。只有在你开启相应功能后，它才会把已安排的方案添加到日历。";
+NSCalendarsUsageDescription = "Midmari 在“我的一天”中显示你的会议，并据此安排你的方案。只有在你开启相应功能后，它才会把已安排的方案添加到日历。";
+NSAudioCaptureUsageDescription = "Midmari 会检测其他应用的音量，以便在它们播放时将场景静音。它绝不会录制或保存这些声音。";

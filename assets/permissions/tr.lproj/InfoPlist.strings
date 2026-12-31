@@ -1,0 +1,5 @@
+/* Why the system asks. It asks in its own language, and not in the one of the app. */
+NSBluetoothAlwaysUsageDescription = "Midmari oturum sırasında koşu bandınızı başlatır, durdurur ve hızını ayarlar.";
+NSCalendarsFullAccessUsageDescription = "Midmari toplantılarınızı “Günüm” ekranında gösterir ve rutinlerinizi onlara göre planlar. Planlanan rutinlerinizi yalnızca bu özelliği etkinleştirirseniz takviminize ekler.";
+NSCalendarsUsageDescription = "Midmari toplantılarınızı “Günüm” ekranında gösterir ve rutinlerinizi onlara göre planlar. Planlanan rutinlerinizi yalnızca bu özelliği etkinleştirirseniz takviminize ekler.";
+NSAudioCaptureUsageDescription = "Midmari, diğer uygulamaların ses düzeyini ölçer ve bu uygulamalar ses çalarken sahnenin sesini kapatır. Bu uygulamaların sesini asla kaydetmez veya saklamaz.";

@@ -1,0 +1,3773 @@
+msgid ""
+msgstr ""
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "AboutPage"
+msgid "About"
+msgstr "ऐप के बारे में"
+
+msgctxt "AboutPage"
+msgid "Midmari means “my track” in Arabic. It times your work, study, and training sessions and helps you plan your day around them."
+msgstr "अरबी में Midmari का मतलब है “मेरा ट्रैक”। यह आपके काम, पढ़ाई और ट्रेनिंग के सेशन का समय मापता है और उनके हिसाब से दिन प्लान करने में आपकी मदद करता है।"
+
+msgctxt "AboutPage"
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgctxt "AboutPage"
+msgid "Version {}"
+msgstr "वर्शन {}"
+
+msgctxt "AboutRow"
+msgid "About Midmari {}"
+msgstr "Midmari {} के बारे में"
+
+msgctxt "AboutRow"
+msgid "What Midmari does"
+msgstr "Midmari क्या करता है"
+
+msgctxt "AppField"
+msgid "Copy"
+msgstr "कॉपी करें"
+
+msgctxt "AppField"
+msgid "Cut"
+msgstr "कट करें"
+
+msgctxt "AppField"
+msgid "Paste"
+msgstr "पेस्ट करें"
+
+msgctxt "AppField"
+msgid "Redo"
+msgstr "फिर से करें"
+
+msgctxt "AppField"
+msgid "Select all"
+msgstr "सभी चुनें"
+
+msgctxt "AppField"
+msgid "Undo"
+msgstr "पहले जैसा करें"
+
+msgctxt "DayScreen"
+msgid "Add to my day"
+msgstr "अपने दिन में जोड़ें"
+
+msgctxt "DayScreen"
+msgid "My day"
+msgstr "मेरा दिन"
+
+msgctxt "DayScreen"
+msgid "Plan"
+msgstr "प्लान करें"
+
+msgctxt "DayScreen"
+msgid "Plan my day"
+msgstr "मेरा दिन प्लान करें"
+
+msgctxt "DayScreen"
+msgid "Tasks"
+msgstr "टास्क"
+
+msgctxt "DayScreen"
+msgid "Timeline"
+msgstr "टाइमलाइन"
+
+msgctxt "Editor"
+msgid "10 seconds before the first step"
+msgstr "पहले स्टेप से 10 सेकंड पहले"
+
+msgctxt "Editor"
+msgid "15 minutes"
+msgstr "15 मिनट"
+
+msgctxt "Editor"
+msgid "Add step"
+msgstr "स्टेप जोड़ें"
+
+msgctxt "Editor"
+msgid "Category"
+msgstr "कैटेगरी"
+
+msgctxt "Editor"
+msgid "Changes the number of rounds"
+msgstr "इससे राउंड की संख्या बदलती है"
+
+msgctxt "Editor"
+msgid "Delete routine"
+msgstr "यह रूटीन मिटाएँ"
+
+msgctxt "Editor"
+msgid "Duplicate"
+msgstr "कॉपी बनाएँ"
+
+msgctxt "Editor"
+msgid "Duration"
+msgstr "अवधि"
+
+msgctxt "Editor"
+msgid "During the session"
+msgstr "सेशन के दौरान"
+
+msgctxt "Editor"
+msgid "End with a long rest"
+msgstr "अंत में लंबा आराम"
+
+msgctxt "Editor"
+msgid "Export"
+msgstr "एक्सपोर्ट करें"
+
+msgctxt "Editor"
+msgid "Export routine"
+msgstr "रूटीन एक्सपोर्ट करें"
+
+msgctxt "Editor"
+msgid "Get-ready countdown"
+msgstr "तैयारी का काउंटडाउन"
+
+msgctxt "Editor"
+msgid "Name"
+msgstr "नाम"
+
+msgctxt "Editor"
+msgid "Restore original"
+msgstr "ओरिजिनल रीस्टोर करें"
+
+msgctxt "Editor"
+msgid "Rounds"
+msgstr "राउंड"
+
+msgctxt "Editor"
+msgid "Routine name"
+msgstr "रूटीन का नाम"
+
+msgctxt "Editor"
+msgid "Routines"
+msgstr "रूटीन"
+
+msgctxt "Editor"
+msgid "Save"
+msgstr "सेव करें"
+
+msgctxt "Editor"
+msgid "Save and start"
+msgstr "सेव करके शुरू करें"
+
+msgctxt "Editor"
+msgid "Saved"
+msgstr "सेव किया गया"
+
+msgctxt "Editor"
+msgid "Background"
+msgstr "बैकग्राउंड"
+
+msgctxt "Editor"
+msgid "Picture and sound for the whole routine"
+msgstr "पूरे रूटीन के लिए तस्वीर और ध्वनि"
+
+msgctxt "Editor"
+msgid "Set a treadmill speed for each step"
+msgstr "हर स्टेप के लिए ट्रेडमिल की स्पीड सेट करें"
+
+msgctxt "Editor"
+msgid "Set my Slack status"
+msgstr "मेरा Slack स्टेटस सेट करें"
+
+msgctxt "Editor"
+msgid "Skip last rest"
+msgstr "आख़िरी आराम छोड़ें"
+
+msgctxt "Editor"
+msgid "Sound"
+msgstr "ध्वनि"
+
+msgctxt "Editor"
+msgid "Start"
+msgstr "शुरू करें"
+
+msgctxt "Editor"
+msgid "Steps per round"
+msgstr "हर राउंड में स्टेप"
+
+msgctxt "Editor"
+msgid "Study"
+msgstr "पढ़ाई"
+
+msgctxt "Editor"
+msgid "Total time"
+msgstr "कुल समय"
+
+msgctxt "Editor"
+msgid "Training"
+msgstr "ट्रेनिंग"
+
+msgctxt "Editor"
+msgid "Use the treadmill"
+msgstr "ट्रेडमिल इस्तेमाल करें"
+
+msgctxt "Editor"
+msgid "Work"
+msgstr "काम"
+
+msgctxt "Editor"
+msgid "all routines"
+msgstr "सभी रूटीन"
+
+msgctxt "Editor"
+msgid "rounds"
+msgstr "राउंड"
+
+msgctxt "Editor"
+msgid "total time"
+msgstr "कुल समय"
+
+msgctxt "Entry"
+msgid "Add"
+msgstr "जोड़ें"
+
+msgctxt "Entry"
+msgid "Add this"
+msgstr "इसे जोड़ें"
+
+msgctxt "Entry"
+msgid "Add to my day"
+msgstr "अपने दिन में जोड़ें"
+
+msgctxt "Entry"
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgctxt "Entry"
+msgid "Category"
+msgstr "कैटेगरी"
+
+msgctxt "Entry"
+msgid "Delete"
+msgstr "मिटाएँ"
+
+msgctxt "Entry"
+msgid "Done"
+msgstr "हो गया"
+
+msgctxt "Entry"
+msgid "Due"
+msgstr "आख़िरी तारीख"
+
+msgctxt "Entry"
+msgid "Estimated time (min)"
+msgstr "अनुमानित समय (मिनट)"
+
+msgctxt "Entry"
+msgid "Link a routine to get suggestions for when to do this task"
+msgstr "यह टास्क कब करें, इसके सुझाव पाने के लिए कोई रूटीन जोड़ें"
+
+msgctxt "Entry"
+msgid "Meeting"
+msgstr "मीटिंग"
+
+msgctxt "Entry"
+msgid "Meeting name"
+msgstr "मीटिंग का नाम"
+
+msgctxt "Entry"
+msgid "Minutes"
+msgstr "मिनट"
+
+msgctxt "Entry"
+msgid "My day"
+msgstr "मेरा दिन"
+
+msgctxt "Entry"
+msgid "Planned routine"
+msgstr "प्लान किया गया रूटीन"
+
+msgctxt "Entry"
+msgid "Remove"
+msgstr "हटाएँ"
+
+msgctxt "Entry"
+msgid "Removes the routine for today only"
+msgstr "सिर्फ़ आज के लिए हटाता है"
+
+msgctxt "Entry"
+msgid "Repeat"
+msgstr "दोहराएँ"
+
+msgctxt "Entry"
+msgid "Rounds"
+msgstr "राउंड"
+
+msgctxt "Entry"
+msgid "Routine"
+msgstr "रूटीन"
+
+msgctxt "Entry"
+msgid "Start now"
+msgstr "अभी शुरू करें"
+
+msgctxt "Entry"
+msgid "Starts"
+msgstr "शुरुआत"
+
+msgctxt "Entry"
+msgid "Study"
+msgstr "पढ़ाई"
+
+msgctxt "Entry"
+msgid "Task"
+msgstr "टास्क"
+
+msgctxt "Entry"
+msgid "Task name"
+msgstr "टास्क का नाम"
+
+msgctxt "Entry"
+msgid "Training"
+msgstr "ट्रेनिंग"
+
+msgctxt "Entry"
+msgid "Work"
+msgstr "काम"
+
+msgctxt "Entry"
+msgid "due date"
+msgstr "आख़िरी तारीख"
+
+msgctxt "Entry"
+msgid "estimated time in minutes"
+msgstr "अनुमानित समय मिनटों में"
+
+msgctxt "Entry"
+msgid "minutes"
+msgstr "मिनट"
+
+msgctxt "Entry"
+msgid "rounds"
+msgstr "राउंड"
+
+msgctxt "Entry"
+msgid "start"
+msgstr "शुरुआत"
+
+msgctxt "GoalForm"
+msgid "Add"
+msgstr "जोड़ें"
+
+msgctxt "GoalForm"
+msgid "All"
+msgstr "सभी"
+
+msgctxt "GoalForm"
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgctxt "GoalForm"
+msgid "Days off on weekends don't break your streak"
+msgstr "वीकेंड पर छुट्टी लेने से आपकी स्ट्रीक नहीं टूटती"
+
+msgctxt "GoalForm"
+msgid "Delete"
+msgstr "मिटाएँ"
+
+msgctxt "GoalForm"
+msgid "Done"
+msgstr "हो गया"
+
+msgctxt "GoalForm"
+msgid "Every day"
+msgstr "हर दिन"
+
+msgctxt "GoalForm"
+msgid "Every week"
+msgstr "हर हफ़्ते"
+
+msgctxt "GoalForm"
+msgid "Focus time"
+msgstr "फ़ोकस का समय"
+
+msgctxt "GoalForm"
+msgid "Goal"
+msgstr "लक्ष्य"
+
+msgctxt "GoalForm"
+msgid "Minutes"
+msgstr "मिनट"
+
+msgctxt "GoalForm"
+msgid "New goal"
+msgstr "नया लक्ष्य"
+
+msgctxt "GoalForm"
+msgid "Only on weekdays"
+msgstr "सिर्फ़ कामकाजी दिनों में"
+
+msgctxt "GoalForm"
+msgid "Sessions"
+msgstr "सेशन"
+
+msgctxt "GoalForm"
+msgid "Stats"
+msgstr "आँकड़े"
+
+msgctxt "GoalForm"
+msgid "Study"
+msgstr "पढ़ाई"
+
+msgctxt "GoalForm"
+msgid "Training"
+msgstr "ट्रेनिंग"
+
+msgctxt "GoalForm"
+msgid "Work"
+msgstr "काम"
+
+msgctxt "GoalForm"
+msgid "goal"
+msgstr "लक्ष्य"
+
+msgctxt "List"
+msgid "New routine"
+msgstr "नया रूटीन"
+
+msgctxt "List"
+msgid "Routines"
+msgstr "रूटीन"
+
+msgctxt "Lists"
+msgid "Add a past session"
+msgstr "पहले का सेशन जोड़ें"
+
+msgctxt "Lists"
+msgid "Add goal"
+msgstr "लक्ष्य जोड़ें"
+
+msgctxt "Lists"
+msgid "Export"
+msgstr "एक्सपोर्ट करें"
+
+msgctxt "Lists"
+msgid "Export history"
+msgstr "हिस्ट्री एक्सपोर्ट करें"
+
+msgctxt "Lists"
+msgid "Goals"
+msgstr "लक्ष्य"
+
+msgctxt "Lists"
+msgid "History"
+msgstr "हिस्ट्री"
+
+msgctxt "Lists"
+msgid "No goals yet. Set a goal for focus time or number of sessions."
+msgstr "अभी कोई लक्ष्य नहीं है। फ़ोकस के समय या सेशन की संख्या का लक्ष्य तय करें।"
+
+msgctxt "Lists"
+msgid "No sessions yet."
+msgstr "अभी कोई सेशन नहीं है।"
+
+msgctxt "Lists"
+msgid "Show more"
+msgstr "और दिखाएँ"
+
+msgctxt "MillChooser"
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgctxt "MillChooser"
+msgid "Choose a treadmill"
+msgstr "ट्रेडमिल चुनें"
+
+msgctxt "MillChooser"
+msgid "Use this treadmill"
+msgstr "यह ट्रेडमिल इस्तेमाल करें"
+
+msgctxt "MillChooser"
+msgid "Walk without a treadmill"
+msgstr "ट्रेडमिल के बिना चलें"
+
+msgctxt "MillPage"
+msgid "Before you walk"
+msgstr "चलने से पहले"
+
+msgctxt "MillPage"
+msgid "Clip the safety key to your clothing. Stand beside the belt until it starts moving. The treadmill's controls always take priority."
+msgstr "सेफ़्टी की को क्लिप से अपने कपड़ों पर लगाएँ। बेल्ट चलने तक उसके बगल में खड़े रहें। ट्रेडमिल के अपने कंट्रोल को हमेशा प्राथमिकता मिलती है।"
+
+msgctxt "MillPage"
+msgid "Connection"
+msgstr "कनेक्शन"
+
+msgctxt "MillPage"
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+msgctxt "MillPage"
+msgid "Keep"
+msgstr "रखें"
+
+msgctxt "MillPage"
+msgid "Keep treadmill"
+msgstr "ट्रेडमिल रखें"
+
+msgctxt "MillPage"
+msgid "Maximum speed"
+msgstr "अधिकतम स्पीड"
+
+msgctxt "MillPage"
+msgid "Midmari never sets a higher speed, and stops the treadmill if it goes over this one"
+msgstr "Midmari इससे ज़्यादा स्पीड सेट नहीं करता। ट्रेडमिल इससे तेज़ चले तो Midmari उसे रोक देता है"
+
+msgctxt "MillPage"
+msgid "Midmari uses this treadmill unless you choose another one"
+msgstr "जब तक आप कोई दूसरी ट्रेडमिल नहीं चुनते, Midmari इसी का इस्तेमाल करता है"
+
+msgctxt "MillPage"
+msgid "My treadmill"
+msgstr "मेरी ट्रेडमिल"
+
+msgctxt "MillPage"
+msgid "Name"
+msgstr "नाम"
+
+msgctxt "MillPage"
+msgid "Remove"
+msgstr "हटाएँ"
+
+msgctxt "MillPage"
+msgid "Remove this treadmill"
+msgstr "यह ट्रेडमिल हटाएँ"
+
+msgctxt "MillPage"
+msgid "Remove this treadmill?"
+msgstr "यह ट्रेडमिल हटाएँ?"
+
+msgctxt "MillPage"
+msgid "Remove treadmill"
+msgstr "ट्रेडमिल हटाएँ"
+
+msgctxt "MillPage"
+msgid "Set as default"
+msgstr "डिफ़ॉल्ट बनाएँ"
+
+msgctxt "MillPage"
+msgid "Set {} as default"
+msgstr "{} को डिफ़ॉल्ट बनाएँ"
+
+msgctxt "MillPage"
+msgid "Stays connected while the belt is moving"
+msgstr "जब तक बेल्ट चल रही है, कनेक्ट रहेगी"
+
+msgctxt "MillPage"
+msgid "Test"
+msgstr "टेस्ट करें"
+
+msgctxt "MillPage"
+msgid "To use this treadmill, choose it when you start a session"
+msgstr "इस ट्रेडमिल का इस्तेमाल करने के लिए सेशन शुरू करते समय इसे चुनें"
+
+msgctxt "MillPage"
+msgid "Treadmills"
+msgstr "ट्रेडमिल"
+
+msgctxt "MillPage"
+msgid "Try again"
+msgstr "फिर से कोशिश करें"
+
+msgctxt "MillPage"
+msgid "Yes, remove treadmill"
+msgstr "हाँ, ट्रेडमिल हटाएँ"
+
+msgctxt "MillPage"
+msgid "You'll keep your session history. You can add this treadmill again later."
+msgstr "आपके सेशन की हिस्ट्री बनी रहेगी। आप इस ट्रेडमिल को बाद में फिर जोड़ सकते हैं।"
+
+msgctxt "MillPage"
+msgid "{} km/h"
+msgstr "{} किमी/घं"
+
+msgctxt "MillSearch"
+msgid "Add {}"
+msgstr "{} जोड़ें"
+
+msgctxt "MillSearch"
+msgid "Nearby treadmills"
+msgstr "पास की ट्रेडमिल"
+
+msgctxt "MillSearch"
+msgid "Search again"
+msgstr "फिर से खोजें"
+
+msgctxt "MillSearch"
+msgid "Searching for treadmills"
+msgstr "ट्रेडमिल खोज रहे हैं"
+
+msgctxt "MillsPage"
+msgid "Midmari works with treadmills that support the Bluetooth Fitness Machine Service (FTMS)."
+msgstr "Midmari उन ट्रेडमिल के साथ काम करता है जो ब्लूटूथ फ़िटनेस मशीन सर्विस (FTMS) को सपोर्ट करती हैं।"
+
+msgctxt "MillsPage"
+msgid "My treadmills"
+msgstr "मेरी ट्रेडमिल"
+
+msgctxt "MillsPage"
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgctxt "MillsPage"
+msgid "Treadmills"
+msgstr "ट्रेडमिल"
+
+msgctxt "NavBar"
+msgid "My day"
+msgstr "मेरा दिन"
+
+msgctxt "NavBar"
+msgid "Routines"
+msgstr "रूटीन"
+
+msgctxt "NavBar"
+msgid "Stats"
+msgstr "आँकड़े"
+
+msgctxt "NavBar"
+msgid "Timer"
+msgstr "टाइमर"
+
+msgctxt "Nothing"
+msgid "Add a past session"
+msgstr "पहले का सेशन जोड़ें"
+
+msgctxt "Nothing"
+msgid "Couldn't load your history. The timer still works."
+msgstr "आपकी हिस्ट्री लोड नहीं हो सकी। टाइमर अभी भी काम कर रहा है।"
+
+msgctxt "Nothing"
+msgid "Nothing here yet. Finish a session to see your focus time."
+msgstr "यहाँ अभी कुछ नहीं है। अपने फ़ोकस का समय देखने के लिए एक सेशन पूरा करें।"
+
+msgctxt "NoticeCard"
+msgid "Connecting"
+msgstr "कनेक्ट हो रहा है"
+
+msgctxt "NoticeCard"
+msgid "Not yet"
+msgstr "अभी नहीं"
+
+msgctxt "NoticeCard"
+msgid "OK"
+msgstr "ठीक है"
+
+msgctxt "Numbers"
+msgid "By category"
+msgstr "कैटेगरी के अनुसार"
+
+msgctxt "Numbers"
+msgid "Earlier"
+msgstr "पहले का"
+
+msgctxt "Numbers"
+msgid "Focus time today"
+msgstr "आज का फ़ोकस समय"
+
+msgctxt "Numbers"
+msgid "Later"
+msgstr "बाद का"
+
+msgctxt "Numbers"
+msgid "Next"
+msgstr "आगे"
+
+msgctxt "Numbers"
+msgid "Planned"
+msgstr "प्लान किया गया"
+
+msgctxt "PastForm"
+msgid "Add"
+msgstr "जोड़ें"
+
+msgctxt "PastForm"
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgctxt "PastForm"
+msgid "Date"
+msgstr "तारीख"
+
+msgctxt "PastForm"
+msgid "Minutes"
+msgstr "मिनट"
+
+msgctxt "PastForm"
+msgid "Past session"
+msgstr "पहले का सेशन"
+
+msgctxt "PastForm"
+msgid "Routine"
+msgstr "रूटीन"
+
+msgctxt "PastForm"
+msgid "Starts"
+msgstr "शुरुआत"
+
+msgctxt "PastForm"
+msgid "Stats"
+msgstr "आँकड़े"
+
+msgctxt "PastForm"
+msgid "date"
+msgstr "तारीख"
+
+msgctxt "PastForm"
+msgid "minutes"
+msgstr "मिनट"
+
+msgctxt "PastForm"
+msgid "start"
+msgstr "शुरुआत"
+
+msgctxt "Proposal"
+msgid "Not now"
+msgstr "अभी नहीं"
+
+msgctxt "Proposal"
+msgid "Use this plan"
+msgstr "यह प्लान इस्तेमाल करें"
+
+msgctxt "Range"
+msgid "30 days"
+msgstr "30 दिन"
+
+msgctxt "Range"
+msgid "7 days"
+msgstr "7 दिन"
+
+msgctxt "Row"
+msgid "Add: {}"
+msgstr "जोड़ें: {}"
+
+msgctxt "Row"
+msgid "Dismiss: {}"
+msgstr "सुझाव हटाएँ: {}"
+
+msgctxt "Row"
+msgid "Start {}"
+msgstr "{} शुरू करें"
+
+msgctxt "Row"
+msgid "Start {} now"
+msgstr "{} अभी शुरू करें"
+
+msgctxt "Row"
+msgid "Suggest"
+msgstr "सुझाएँ"
+
+msgctxt "Row"
+msgid "Suggest a routine for {}"
+msgstr "{} के लिए रूटीन सुझाएँ"
+
+msgctxt "Row"
+msgid "Suggest another routine for {}"
+msgstr "{} के लिए दूसरा रूटीन सुझाएँ"
+
+msgctxt "ScenePage"
+msgid "Animation"
+msgstr "एनिमेशन"
+
+msgctxt "ScenePage"
+msgid "Appearance"
+msgstr "रंग-रूप"
+
+msgctxt "ScenePage"
+msgid "Choose"
+msgstr "चुनें"
+
+msgctxt "ScenePage"
+msgid "Choose a light mode picture"
+msgstr "लाइट मोड की तस्वीर चुनें"
+
+msgctxt "ScenePage"
+msgid "Choose a picture"
+msgstr "तस्वीर चुनें"
+
+msgctxt "ScenePage"
+msgid "Choose a sound for this scene"
+msgstr "इस दृश्य के लिए ध्वनि चुनें"
+
+msgctxt "ScenePage"
+msgid "Custom"
+msgstr "कस्टम"
+
+msgctxt "ScenePage"
+msgid "Delete"
+msgstr "मिटाएँ"
+
+msgctxt "ScenePage"
+msgid "Delete scene"
+msgstr "यह दृश्य मिटाएँ"
+
+msgctxt "ScenePage"
+msgid "Delete this scene?"
+msgstr "यह दृश्य मिटाएँ?"
+
+msgctxt "ScenePage"
+msgid "Its original picture, animation, and sound will be restored"
+msgstr "इसकी तस्वीर, एनिमेशन और ध्वनि पहले जैसे हो जाएँगे"
+
+msgctxt "ScenePage"
+msgid "JPG or PNG. Midmari keeps its own copy."
+msgstr "JPG या PNG। Midmari अपनी कॉपी रखता है।"
+
+msgctxt "ScenePage"
+msgid "Keep"
+msgstr "रखें"
+
+msgctxt "ScenePage"
+msgid "Keep scene"
+msgstr "दृश्य रखें"
+
+msgctxt "ScenePage"
+msgid "Light mode picture"
+msgstr "लाइट मोड की तस्वीर"
+
+msgctxt "ScenePage"
+msgid "Loading picture"
+msgstr "तस्वीर लोड हो रही है"
+
+msgctxt "ScenePage"
+msgid "Loading sound"
+msgstr "ध्वनि लोड हो रही है"
+
+msgctxt "ScenePage"
+msgid "My scene"
+msgstr "मेरा दृश्य"
+
+msgctxt "ScenePage"
+msgid "Name"
+msgstr "नाम"
+
+msgctxt "ScenePage"
+msgid "Picture"
+msgstr "तस्वीर"
+
+msgctxt "ScenePage"
+msgid "Play scene sound"
+msgstr "दृश्य की ध्वनि चलाएँ"
+
+msgctxt "ScenePage"
+msgid "Plays during a session"
+msgstr "सेशन के दौरान बजती है"
+
+msgctxt "ScenePage"
+msgid "Plays on repeat"
+msgstr "बार-बार बजती है"
+
+msgctxt "ScenePage"
+msgid "Preview"
+msgstr "सुनें"
+
+msgctxt "ScenePage"
+msgid "Remove"
+msgstr "हटाएँ"
+
+msgctxt "ScenePage"
+msgid "Remove light mode picture"
+msgstr "लाइट मोड की तस्वीर हटाएँ"
+
+msgctxt "ScenePage"
+msgid "Restore"
+msgstr "रीस्टोर करें"
+
+msgctxt "ScenePage"
+msgid "Restore original"
+msgstr "ओरिजिनल रीस्टोर करें"
+
+msgctxt "ScenePage"
+msgid "Restore scene"
+msgstr "दृश्य रीस्टोर करें"
+
+msgctxt "ScenePage"
+msgid "Restore the original?"
+msgstr "ओरिजिनल रीस्टोर करें?"
+
+msgctxt "ScenePage"
+msgid "Routines that use this scene will have no scene"
+msgstr "इस दृश्य का इस्तेमाल करने वाले रूटीन में कोई दृश्य नहीं रहेगा"
+
+msgctxt "ScenePage"
+msgid "Same as dark mode"
+msgstr "डार्क मोड जैसी"
+
+msgctxt "ScenePage"
+msgid "Scenes"
+msgstr "दृश्य"
+
+msgctxt "ScenePage"
+msgid "Sound"
+msgstr "ध्वनि"
+
+msgctxt "ScenePage"
+msgid "Stop scene sound"
+msgstr "दृश्य की ध्वनि रोकें"
+
+msgctxt "ScenePage"
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+msgctxt "ScenePage"
+msgid "Yes, delete scene"
+msgstr "हाँ, दृश्य मिटाएँ"
+
+msgctxt "ScenePage"
+msgid "Yes, restore scene"
+msgstr "हाँ, दृश्य रीस्टोर करें"
+
+msgctxt "ScenePage"
+msgid "Your picture"
+msgstr "आपकी तस्वीर"
+
+msgctxt "ScenePage"
+msgid "Your sound"
+msgstr "आपकी ध्वनि"
+
+msgctxt "SceneStrip"
+msgid "More scenes"
+msgstr "और दृश्य"
+
+msgctxt "SceneStrip"
+msgid "New scene"
+msgstr "नया दृश्य"
+
+msgctxt "SceneStrip"
+msgid "Previous scenes"
+msgstr "पिछले दृश्य"
+
+msgctxt "ScenesPage"
+msgid "A scene is a picture, an animation, and a sound. Choose each one separately."
+msgstr "दृश्य यानी तस्वीर, एनिमेशन और ध्वनि। हर एक को अलग से चुनें।"
+
+msgctxt "ScenesPage"
+msgid "New scene"
+msgstr "नया दृश्य"
+
+msgctxt "ScenesPage"
+msgid "Scenes"
+msgstr "दृश्य"
+
+msgctxt "ScenesPage"
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgctxt "SessionForm"
+msgid "Delete"
+msgstr "मिटाएँ"
+
+msgctxt "SessionForm"
+msgid "Done"
+msgstr "हो गया"
+
+msgctxt "SessionForm"
+msgid "How did it go?"
+msgstr "कैसा रहा?"
+
+msgctxt "SessionForm"
+msgid "Note"
+msgstr "नोट"
+
+msgctxt "SessionForm"
+msgid "Start again"
+msgstr "दोबारा शुरू करें"
+
+msgctxt "SessionForm"
+msgid "Stats"
+msgstr "आँकड़े"
+
+msgctxt "SettingsPanel"
+msgid "Control, Option, and Command"
+msgstr "Control, Option और Command"
+
+msgctxt "SettingsPanel"
+msgid "Focusing"
+msgstr "फ़ोकस कर रहे हैं"
+
+msgctxt "SettingsScreen"
+msgid "10 min"
+msgstr "10 मिनट"
+
+msgctxt "SettingsScreen"
+msgid "15 min"
+msgstr "15 मिनट"
+
+msgctxt "SettingsScreen"
+msgid "5 min"
+msgstr "5 मिनट"
+
+msgctxt "SettingsScreen"
+msgid "About"
+msgstr "ऐप के बारे में"
+
+msgctxt "SettingsScreen"
+msgid "Add"
+msgstr "जोड़ें"
+
+msgctxt "SettingsScreen"
+msgid "Add calendar link"
+msgstr "कैलेंडर लिंक जोड़ें"
+
+msgctxt "SettingsScreen"
+msgid "Add routines to a calendar"
+msgstr "रूटीन कैलेंडर में जोड़ें"
+
+msgctxt "SettingsScreen"
+msgid "Add sound"
+msgstr "ध्वनि जोड़ें"
+
+msgctxt "SettingsScreen"
+msgid "Add treadmill"
+msgstr "ट्रेडमिल जोड़ें"
+
+msgctxt "SettingsScreen"
+msgid "Adds only what isn't on this device yet"
+msgstr "सिर्फ़ वही डेटा जोड़ता है जो अभी इस डिवाइस पर नहीं है"
+
+msgctxt "SettingsScreen"
+msgid "Alert sound"
+msgstr "अलर्ट की ध्वनि"
+
+msgctxt "SettingsScreen"
+msgid "Alerts"
+msgstr "अलर्ट"
+
+msgctxt "SettingsScreen"
+msgid "Alerts that use this sound will play the bell. Scenes that use it will be silent."
+msgstr "इस ध्वनि वाले अलर्ट में घंटी बजेगी। इस ध्वनि वाले दृश्य म्यूट हो जाएँगे।"
+
+msgctxt "SettingsScreen"
+msgid "All scenes"
+msgstr "सभी दृश्य"
+
+msgctxt "SettingsScreen"
+msgid "All treadmills"
+msgstr "सभी ट्रेडमिल"
+
+msgctxt "SettingsScreen"
+msgid "All your data in one file, in Downloads. Pictures and sounds aren't included."
+msgstr "आपका सारा डेटा डाउनलोड फ़ोल्डर में एक फ़ाइल में। तस्वीरें और ध्वनियाँ शामिल नहीं हैं।"
+
+msgctxt "SettingsScreen"
+msgid "All your data in one file, in the Files app under Midmari. Pictures and sounds aren't included."
+msgstr "आपका सारा डेटा Files ऐप के Midmari फ़ोल्डर में एक फ़ाइल में। तस्वीरें और ध्वनियाँ शामिल नहीं हैं।"
+
+msgctxt "SettingsScreen"
+msgid "Allow"
+msgstr "अनुमति दें"
+
+msgctxt "SettingsScreen"
+msgid "Allow calendar access"
+msgstr "कैलेंडर का ऐक्सेस दें"
+
+msgctxt "SettingsScreen"
+msgid "Appearance"
+msgstr "रंग-रूप"
+
+msgctxt "SettingsScreen"
+msgid "Authorize Midmari in your browser"
+msgstr "अपने ब्राउज़र में Midmari को अनुमति दें"
+
+msgctxt "SettingsScreen"
+msgid "Buffer around meetings"
+msgstr "मीटिंग से पहले और बाद में खाली समय"
+
+msgctxt "SettingsScreen"
+msgid "Calendar app"
+msgstr "कैलेंडर ऐप"
+
+msgctxt "SettingsScreen"
+msgid "Calendar link"
+msgstr "कैलेंडर लिंक"
+
+msgctxt "SettingsScreen"
+msgid "Calendars"
+msgstr "कैलेंडर"
+
+msgctxt "SettingsScreen"
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgctxt "SettingsScreen"
+msgid "Cancel Slack connection"
+msgstr "Slack से कनेक्ट करना रद्द करें"
+
+msgctxt "SettingsScreen"
+msgid "Change the shortcut {}"
+msgstr "शॉर्टकट {} बदलें"
+
+msgctxt "SettingsScreen"
+msgid "Choose"
+msgstr "चुनें"
+
+msgctxt "SettingsScreen"
+msgid "Choose a sound"
+msgstr "ध्वनि चुनें"
+
+msgctxt "SettingsScreen"
+msgid "Connect"
+msgstr "कनेक्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "Connect Slack"
+msgstr "Slack कनेक्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "Connect calendar"
+msgstr "कैलेंडर कनेक्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "Connected"
+msgstr "कनेक्टेड"
+
+msgctxt "SettingsScreen"
+msgid "Continue without calendar access"
+msgstr "कैलेंडर की अनुमति के बिना जारी रखें"
+
+msgctxt "SettingsScreen"
+msgid "Dark"
+msgstr "डार्क"
+
+msgctxt "SettingsScreen"
+msgid "Data"
+msgstr "डेटा"
+
+msgctxt "SettingsScreen"
+msgid "Delete"
+msgstr "मिटाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Delete everything"
+msgstr "सब कुछ मिटाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Delete everything?"
+msgstr "सब कुछ मिटाएँ?"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect"
+msgstr "डिस्कनेक्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect Slack"
+msgstr "Slack डिस्कनेक्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect calendar"
+msgstr "कैलेंडर डिस्कनेक्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "During focus steps"
+msgstr "फ़ोकस के स्टेप के दौरान"
+
+msgctxt "SettingsScreen"
+msgid "Export"
+msgstr "एक्सपोर्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "Finish"
+msgstr "ख़त्म"
+
+msgctxt "SettingsScreen"
+msgid "Focus"
+msgstr "फ़ोकस"
+
+msgctxt "SettingsScreen"
+msgid "Focusing"
+msgstr "फ़ोकस कर रहे हैं"
+
+msgctxt "SettingsScreen"
+msgid "For alerts and scenes: MP3, WAV, FLAC, OGG, or M4A. Midmari keeps its own copy."
+msgstr "अलर्ट और दृश्यों के लिए: MP3, WAV, FLAC, OGG या M4A। Midmari अपनी कॉपी रखता है।"
+
+msgctxt "SettingsScreen"
+msgid "For presets and new routines"
+msgstr "प्रीसेट और नए रूटीन के लिए"
+
+msgctxt "SettingsScreen"
+msgid "General"
+msgstr "सामान्य"
+
+msgctxt "SettingsScreen"
+msgid "Hold two of these keys: {}. Then press another key"
+msgstr "{} में से दो कुंजियाँ दबाए रखें। फिर कोई और कुंजी दबाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Import"
+msgstr "इंपोर्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "Keep"
+msgstr "रखें"
+
+msgctxt "SettingsScreen"
+msgid "Keep current shortcut"
+msgstr "मौजूदा शॉर्टकट रखें"
+
+msgctxt "SettingsScreen"
+msgid "Keep everything"
+msgstr "सब कुछ रखें"
+
+msgctxt "SettingsScreen"
+msgid "Keep the screen awake"
+msgstr "स्क्रीन चालू रखें"
+
+msgctxt "SettingsScreen"
+msgid "Keep {}"
+msgstr "{} रखें"
+
+msgctxt "SettingsScreen"
+msgid "Language"
+msgstr "भाषा"
+
+msgctxt "SettingsScreen"
+msgid "Light"
+msgstr "लाइट"
+
+msgctxt "SettingsScreen"
+msgid "Loading calendar"
+msgstr "कैलेंडर लोड हो रहा है"
+
+msgctxt "SettingsScreen"
+msgid "Loading sound"
+msgstr "ध्वनि लोड हो रही है"
+
+msgctxt "SettingsScreen"
+msgid "Mute when other apps play"
+msgstr "दूसरे ऐप में ऑडियो चलने पर म्यूट करें"
+
+msgctxt "SettingsScreen"
+msgid "Mutes scenes while another app plays audio"
+msgstr "दूसरे ऐप में ऑडियो चलने पर दृश्यों की ध्वनि बंद हो जाती है"
+
+msgctxt "SettingsScreen"
+msgid "None"
+msgstr "कोई नहीं"
+
+msgctxt "SettingsScreen"
+msgid "Not available on this system"
+msgstr "इस सिस्टम पर उपलब्ध नहीं"
+
+msgctxt "SettingsScreen"
+msgid "Not available on this system. Add Midmari to your startup apps manually."
+msgstr "इस सिस्टम पर उपलब्ध नहीं। Midmari को स्टार्टअप ऐप में ख़ुद जोड़ें।"
+
+msgctxt "SettingsScreen"
+msgid "Notifications"
+msgstr "सूचनाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Open System Settings"
+msgstr "सिस्टम सेटिंग खोलें"
+
+msgctxt "SettingsScreen"
+msgid "Open at login"
+msgstr "लॉगिन पर खोलें"
+
+msgctxt "SettingsScreen"
+msgid "Paste"
+msgstr "पेस्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "Paste a calendar link"
+msgstr "कैलेंडर लिंक पेस्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "Paste a calendar link (ICS). It's kept in your system's secure storage."
+msgstr "कैलेंडर लिंक (ICS) पेस्ट करें। यह आपके सिस्टम के सुरक्षित स्टोरेज में सेव रहेगा।"
+
+msgctxt "SettingsScreen"
+msgid "Pause Slack notifications"
+msgstr "Slack की सूचनाएँ पॉज़ करें"
+
+msgctxt "SettingsScreen"
+msgid "Play {}"
+msgstr "{} चलाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Preview"
+msgstr "सुनें"
+
+msgctxt "SettingsScreen"
+msgid "Preview {}"
+msgstr "{} सुनें"
+
+msgctxt "SettingsScreen"
+msgid "Rain and other background sounds"
+msgstr "बारिश और बैकग्राउंड की दूसरी ध्वनियाँ"
+
+msgctxt "SettingsScreen"
+msgid "Reconnect Slack"
+msgstr "Slack फिर से कनेक्ट करें"
+
+msgctxt "SettingsScreen"
+msgid "Reduce motion"
+msgstr "एनिमेशन कम करें"
+
+msgctxt "SettingsScreen"
+msgid "Reload {}"
+msgstr "{} को फिर से लोड करें"
+
+msgctxt "SettingsScreen"
+msgid "Remove"
+msgstr "हटाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Remove shortcut"
+msgstr "शॉर्टकट हटाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Remove the calendar {}"
+msgstr "कैलेंडर {} हटाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Remove {}"
+msgstr "{} हटाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Remove {}?"
+msgstr "{} हटाएँ?"
+
+msgctxt "SettingsScreen"
+msgid "Rest"
+msgstr "आराम"
+
+msgctxt "SettingsScreen"
+msgid "Save battery"
+msgstr "बैटरी बचाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Scene"
+msgstr "दृश्य"
+
+msgctxt "SettingsScreen"
+msgid "Scene sound"
+msgstr "दृश्यों की ध्वनि"
+
+msgctxt "SettingsScreen"
+msgid "Scene volume"
+msgstr "दृश्यों का वॉल्यूम"
+
+msgctxt "SettingsScreen"
+msgid "Scenes"
+msgstr "दृश्य"
+
+msgctxt "SettingsScreen"
+msgid "Set"
+msgstr "सेट करें"
+
+msgctxt "SettingsScreen"
+msgid "Set a shortcut"
+msgstr "शॉर्टकट सेट करें"
+
+msgctxt "SettingsScreen"
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgctxt "SettingsScreen"
+msgid "Short fades instead of animations"
+msgstr "एनिमेशन की जगह हल्का फ़ेड"
+
+msgctxt "SettingsScreen"
+msgid "Shortcut"
+msgstr "शॉर्टकट"
+
+msgctxt "SettingsScreen"
+msgid "Shows that you're focusing and pauses Slack notifications"
+msgstr "दिखाता है कि आप फ़ोकस कर रहे हैं और Slack की सूचनाएँ पॉज़ करता है"
+
+msgctxt "SettingsScreen"
+msgid "Slack"
+msgstr "Slack"
+
+msgctxt "SettingsScreen"
+msgid "Slack isn't available in this version of Midmari"
+msgstr "Midmari के इस वर्शन में Slack उपलब्ध नहीं है"
+
+msgctxt "SettingsScreen"
+msgid "Sound"
+msgstr "ध्वनि"
+
+msgctxt "SettingsScreen"
+msgid "Start and pause from any app"
+msgstr "किसी भी ऐप से टाइमर शुरू और पॉज़ करें"
+
+msgctxt "SettingsScreen"
+msgid "Status during focus"
+msgstr "फ़ोकस के दौरान स्टेटस"
+
+msgctxt "SettingsScreen"
+msgid "System"
+msgstr "सिस्टम"
+
+msgctxt "SettingsScreen"
+msgid "System permission"
+msgstr "सिस्टम की अनुमति"
+
+msgctxt "SettingsScreen"
+msgid "The end time is added after your text"
+msgstr "इसके बाद ख़त्म होने का समय दिखता है"
+
+msgctxt "SettingsScreen"
+msgid "Theme"
+msgstr "थीम"
+
+msgctxt "SettingsScreen"
+msgid "Treadmills"
+msgstr "ट्रेडमिल"
+
+msgctxt "SettingsScreen"
+msgid "Try again"
+msgstr "फिर से कोशिश करें"
+
+msgctxt "SettingsScreen"
+msgid "Turn on Midmari in your system's login items"
+msgstr "सिस्टम के लॉगिन आइटम में Midmari चालू करें"
+
+msgctxt "SettingsScreen"
+msgid "Turn this on for each routine separately."
+msgstr "इसे हर रूटीन के लिए अलग से चालू करें।"
+
+msgctxt "SettingsScreen"
+msgid "Turned on in your system settings"
+msgstr "आपकी सिस्टम सेटिंग में चालू है"
+
+msgctxt "SettingsScreen"
+msgid "Turns off scene animations on battery power"
+msgstr "बैटरी पर चलते समय दृश्यों के एनिमेशन बंद करता है"
+
+msgctxt "SettingsScreen"
+msgid "Use Midmari without Slack"
+msgstr "Slack के बिना Midmari इस्तेमाल करें"
+
+msgctxt "SettingsScreen"
+msgid "View all treadmills or add one"
+msgstr "सभी ट्रेडमिल देखें या नई जोड़ें"
+
+msgctxt "SettingsScreen"
+msgid "View and edit all scenes"
+msgstr "सभी दृश्य देखें और बदलें"
+
+msgctxt "SettingsScreen"
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+msgctxt "SettingsScreen"
+msgid "Waiting for your permission"
+msgstr "आपकी अनुमति का इंतज़ार है"
+
+msgctxt "SettingsScreen"
+msgid "While Midmari is on screen"
+msgstr "जब तक Midmari स्क्रीन पर है"
+
+msgctxt "SettingsScreen"
+msgid "While the window is open or a session is running"
+msgstr "जब तक विंडो खुली है या सेशन चल रहा है"
+
+msgctxt "SettingsScreen"
+msgid "Workday ends"
+msgstr "काम ख़त्म"
+
+msgctxt "SettingsScreen"
+msgid "Workday starts"
+msgstr "काम शुरू"
+
+msgctxt "SettingsScreen"
+msgid "Yes, delete everything"
+msgstr "हाँ, सब कुछ मिटाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Yes, remove {}"
+msgstr "हाँ, {} हटाएँ"
+
+msgctxt "SettingsScreen"
+msgid "Your day"
+msgstr "आपका दिन"
+
+msgctxt "SettingsScreen"
+msgid "Your sounds"
+msgstr "आपकी ध्वनियाँ"
+
+msgctxt "SettingsScreen"
+msgid "Your system doesn't support shortcuts for all apps. The mini window has the same controls."
+msgstr "आपका सिस्टम सभी ऐप में काम करने वाले शॉर्टकट सपोर्ट नहीं करता। मिनी विंडो में भी यही कंट्रोल हैं।"
+
+msgctxt "SettingsScreen"
+msgid "Your system doesn't tell Midmari when other apps play audio"
+msgstr "आपका सिस्टम Midmari को नहीं बताता कि दूसरे ऐप में ऑडियो कब चल रहा है"
+
+msgctxt "SettingsScreen"
+msgid "end of workday"
+msgstr "काम ख़त्म होने का समय"
+
+msgctxt "SettingsScreen"
+msgid "start of workday"
+msgstr "काम शुरू होने का समय"
+
+msgctxt "SettingsScreen"
+msgid "{}. This can't be undone."
+msgstr "{}। इसे पहले जैसा नहीं किया जा सकता।"
+
+msgctxt "Sounds"
+msgid "Bell"
+msgstr "घंटी"
+
+msgctxt "Sounds"
+msgid "Soft chime"
+msgstr "हल्की घंटी"
+
+msgctxt "Sounds"
+msgid "Whistle"
+msgstr "सीटी"
+
+msgctxt "StatsScreen"
+msgid "Loading your history"
+msgstr "आपकी हिस्ट्री लोड हो रही है"
+
+msgctxt "StepCard"
+msgid "Delete {}"
+msgstr "{} मिटाएँ"
+
+msgctxt "StepCard"
+msgid "Faster, {}"
+msgstr "और तेज़, {}"
+
+msgctxt "StepCard"
+msgid "Focus"
+msgstr "फ़ोकस"
+
+msgctxt "StepCard"
+msgid "Move {} down"
+msgstr "{} को नीचे ले जाएँ"
+
+msgctxt "StepCard"
+msgid "Move {} up"
+msgstr "{} को ऊपर ले जाएँ"
+
+msgctxt "StepCard"
+msgid "Rest"
+msgstr "आराम"
+
+msgctxt "StepCard"
+msgid "Scene"
+msgstr "दृश्य"
+
+msgctxt "StepCard"
+msgid "Slower, {}"
+msgstr "और धीमे, {}"
+
+msgctxt "StepCard"
+msgid "Speed"
+msgstr "स्पीड"
+
+msgctxt "StepCard"
+msgid "Start this step manually"
+msgstr "यह स्टेप ख़ुद शुरू करें"
+
+msgctxt "StepCard"
+msgid "Step {} name"
+msgstr "स्टेप {} का नाम"
+
+msgctxt "StepCard"
+msgid "Use the treadmill for this step"
+msgstr "इस स्टेप में ट्रेडमिल इस्तेमाल करें"
+
+msgctxt "StepCard"
+msgid "time for {}"
+msgstr "{} का समय"
+
+msgctxt "StepCard"
+msgid "{} km/h"
+msgstr "{} किमी/घं"
+
+msgctxt "Stepper"
+msgid "Less, {}"
+msgstr "कम, {}"
+
+msgctxt "Stepper"
+msgid "More, {}"
+msgstr "ज़्यादा, {}"
+
+msgctxt "Summary"
+msgid "How did it go?"
+msgstr "कैसा रहा?"
+
+msgctxt "Summary"
+msgid "Note"
+msgstr "नोट"
+
+msgctxt "Summary"
+msgid "{} is done"
+msgstr "{} पूरा हुआ"
+
+msgctxt "TaskCard"
+msgid "Start {}"
+msgstr "{} शुरू करें"
+
+msgctxt "TaskCard"
+msgid "{} is done"
+msgstr "{} पूरा हुआ"
+
+msgctxt "Tasks"
+msgid "Add task"
+msgstr "टास्क जोड़ें"
+
+msgctxt "Tasks"
+msgid "Delete completed tasks"
+msgstr "पूरे हुए टास्क मिटाएँ"
+
+msgctxt "Tasks"
+msgid "New task"
+msgstr "नया टास्क"
+
+msgctxt "Tasks"
+msgid "No tasks yet. Link a task to a routine, and Midmari suggests when to do it."
+msgstr "अभी कोई टास्क नहीं है। किसी टास्क को रूटीन से जोड़ें। Midmari सुझाव देगा कि वह टास्क कब करें।"
+
+msgctxt "Tasks"
+msgid "Tasks"
+msgstr "टास्क"
+
+msgctxt "TimerWindow"
+msgid "1 minute"
+msgstr "1 मिनट"
+
+msgctxt "TimerWindow"
+msgid "About Midmari"
+msgstr "Midmari के बारे में"
+
+msgctxt "TimerWindow"
+msgid "Add 1 minute"
+msgstr "1 मिनट जोड़ें"
+
+msgctxt "TimerWindow"
+msgid "Appearance"
+msgstr "रंग-रूप"
+
+msgctxt "TimerWindow"
+msgid "Back"
+msgstr "वापस"
+
+msgctxt "TimerWindow"
+msgid "Done"
+msgstr "हो गया"
+
+msgctxt "TimerWindow"
+msgid "Faster, {}"
+msgstr "और तेज़, {}"
+
+msgctxt "TimerWindow"
+msgid "Full screen"
+msgstr "फ़ुल स्क्रीन"
+
+msgctxt "TimerWindow"
+msgid "Hide Midmari"
+msgstr "Midmari छिपाएँ"
+
+msgctxt "TimerWindow"
+msgid "Hide others"
+msgstr "बाकी छिपाएँ"
+
+msgctxt "TimerWindow"
+msgid "Hide today"
+msgstr "“आज” छिपाएँ"
+
+msgctxt "TimerWindow"
+msgid "Hold to unlock"
+msgstr "अनलॉक करने के लिए दबाए रखें"
+
+msgctxt "TimerWindow"
+msgid "Keep the screen awake"
+msgstr "स्क्रीन चालू रखें"
+
+msgctxt "TimerWindow"
+msgid "Landscape, compact"
+msgstr "लैंडस्केप, छोटा"
+
+msgctxt "TimerWindow"
+msgid "Landscape, large"
+msgstr "लैंडस्केप, बड़ा"
+
+msgctxt "TimerWindow"
+msgid "Light mode"
+msgstr "लाइट मोड"
+
+msgctxt "TimerWindow"
+msgid "Lock screen"
+msgstr "स्क्रीन लॉक करें"
+
+msgctxt "TimerWindow"
+msgid "Mini window"
+msgstr "मिनी विंडो"
+
+msgctxt "TimerWindow"
+msgid "Portrait, small"
+msgstr "पोर्ट्रेट, छोटा"
+
+msgctxt "TimerWindow"
+msgid "Portrait, tall"
+msgstr "पोर्ट्रेट, लंबा"
+
+msgctxt "TimerWindow"
+msgid "Previous step"
+msgstr "पिछला स्टेप"
+
+msgctxt "TimerWindow"
+msgid "Quit Midmari"
+msgstr "Midmari बंद करें"
+
+msgctxt "TimerWindow"
+msgid "Reduce motion"
+msgstr "एनिमेशन कम करें"
+
+msgctxt "TimerWindow"
+msgid "Rest 5 min"
+msgstr "5 मिनट आराम"
+
+msgctxt "TimerWindow"
+msgid "Routine"
+msgstr "रूटीन"
+
+msgctxt "TimerWindow"
+msgid "Scene"
+msgstr "दृश्य"
+
+msgctxt "TimerWindow"
+msgid "Services"
+msgstr "सेवाएँ"
+
+msgctxt "TimerWindow"
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgctxt "TimerWindow"
+msgid "Show all"
+msgstr "सभी दिखाएँ"
+
+msgctxt "TimerWindow"
+msgid "Show today"
+msgstr "“आज” दिखाएँ"
+
+msgctxt "TimerWindow"
+msgid "Size"
+msgstr "आकार"
+
+msgctxt "TimerWindow"
+msgid "Skip"
+msgstr "छोड़ें"
+
+msgctxt "TimerWindow"
+msgid "Skip step"
+msgstr "यह स्टेप छोड़ें"
+
+msgctxt "TimerWindow"
+msgid "Slower, {}"
+msgstr "और धीमे, {}"
+
+msgctxt "TimerWindow"
+msgid "Stop"
+msgstr "रोकें"
+
+msgctxt "TimerWindow"
+msgid "Switch to dark mode"
+msgstr "डार्क मोड चालू करें"
+
+msgctxt "TimerWindow"
+msgid "Switch to light mode"
+msgstr "लाइट मोड चालू करें"
+
+msgctxt "TimerWindow"
+msgid "Today"
+msgstr "आज"
+
+msgctxt "Title"
+msgid "Stats"
+msgstr "आँकड़े"
+
+msgctxt "TitleBar"
+msgid "Back to {}"
+msgstr "{} पर वापस जाएँ"
+
+msgctxt "Tray"
+msgid "Add 1 minute"
+msgstr "1 मिनट जोड़ें"
+
+msgctxt "Tray"
+msgid "Keep the screen awake"
+msgstr "स्क्रीन चालू रखें"
+
+msgctxt "Tray"
+msgid "Mini window"
+msgstr "मिनी विंडो"
+
+msgctxt "Tray"
+msgid "Open Midmari"
+msgstr "Midmari खोलें"
+
+msgctxt "Tray"
+msgid "Quit"
+msgstr "बंद करें"
+
+msgctxt "Tray"
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgctxt "Tray"
+msgid "Skip step"
+msgstr "यह स्टेप छोड़ें"
+
+msgctxt "Tray"
+msgid "Start {}"
+msgstr "{} शुरू करें"
+
+msgctxt "Tray"
+msgid "Stop"
+msgstr "रोकें"
+
+msgctxt "WelcomeScreen"
+msgid "Choose your first routine"
+msgstr "अपना पहला रूटीन चुनें"
+
+msgctxt "WelcomeScreen"
+msgid "Explore first"
+msgstr "पहले ऐप देखें"
+
+msgctxt "WelcomeScreen"
+msgid "Start"
+msgstr "शुरू करें"
+
+msgctxt "WelcomeScreen"
+msgid "Start {}"
+msgstr "{} शुरू करें"
+
+msgctxt "WelcomeScreen"
+msgid "Study"
+msgstr "पढ़ाई"
+
+msgctxt "WelcomeScreen"
+msgid "Training"
+msgstr "ट्रेनिंग"
+
+msgctxt "WelcomeScreen"
+msgid "Welcome"
+msgstr "स्वागत है"
+
+msgctxt "WelcomeScreen"
+msgid "Work"
+msgstr "काम"
+
+msgctxt "WelcomeScreen"
+msgid "You can change it later or create your own."
+msgstr "आप इसे बाद में बदल सकते हैं या अपना रूटीन बना सकते हैं।"
+
+msgctxt "Words"
+msgid "1 of {0}"
+msgstr "{0} में से 1"
+
+msgctxt "Words"
+msgid "< 1 min"
+msgstr "< 1 मिनट"
+
+msgctxt "Words"
+msgid "Access wasn't granted in your browser"
+msgstr "ब्राउज़र में अनुमति नहीं मिली"
+
+msgctxt "Words"
+msgid "Add note"
+msgstr "नोट जोड़ें"
+
+msgctxt "Words"
+msgid "Added manually"
+msgstr "मैन्युअली जोड़ा गया"
+
+msgctxt "Words"
+msgid "Added to your history"
+msgstr "हिस्ट्री में जोड़ा गया"
+
+msgctxt "Words"
+msgid "Added {0}"
+msgstr "{0} को जोड़ा गया"
+
+msgctxt "Words"
+msgid "Added {0} at {1}"
+msgstr "{0} को {1} पर जोड़ा गया"
+
+msgctxt "Words"
+msgid "Allow it in your system settings."
+msgstr "अपनी सिस्टम सेटिंग में इसकी अनुमति दें।"
+
+msgctxt "Words"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "Words"
+msgid "Another app is blocking Slack sign-in"
+msgstr "कोई दूसरा ऐप Slack में साइन-इन करने से रोक रहा है"
+
+msgctxt "Words"
+msgid "Another app is using it. Close your treadmill's app on your phone."
+msgstr "कोई दूसरा ऐप इसे इस्तेमाल कर रहा है। अपने फ़ोन पर ट्रेडमिल का ऐप बंद करें।"
+
+msgctxt "Words"
+msgid "Another app is using the treadmill"
+msgstr "कोई दूसरा ऐप ट्रेडमिल इस्तेमाल कर रहा है"
+
+msgctxt "Words"
+msgid "Another app uses this shortcut. Choose another one."
+msgstr "कोई दूसरा ऐप यह शॉर्टकट इस्तेमाल करता है। दूसरा चुनें।"
+
+msgctxt "Words"
+msgid "Automatic"
+msgstr "अपने आप"
+
+msgctxt "Words"
+msgid "Autumn forest"
+msgstr "पतझड़ का जंगल"
+
+msgctxt "Words"
+msgid "Bell"
+msgstr "घंटी"
+
+msgctxt "Words"
+msgid "Blocked in your system settings"
+msgstr "आपकी सिस्टम सेटिंग में ब्लॉक है"
+
+msgctxt "Words"
+msgid "Bluetooth is off"
+msgstr "ब्लूटूथ बंद है"
+
+msgctxt "Words"
+msgid "Bluetooth is off. Press Stop on the treadmill"
+msgstr "ब्लूटूथ बंद है। ट्रेडमिल पर स्टॉप दबाएँ"
+
+msgctxt "Words"
+msgid "Bluetooth isn't working"
+msgstr "ब्लूटूथ काम नहीं कर रहा"
+
+msgctxt "Words"
+msgid "Bluetooth isn't working. Try again."
+msgstr "ब्लूटूथ काम नहीं कर रहा। फिर से कोशिश करें।"
+
+msgctxt "Words"
+msgid "Browser sign-in timed out"
+msgstr "ब्राउज़र में साइन-इन का समय ख़त्म हो गया"
+
+msgctxt "Words"
+msgid "Bubbles and fish"
+msgstr "बुलबुले और मछलियाँ"
+
+msgctxt "Words"
+msgid "Category"
+msgstr "कैटेगरी"
+
+msgctxt "Words"
+msgid "Change to {0}"
+msgstr "बदलकर {0} करें"
+
+msgctxt "Words"
+msgid "Changed"
+msgstr "बदला हुआ"
+
+msgctxt "Words"
+msgid "Choose 1 to 99 rounds."
+msgstr "1 से 99 राउंड चुनें।"
+
+msgctxt "Words"
+msgid "Choose a picture"
+msgstr "तस्वीर चुनें"
+
+msgctxt "Words"
+msgid "Choose a sound"
+msgstr "ध्वनि चुनें"
+
+msgctxt "Words"
+msgid "Choose an exported file"
+msgstr "एक्सपोर्ट की गई फ़ाइल चुनें"
+
+msgctxt "Words"
+msgid "Close your treadmill's app on your phone, then try again."
+msgstr "अपने फ़ोन पर ट्रेडमिल का ऐप बंद करें और फिर कोशिश करें।"
+
+msgctxt "Words"
+msgid "Connect"
+msgstr "कनेक्ट करें"
+
+msgctxt "Words"
+msgid "Connect Slack in Settings first"
+msgstr "पहले सेटिंग में Slack कनेक्ट करें"
+
+msgctxt "Words"
+msgid "Connect your calendar to see your meetings here and plan around them."
+msgstr "अपनी मीटिंग यहाँ देखने और उनके हिसाब से दिन प्लान करने के लिए कैलेंडर कनेक्ट करें।"
+
+msgctxt "Words"
+msgid "Connected"
+msgstr "कनेक्टेड"
+
+msgctxt "Words"
+msgid "Connected to Slack"
+msgstr "Slack से कनेक्ट हो गया"
+
+msgctxt "Words"
+msgid "Connected. Start when you're ready."
+msgstr "कनेक्ट हो गया। तैयार होने पर शुरू करें।"
+
+msgctxt "Words"
+msgid "Connecting"
+msgstr "कनेक्ट हो रहा है"
+
+msgctxt "Words"
+msgid "Connecting takes a few seconds if your treadmill is on."
+msgstr "अगर आपकी ट्रेडमिल चालू है, तो कनेक्ट होने में कुछ सेकंड लगते हैं।"
+
+msgctxt "Words"
+msgid "Connecting to {0}"
+msgstr "{0} से कनेक्ट हो रहा है"
+
+msgctxt "Words"
+msgid "Connection lost"
+msgstr "कनेक्शन टूट गया"
+
+msgctxt "Words"
+msgid "Connects when a session starts"
+msgstr "सेशन शुरू होने पर कनेक्ट होती है"
+
+msgctxt "Words"
+msgid "Continue"
+msgstr "जारी रखें"
+
+msgctxt "Words"
+msgid "Continue without it"
+msgstr "इसके बिना जारी रखें"
+
+msgctxt "Words"
+msgid "Control, Alt, and Super"
+msgstr "Control, Alt और Super"
+
+msgctxt "Words"
+msgid "Control, Alt, and Windows"
+msgstr "Control, Alt और Windows"
+
+msgctxt "Words"
+msgid "Control, Option, and Command"
+msgstr "Control, Option और Command"
+
+msgctxt "Words"
+msgid "Couldn't find a folder to save the file in"
+msgstr "फ़ाइल सेव करने के लिए कोई फ़ोल्डर नहीं मिला"
+
+msgctxt "Words"
+msgid "Couldn't import the picture"
+msgstr "तस्वीर इंपोर्ट नहीं हो सकी"
+
+msgctxt "Words"
+msgid "Couldn't import the sound"
+msgstr "ध्वनि इंपोर्ट नहीं हो सकी"
+
+msgctxt "Words"
+msgid "Couldn't load the calendar from {0}."
+msgstr "{0} से कैलेंडर लोड नहीं हो सका।"
+
+msgctxt "Words"
+msgid "Couldn't load your history. The timer still works."
+msgstr "आपकी हिस्ट्री लोड नहीं हो सकी। टाइमर अभी भी काम कर रहा है।"
+
+msgctxt "Words"
+msgid "Couldn't reach the calendar"
+msgstr "कैलेंडर से कनेक्ट नहीं हो सका"
+
+msgctxt "Words"
+msgid "Couldn't retrieve the saved calendar link"
+msgstr "सेव किया गया कैलेंडर लिंक नहीं मिल सका"
+
+msgctxt "Words"
+msgid "Couldn't save the file"
+msgstr "फ़ाइल सेव नहीं हो सकी"
+
+msgctxt "Words"
+msgid "Couldn't save the last change"
+msgstr "आख़िरी बदलाव सेव नहीं हो सका"
+
+msgctxt "Words"
+msgid "Couldn't save your sign-in securely"
+msgstr "साइन-इन की जानकारी सुरक्षित रूप से सेव नहीं हो सकी"
+
+msgctxt "Words"
+msgid "Couldn't securely save the calendar link"
+msgstr "कैलेंडर लिंक सुरक्षित रूप से सेव नहीं हो सका"
+
+msgctxt "Words"
+msgid "Couldn't set the treadmill speed"
+msgstr "ट्रेडमिल की स्पीड सेट नहीं हो सकी"
+
+msgctxt "Words"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgctxt "Words"
+msgid "Custom"
+msgstr "कस्टम"
+
+msgctxt "Words"
+msgid "Custom routines"
+msgstr "कस्टम रूटीन"
+
+msgctxt "Words"
+msgid "Date"
+msgstr "तारीख"
+
+msgctxt "Words"
+msgid "Default, connected"
+msgstr "डिफ़ॉल्ट, कनेक्टेड"
+
+msgctxt "Words"
+msgid "Default, connecting"
+msgstr "डिफ़ॉल्ट, कनेक्ट हो रहा है"
+
+msgctxt "Words"
+msgid "Default, nearby"
+msgstr "डिफ़ॉल्ट, पास में"
+
+msgctxt "Words"
+msgid "Default, not connected"
+msgstr "डिफ़ॉल्ट, कनेक्ट नहीं है"
+
+msgctxt "Words"
+msgid "Default. {0}"
+msgstr "डिफ़ॉल्ट। {0}"
+
+msgctxt "Words"
+msgid "Deleted {0}"
+msgstr "{0} को मिटाया गया"
+
+msgctxt "Words"
+msgid "Deleted {0} from your history"
+msgstr "{0} को आपकी हिस्ट्री से मिटाया गया"
+
+msgctxt "Words"
+msgid "Deleted {n} task"
+msgid_plural "Deleted {n} tasks"
+msgstr[0] "{n} टास्क मिटाया गया"
+msgstr[1] "{n} टास्क मिटाए गए"
+
+msgctxt "Words"
+msgid "Desert stars"
+msgstr "रेगिस्तान के तारे"
+
+msgctxt "Words"
+msgid "Distance (m)"
+msgstr "दूरी (मीटर)"
+
+msgctxt "Words"
+msgid "Doesn't repeat"
+msgstr "दोहराया नहीं जाता"
+
+msgctxt "Words"
+msgid "Down"
+msgstr "नीचे"
+
+msgctxt "Words"
+msgid "Drifting sand"
+msgstr "उड़ती रेत"
+
+msgctxt "Words"
+msgid "Due today"
+msgstr "आख़िरी तारीख: आज"
+
+msgctxt "Words"
+msgid "Due tomorrow"
+msgstr "आख़िरी तारीख: कल"
+
+msgctxt "Words"
+msgid "Due {0}"
+msgstr "आख़िरी तारीख: {0}"
+
+msgctxt "Words"
+msgid "Ends {0}"
+msgstr "{0} पर ख़त्म"
+
+msgctxt "Words"
+msgid "Enter minutes and seconds, such as 2:00. A step can be 5 seconds to 180 minutes long."
+msgstr "मिनट और सेकंड डालें, जैसे 2:00। एक स्टेप 5 सेकंड से 180 मिनट तक का हो सकता है।"
+
+msgctxt "Words"
+msgid "Evening hills"
+msgstr "शाम की पहाड़ियाँ"
+
+msgctxt "Words"
+msgid "Every Friday"
+msgstr "हर शुक्रवार"
+
+msgctxt "Words"
+msgid "Every Monday"
+msgstr "हर सोमवार"
+
+msgctxt "Words"
+msgid "Every Saturday"
+msgstr "हर शनिवार"
+
+msgctxt "Words"
+msgid "Every Sunday"
+msgstr "हर रविवार"
+
+msgctxt "Words"
+msgid "Every Thursday"
+msgstr "हर गुरुवार"
+
+msgctxt "Words"
+msgid "Every Tuesday"
+msgstr "हर मंगलवार"
+
+msgctxt "Words"
+msgid "Every Wednesday"
+msgstr "हर बुधवार"
+
+msgctxt "Words"
+msgid "Every day"
+msgstr "हर दिन"
+
+msgctxt "Words"
+msgid "Every weekday"
+msgstr "हर कामकाजी दिन"
+
+msgctxt "Words"
+msgid "Fast"
+msgstr "तेज़"
+
+msgctxt "Words"
+msgid "Fireflies"
+msgstr "जुगनू"
+
+msgctxt "Words"
+msgid "Focus"
+msgstr "फ़ोकस"
+
+msgctxt "Words"
+msgid "Focus time (min)"
+msgstr "फ़ोकस का समय (मिनट)"
+
+msgctxt "Words"
+msgid "Focusing"
+msgstr "फ़ोकस कर रहे हैं"
+
+msgctxt "Words"
+msgid "For {0}"
+msgstr "{0} के लिए"
+
+msgctxt "Words"
+msgid "Free time"
+msgstr "खाली समय"
+
+msgctxt "Words"
+msgid "Fri"
+msgstr "शुक्र"
+
+msgctxt "Words"
+msgid "Friday"
+msgstr "शुक्रवार"
+
+msgctxt "Words"
+msgid "Same as routine"
+msgstr "रूटीन जैसा"
+
+msgctxt "Words"
+msgid "Get ready"
+msgstr "तैयार हो जाएँ"
+
+msgctxt "Words"
+msgid "Goal deleted"
+msgstr "लक्ष्य मिटाया गया"
+
+msgctxt "Words"
+msgid "Goal reached, {0} this week"
+msgstr "लक्ष्य पूरा, इस हफ़्ते {0}"
+
+msgctxt "Words"
+msgid "Goal reached, {0} today"
+msgstr "लक्ष्य पूरा, आज {0}"
+
+msgctxt "Words"
+msgid "Goal: {0} a day"
+msgstr "लक्ष्य: रोज़ {0}"
+
+msgctxt "Words"
+msgid "Goal: {0} on weekdays"
+msgstr "लक्ष्य: कामकाजी दिनों में {0}"
+
+msgctxt "Words"
+msgid "Hold"
+msgstr "दबाए रखें"
+
+msgctxt "Words"
+msgid "Hold two of these keys: {0}"
+msgstr "{0} में से दो कुंजियाँ दबाए रखें"
+
+msgctxt "Words"
+msgid "If you stop now, {0} will be saved."
+msgstr "अभी रोकने पर अब तक का समय ({0}) सेव हो जाएगा।"
+
+msgctxt "Words"
+msgid "Interval walk"
+msgstr "इंटरवल वॉक"
+
+msgctxt "Words"
+msgid "Keep it"
+msgstr "ऐसा ही रहने दें"
+
+msgctxt "Words"
+msgid "Lantern night"
+msgstr "लालटेनों की रात"
+
+msgctxt "Words"
+msgid "Lanterns"
+msgstr "लालटेनें"
+
+msgctxt "Words"
+msgid "Lap {0}"
+msgstr "लैप {0}"
+
+msgctxt "Words"
+msgid "Last step"
+msgstr "आख़िरी स्टेप"
+
+msgctxt "Words"
+msgid "Last {0} days"
+msgstr "पिछले {0} दिन"
+
+msgctxt "Words"
+msgid "Lasts {0}."
+msgstr "अवधि: {0}।"
+
+msgctxt "Words"
+msgid "Leaves"
+msgstr "पत्तियाँ"
+
+msgctxt "Words"
+msgid "Left"
+msgstr "बाएँ"
+
+msgctxt "Words"
+msgid "Left leg"
+msgstr "बायाँ पैर"
+
+msgctxt "Words"
+msgid "Loading"
+msgstr "लोड हो रहा है"
+
+msgctxt "Words"
+msgid "Long rest"
+msgstr "लंबा आराम"
+
+msgctxt "Words"
+msgid "Lunges"
+msgstr "लंजेस"
+
+msgctxt "Words"
+msgid "Meeting"
+msgstr "मीटिंग"
+
+msgctxt "Words"
+msgid "Meetings last updated at {0}."
+msgstr "मीटिंग की जानकारी आख़िरी बार {0} पर अपडेट हुई।"
+
+msgctxt "Words"
+msgid "Midmari can see your calendar and add your planned routines"
+msgstr "Midmari आपका कैलेंडर देख सकता है और उसमें आपके प्लान किए गए रूटीन जोड़ सकता है"
+
+msgctxt "Words"
+msgid "Midmari can see your calendar but can't change it"
+msgstr "Midmari आपका कैलेंडर देख सकता है, लेकिन उसमें बदलाव नहीं कर सकता"
+
+msgctxt "Words"
+msgid "Midmari can't access your calendar. You can still plan routines and add meetings manually."
+msgstr "Midmari आपका कैलेंडर नहीं देख सकता। फिर भी आप रूटीन प्लान कर सकते हैं और मीटिंग ख़ुद जोड़ सकते हैं।"
+
+msgctxt "Words"
+msgid "Midmari can't use Bluetooth"
+msgstr "Midmari ब्लूटूथ इस्तेमाल नहीं कर सकता"
+
+msgctxt "Words"
+msgid "Midmari closed during a walk. It will stop the treadmill when it reconnects."
+msgstr "वॉक के दौरान Midmari बंद हो गया था। फिर से कनेक्ट होते ही यह ट्रेडमिल रोक देगा।"
+
+msgctxt "Words"
+msgid "Midmari couldn't keep running in the background, so the treadmill is stopping."
+msgstr "Midmari बैकग्राउंड में नहीं चल सका, इसलिए ट्रेडमिल रुक रही है।"
+
+msgctxt "Words"
+msgid "Midmari files"
+msgstr "Midmari फ़ाइलें"
+
+msgctxt "Words"
+msgid "Midmari keeps sending stop commands until the treadmill stops."
+msgstr "ट्रेडमिल रुकने तक Midmari उसे रोकने का निर्देश भेजता रहेगा।"
+
+msgctxt "Words"
+msgid "Midmari needs Bluetooth to find your treadmill"
+msgstr "आपकी ट्रेडमिल ढूँढने के लिए Midmari को ब्लूटूथ चाहिए"
+
+msgctxt "Words"
+msgid "Midmari sent a stop command. Check the safety key, then try again."
+msgstr "Midmari ने ट्रेडमिल रोकने का निर्देश भेजा। सेफ़्टी की जाँचें और फिर कोशिश करें।"
+
+msgctxt "Words"
+msgid "Mon"
+msgstr "सोम"
+
+msgctxt "Words"
+msgid "Monday"
+msgstr "सोमवार"
+
+msgctxt "Words"
+msgid "Move it to {0}"
+msgstr "{0} पर ले जाएँ"
+
+msgctxt "Words"
+msgid "Moved {0} to {1}"
+msgstr "{0} को {1} पर ले जाया गया"
+
+msgctxt "Words"
+msgid "My scene"
+msgstr "मेरा दृश्य"
+
+msgctxt "Words"
+msgid "My sound"
+msgstr "मेरी ध्वनि"
+
+msgctxt "Words"
+msgid "My {0}"
+msgstr "मेरा {0}"
+
+msgctxt "Words"
+msgid "Nearby"
+msgstr "पास में"
+
+msgctxt "Words"
+msgid "New routine"
+msgstr "नया रूटीन"
+
+msgctxt "Words"
+msgid "Next: {0}, {1}"
+msgstr "आगे: {0}, {1}"
+
+msgctxt "Words"
+msgid "Next: {0}, {1} at {2} km/h"
+msgstr "आगे: {0}, {1}, {2} किमी/घं"
+
+msgctxt "Words"
+msgid "Night train"
+msgstr "रात की ट्रेन"
+
+msgctxt "Words"
+msgid "No date"
+msgstr "तारीख नहीं"
+
+msgctxt "Words"
+msgid "No new treadmills found nearby. Turn yours on and close any other apps using it."
+msgstr "आस-पास कोई नई ट्रेडमिल नहीं मिली। अपनी ट्रेडमिल चालू करें और उसका इस्तेमाल कर रहे दूसरे ऐप बंद करें।"
+
+msgctxt "Words"
+msgid "No scene"
+msgstr "कोई दृश्य नहीं"
+
+msgctxt "Words"
+msgid "No streak yet"
+msgstr "अभी कोई स्ट्रीक नहीं"
+
+msgctxt "Words"
+msgid "None"
+msgstr "कोई नहीं"
+
+msgctxt "Words"
+msgid "Northern lights"
+msgstr "नॉर्दर्न लाइट्स"
+
+msgctxt "Words"
+msgid "Not available on this system"
+msgstr "इस सिस्टम पर उपलब्ध नहीं"
+
+msgctxt "Words"
+msgid "Not connected"
+msgstr "कनेक्ट नहीं है"
+
+msgctxt "Words"
+msgid "Not found. Turn it on, stay close to it, and close Midmari on any other phone."
+msgstr "नहीं मिली। इसे चालू करें, पास रहें, और किसी भी दूसरे फ़ोन पर Midmari बंद करें।"
+
+msgctxt "Words"
+msgid "Not now"
+msgstr "अभी नहीं"
+
+msgctxt "Words"
+msgid "Not responding"
+msgstr "जवाब नहीं मिल रहा"
+
+msgctxt "Words"
+msgid "Not responding. Last updated at {0}."
+msgstr "जवाब नहीं मिल रहा। आख़िरी अपडेट: {0}।"
+
+msgctxt "Words"
+msgid "Not responding. Sessions continue without it."
+msgstr "जवाब नहीं मिल रहा। सेशन इसके बिना चलते रहेंगे।"
+
+msgctxt "Words"
+msgid "Note"
+msgstr "नोट"
+
+msgctxt "Words"
+msgid "Nothing here."
+msgstr "यहाँ कुछ नहीं है।"
+
+msgctxt "Words"
+msgid "Nothing new in this file"
+msgstr "इस फ़ाइल में कुछ नया नहीं है"
+
+msgctxt "Words"
+msgid "Nothing planned"
+msgstr "कुछ प्लान नहीं है"
+
+msgctxt "Words"
+msgid "OK"
+msgstr "ठीक है"
+
+msgctxt "Words"
+msgid "Open"
+msgstr "खोलें"
+
+msgctxt "Words"
+msgid "Open Midmari to keep receiving alerts."
+msgstr "अलर्ट मिलते रहने के लिए Midmari खोलें।"
+
+msgctxt "Words"
+msgid "Open Midmari to see the step"
+msgstr "स्टेप देखने के लिए Midmari खोलें"
+
+msgctxt "Words"
+msgid "Open System Settings"
+msgstr "सिस्टम सेटिंग खोलें"
+
+msgctxt "Words"
+msgid "Open settings"
+msgstr "सेटिंग खोलें"
+
+msgctxt "Words"
+msgid "Open the timer"
+msgstr "टाइमर खोलें"
+
+msgctxt "Words"
+msgid "Original"
+msgstr "ओरिजिनल"
+
+msgctxt "Words"
+msgid "Others see you as busy during today's planned routines"
+msgstr "आज के लिए प्लान किए गए रूटीन के दौरान दूसरों को आपका स्टेटस व्यस्त दिखेगा"
+
+msgctxt "Words"
+msgid "Overdue"
+msgstr "तारीख निकल गई"
+
+msgctxt "Words"
+msgid "Overlaps with {0}"
+msgstr "{0} के साथ समय का टकराव"
+
+msgctxt "Words"
+msgid "Paste a calendar link starting with https:// or webcal://"
+msgstr "https:// या webcal:// से शुरू होने वाला कैलेंडर लिंक पेस्ट करें"
+
+msgctxt "Words"
+msgid "Pause"
+msgstr "पॉज़ करें"
+
+msgctxt "Words"
+msgid "Paused"
+msgstr "पॉज़ है"
+
+msgctxt "Words"
+msgid "Paused, {0} left"
+msgstr "पॉज़ है, {0} बाकी"
+
+msgctxt "Words"
+msgid "Paused: {0}, {1}"
+msgstr "पॉज़ है: {0}, {1}"
+
+msgctxt "Words"
+msgid "Paused: {0}."
+msgstr "पॉज़ है: {0}।"
+
+msgctxt "Words"
+msgid "Pauses the session"
+msgstr "सेशन पॉज़ करता है"
+
+msgctxt "Words"
+msgid "Petals"
+msgstr "पंखुड़ियाँ"
+
+msgctxt "Words"
+msgid "Pictures"
+msgstr "तस्वीरें"
+
+msgctxt "Words"
+msgid "Planned in Midmari"
+msgstr "Midmari में प्लान किया गया"
+
+msgctxt "Words"
+msgid "Planned routine"
+msgstr "प्लान किया गया रूटीन"
+
+msgctxt "Words"
+msgid "Planned {n} routine"
+msgid_plural "Planned {n} routines"
+msgstr[0] "{n} रूटीन प्लान किया गया"
+msgstr[1] "{n} रूटीन प्लान किए गए"
+
+msgctxt "Words"
+msgid "Pomodoro"
+msgstr "पोमोडोरो"
+
+msgctxt "Words"
+msgid "Press Start to begin this step."
+msgstr "यह स्टेप शुरू करने के लिए “शुरू करें” दबाएँ।"
+
+msgctxt "Words"
+msgid "Press Start when you're standing beside the belt."
+msgstr "बेल्ट के बगल में खड़े होकर “शुरू करें” दबाएँ।"
+
+msgctxt "Words"
+msgid "Press Stop on the treadmill"
+msgstr "ट्रेडमिल पर स्टॉप दबाएँ"
+
+msgctxt "Words"
+msgid "Quiet beach"
+msgstr "शांत समुद्र तट"
+
+msgctxt "Words"
+msgid "Rain"
+msgstr "बारिश"
+
+msgctxt "Words"
+msgid "Rainy room"
+msgstr "कमरे से बारिश का नज़ारा"
+
+msgctxt "Words"
+msgid "Ramadan lanterns"
+msgstr "रमज़ान की लालटेनें"
+
+msgctxt "Words"
+msgid "Ramadan night"
+msgstr "रमज़ान की रात"
+
+msgctxt "Words"
+msgid "Read"
+msgstr "पढ़ना"
+
+msgctxt "Words"
+msgid "Recall"
+msgstr "याद करना"
+
+msgctxt "Words"
+msgid "Reconnected"
+msgstr "फिर से कनेक्ट हो गया"
+
+msgctxt "Words"
+msgid "Reconnected. Stay off the belt until it stops."
+msgstr "फिर से कनेक्ट हो गया। बेल्ट के रुकने तक उस पर न चढ़ें।"
+
+msgctxt "Words"
+msgid "Reconnecting"
+msgstr "फिर से कनेक्ट हो रहा है"
+
+msgctxt "Words"
+msgid "Remove it"
+msgstr "इसे हटाएँ"
+
+msgctxt "Words"
+msgid "Removed {0}"
+msgstr "{0} को हटाया गया"
+
+msgctxt "Words"
+msgid "Removed {0} for today"
+msgstr "{0} को आज के लिए हटाया गया"
+
+msgctxt "Words"
+msgid "Rest"
+msgstr "आराम"
+
+msgctxt "Words"
+msgid "Restored {0}"
+msgstr "{0} को रीस्टोर किया गया"
+
+msgctxt "Words"
+msgid "Resume"
+msgstr "जारी रखें"
+
+msgctxt "Words"
+msgid "Right"
+msgstr "दाएँ"
+
+msgctxt "Words"
+msgid "Right leg"
+msgstr "दायाँ पैर"
+
+msgctxt "Words"
+msgid "Round {0} of {1}"
+msgstr "राउंड {0}, कुल {1}"
+
+msgctxt "Words"
+msgid "Round {0} of {1}. {2}"
+msgstr "राउंड {0}, कुल {1}। {2}"
+
+msgctxt "Words"
+msgid "Routine"
+msgstr "रूटीन"
+
+msgctxt "Words"
+msgid "Running until {0}"
+msgstr "{0} तक चल रहा है"
+
+msgctxt "Words"
+msgid "Sat"
+msgstr "शनि"
+
+msgctxt "Words"
+msgid "Saturday"
+msgstr "शनिवार"
+
+msgctxt "Words"
+msgid "Saved"
+msgstr "सेव किया गया"
+
+msgctxt "Words"
+msgid "Saved as {0}"
+msgstr "{0} नाम से सेव किया गया"
+
+msgctxt "Words"
+msgid "Saved {0}"
+msgstr "{0} को सेव किया गया"
+
+msgctxt "Words"
+msgid "Session finished"
+msgstr "सेशन पूरा हुआ"
+
+msgctxt "Words"
+msgid "Session in progress"
+msgstr "सेशन चल रहा है"
+
+msgctxt "Words"
+msgid "Session in progress, app open"
+msgstr "सेशन चल रहा है, ऐप खुला है"
+
+msgctxt "Words"
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgctxt "Words"
+msgid "Shift"
+msgstr "Shift"
+
+msgctxt "Words"
+msgid "Show all {0} days"
+msgstr "सभी {0} दिन दिखाएँ"
+
+msgctxt "Words"
+msgid "Shows every step change when Midmari is in the background"
+msgstr "Midmari बैकग्राउंड में हो तो हर बार स्टेप बदलने पर सूचना दिखाता है"
+
+msgctxt "Words"
+msgid "Shows that you're focusing"
+msgstr "दिखाता है कि आप फ़ोकस कर रहे हैं"
+
+msgctxt "Words"
+msgid "Shows that you're focusing and pauses Slack notifications"
+msgstr "दिखाता है कि आप फ़ोकस कर रहे हैं और Slack की सूचनाएँ पॉज़ करता है"
+
+msgctxt "Words"
+msgid "Shows your meetings in My day and plans around them"
+msgstr "आपकी मीटिंग “मेरा दिन” में दिखाता है और उनके हिसाब से प्लान करता है"
+
+msgctxt "Words"
+msgid "Skip"
+msgstr "छोड़ें"
+
+msgctxt "Words"
+msgid "Slack denied access"
+msgstr "Slack ने ऐक्सेस नहीं दिया"
+
+msgctxt "Words"
+msgid "Slack isn't connected yet"
+msgstr "Slack अभी कनेक्ट नहीं है"
+
+msgctxt "Words"
+msgid "Slack isn't connected. You can close this page."
+msgstr "Slack कनेक्ट नहीं है। आप यह पेज बंद कर सकते हैं।"
+
+msgctxt "Words"
+msgid "Slack isn't responding. The session continues."
+msgstr "Slack जवाब नहीं दे रहा। सेशन जारी है।"
+
+msgctxt "Words"
+msgid "Slack needs you to reconnect"
+msgstr "Slack को फिर से कनेक्ट करना होगा"
+
+msgctxt "Words"
+msgid "Slow"
+msgstr "धीमा"
+
+msgctxt "Words"
+msgid "Snow"
+msgstr "बर्फ़"
+
+msgctxt "Words"
+msgid "Snow and petals"
+msgstr "बर्फ़ और पंखुड़ियाँ"
+
+msgctxt "Words"
+msgid "Snowy blossoms"
+msgstr "बर्फ़ में खिले फूल"
+
+msgctxt "Words"
+msgid "Soft chime"
+msgstr "हल्की घंटी"
+
+msgctxt "Words"
+msgid "Sounds"
+msgstr "ध्वनियाँ"
+
+msgctxt "Words"
+msgid "Space"
+msgstr "स्पेस"
+
+msgctxt "Words"
+msgid "Stars"
+msgstr "तारे"
+
+msgctxt "Words"
+msgid "Start"
+msgstr "शुरू करें"
+
+msgctxt "Words"
+msgid "Start again"
+msgstr "दोबारा शुरू करें"
+
+msgctxt "Words"
+msgid "Start without a treadmill"
+msgstr "ट्रेडमिल के बिना शुरू करें"
+
+msgctxt "Words"
+msgid "Start {0}"
+msgstr "{0} शुरू करें"
+
+msgctxt "Words"
+msgid "Started at {0}"
+msgstr "{0} पर शुरू हुआ"
+
+msgctxt "Words"
+msgid "Starts"
+msgstr "शुरुआत"
+
+msgctxt "Words"
+msgid "Starts in {0}, at {1}"
+msgstr "{0} बाद, {1} पर शुरू होगा"
+
+msgctxt "Words"
+msgid "Starts with {0} for {1}"
+msgstr "पहला स्टेप: {0}, अवधि: {1}"
+
+msgctxt "Words"
+msgid "Stay beside the belt. It starts when the app connects."
+msgstr "बेल्ट के बगल में रहें। ऐप कनेक्ट होते ही बेल्ट चलने लगेगी।"
+
+msgctxt "Words"
+msgid "Step changes"
+msgstr "स्टेप बदलने पर"
+
+msgctxt "Words"
+msgid "Step changes without sound"
+msgstr "स्टेप बदलने पर, बिना ध्वनि के"
+
+msgctxt "Words"
+msgid "Step onto the belt within 10 seconds or press Pause."
+msgstr "10 सेकंड के अंदर बेल्ट पर चढ़ें या “पॉज़ करें” दबाएँ।"
+
+msgctxt "Words"
+msgid "Stop"
+msgstr "रोकें"
+
+msgctxt "Words"
+msgid "Stopped after {0}"
+msgstr "{0} के बाद रोका गया"
+
+msgctxt "Words"
+msgid "Stopped after {0} of focus"
+msgstr "{0} तक फ़ोकस करने के बाद रोका गया"
+
+msgctxt "Words"
+msgid "Stopped early"
+msgstr "समय से पहले रोका गया"
+
+msgctxt "Words"
+msgid "Stopping the treadmill"
+msgstr "ट्रेडमिल रोकी जा रही है"
+
+msgctxt "Words"
+msgid "Streak: {0}"
+msgstr "स्ट्रीक: {0}"
+
+msgctxt "Words"
+msgid "Streak: {0}, best: {1}"
+msgstr "स्ट्रीक: {0}, सबसे लंबी: {1}"
+
+msgctxt "Words"
+msgid "Stretching"
+msgstr "स्ट्रेचिंग"
+
+msgctxt "Words"
+msgid "Study"
+msgstr "पढ़ाई"
+
+msgctxt "Words"
+msgid "Study and recall"
+msgstr "पढ़ना और याद करना"
+
+msgctxt "Words"
+msgid "Study presets"
+msgstr "पढ़ाई के प्रीसेट"
+
+msgctxt "Words"
+msgid "Suggestion"
+msgstr "सुझाव"
+
+msgctxt "Words"
+msgid "Sun"
+msgstr "रवि"
+
+msgctxt "Words"
+msgid "Sunday"
+msgstr "रविवार"
+
+msgctxt "Words"
+msgid "Super"
+msgstr "Super"
+
+msgctxt "Words"
+msgid "Switch"
+msgstr "बदलें"
+
+msgctxt "Words"
+msgid "Tap + or enter the day of the month"
+msgstr "+ पर टैप करें या महीने की तारीख डालें"
+
+msgctxt "Words"
+msgid "Task"
+msgstr "टास्क"
+
+msgctxt "Words"
+msgid "The app stopped the treadmill."
+msgstr "ऐप ने ट्रेडमिल रोक दी।"
+
+msgctxt "Words"
+msgid "The app stopped the treadmill. Resume when you're ready."
+msgstr "ऐप ने ट्रेडमिल रोक दी। तैयार होने पर जारी रखें।"
+
+msgctxt "Words"
+msgid "The belt isn't stopping. Press Stop on the treadmill"
+msgstr "बेल्ट रुक नहीं रही है। ट्रेडमिल पर स्टॉप दबाएँ"
+
+msgctxt "Words"
+msgid "The belt may still be moving. Press Stop on the treadmill"
+msgstr "बेल्ट अब भी चल रही हो सकती है। ट्रेडमिल पर स्टॉप दबाएँ"
+
+msgctxt "Words"
+msgid "The session is paused, but the app can't stop the treadmill right now."
+msgstr "सेशन पॉज़ है, लेकिन ऐप अभी ट्रेडमिल नहीं रोक सकता।"
+
+msgctxt "Words"
+msgid "The session is paused, but the app can't stop the treadmill until Bluetooth is on."
+msgstr "सेशन पॉज़ है, लेकिन ब्लूटूथ चालू होने तक ऐप ट्रेडमिल नहीं रोक सकता।"
+
+msgctxt "Words"
+msgid "The treadmill"
+msgstr "ट्रेडमिल"
+
+msgctxt "Words"
+msgid "The treadmill couldn't switch to {0} km/h. It stays at {1} km/h until the next step."
+msgstr "ट्रेडमिल पर {0} किमी/घं की स्पीड सेट नहीं हो सकी। अगले स्टेप तक स्पीड {1} किमी/घं रहेगी।"
+
+msgctxt "Words"
+msgid "The treadmill didn't start"
+msgstr "ट्रेडमिल शुरू नहीं हुई"
+
+msgctxt "Words"
+msgid "The treadmill has stopped"
+msgstr "ट्रेडमिल रुक गई है"
+
+msgctxt "Words"
+msgid "The treadmill is still moving. You can switch to another one when it stops."
+msgstr "ट्रेडमिल अभी चल रही है। रुकने पर आप दूसरी चुन सकते हैं।"
+
+msgctxt "Words"
+msgid "The treadmill starts, pauses, and stops with your session"
+msgstr "सेशन शुरू करने, पॉज़ करने या रोकने पर ट्रेडमिल भी वैसा ही करती है"
+
+msgctxt "Words"
+msgid "The treadmill went over your maximum speed"
+msgstr "ट्रेडमिल की स्पीड आपकी तय सीमा से ज़्यादा हो गई"
+
+msgctxt "Words"
+msgid "The treadmill went over your maximum speed of {0} km/h. Midmari is stopping it."
+msgstr "ट्रेडमिल की स्पीड आपकी तय सीमा ({0} किमी/घं) से ज़्यादा हो गई। Midmari ट्रेडमिल रोक रहा है।"
+
+msgctxt "Words"
+msgid "The treadmill won't start on its own. Press Start when you're ready to walk."
+msgstr "ट्रेडमिल अपने आप शुरू नहीं होगी। चलने के लिए तैयार होने पर “शुरू करें” दबाएँ।"
+
+msgctxt "Words"
+msgid "This calendar doesn't accept new events. Choose another one."
+msgstr "यह कैलेंडर नए इवेंट स्वीकार नहीं करता। दूसरा चुनें।"
+
+msgctxt "Words"
+msgid "This file can't be opened. Choose a file exported from Midmari."
+msgstr "यह फ़ाइल नहीं खुल सकती। Midmari से एक्सपोर्ट की गई फ़ाइल चुनें।"
+
+msgctxt "Words"
+msgid "This isn't a valid calendar link"
+msgstr "यह कैलेंडर लिंक मान्य नहीं है"
+
+msgctxt "Words"
+msgid "This key can't be used in a shortcut. Choose another one."
+msgstr "यह कुंजी शॉर्टकट में इस्तेमाल नहीं हो सकती। दूसरी चुनें।"
+
+msgctxt "Words"
+msgid "This overlaps with {0} at {1}."
+msgstr "इसका समय {1} पर {0} के समय से टकरा रहा है।"
+
+msgctxt "Words"
+msgid "This picture can't be opened. Use a JPG or PNG file."
+msgstr "यह तस्वीर नहीं खुल सकती। JPG या PNG फ़ाइल इस्तेमाल करें।"
+
+msgctxt "Words"
+msgid "This sound can't be played. Use an MP3, WAV, FLAC, OGG, or M4A file without copy protection."
+msgstr "यह ध्वनि नहीं चलाई जा सकती। ऐसी MP3, WAV, FLAC, OGG या M4A फ़ाइल इस्तेमाल करें जिस पर कॉपी करने की रोक न हो।"
+
+msgctxt "Words"
+msgid "Thu"
+msgstr "गुरु"
+
+msgctxt "Words"
+msgid "Thursday"
+msgstr "गुरुवार"
+
+msgctxt "Words"
+msgid "Today"
+msgstr "आज"
+
+msgctxt "Words"
+msgid "Total time (min)"
+msgstr "कुल समय (मिनट)"
+
+msgctxt "Words"
+msgid "Train"
+msgstr "ट्रेनिंग"
+
+msgctxt "Words"
+msgid "Training"
+msgstr "ट्रेनिंग"
+
+msgctxt "Words"
+msgid "Training presets"
+msgstr "ट्रेनिंग के प्रीसेट"
+
+msgctxt "Words"
+msgid "Treadmill"
+msgstr "ट्रेडमिल"
+
+msgctxt "Words"
+msgid "Treadmill disconnected. Press Stop on the treadmill"
+msgstr "ट्रेडमिल डिस्कनेक्ट हो गई। ट्रेडमिल पर स्टॉप दबाएँ"
+
+msgctxt "Words"
+msgid "Treadmill not found"
+msgstr "ट्रेडमिल नहीं मिली"
+
+msgctxt "Words"
+msgid "Treadmill starting"
+msgstr "ट्रेडमिल शुरू हो रही है"
+
+msgctxt "Words"
+msgid "Treadmill starting soon"
+msgstr "ट्रेडमिल जल्द शुरू होगी"
+
+msgctxt "Words"
+msgid "Try again"
+msgstr "फिर से कोशिश करें"
+
+msgctxt "Words"
+msgid "Tue"
+msgstr "मंगल"
+
+msgctxt "Words"
+msgid "Tuesday"
+msgstr "मंगलवार"
+
+msgctxt "Words"
+msgid "Turn it off and on, then try again."
+msgstr "इसे बंद करके फिर चालू करें और दोबारा कोशिश करें।"
+
+msgctxt "Words"
+msgid "Turn on"
+msgstr "चालू करें"
+
+msgctxt "Words"
+msgid "Turn on your treadmill and stay close to it."
+msgstr "अपनी ट्रेडमिल चालू करें और पास रहें।"
+
+msgctxt "Words"
+msgid "Turn on your treadmill and stay nearby. Close the treadmill's own app, and Midmari on any other phone."
+msgstr "अपनी ट्रेडमिल चालू करें और उसके पास रहें। ट्रेडमिल का अपना ऐप बंद करें। अगर किसी दूसरे फ़ोन पर Midmari खुला है, तो उसे भी बंद करें।"
+
+msgctxt "Words"
+msgid "Turn on your treadmill. Midmari then connects automatically."
+msgstr "अपनी ट्रेडमिल चालू करें। Midmari अपने आप कनेक्ट हो जाएगा।"
+
+msgctxt "Words"
+msgid "Under the sea"
+msgstr "समुद्र के अंदर"
+
+msgctxt "Words"
+msgid "Undo"
+msgstr "पहले जैसा करें"
+
+msgctxt "Words"
+msgid "Up"
+msgstr "ऊपर"
+
+msgctxt "Words"
+msgid "Updated at {0}"
+msgstr "{0} पर अपडेट हुआ"
+
+msgctxt "Words"
+msgid "Use minutes and seconds, such as 16:00."
+msgstr "मिनट और सेकंड लिखें, जैसे 16:00।"
+
+msgctxt "Words"
+msgid "Wait until it stops"
+msgstr "रुकने तक इंतज़ार करें"
+
+msgctxt "Words"
+msgid "Waiting for the treadmill"
+msgstr "ट्रेडमिल का इंतज़ार"
+
+msgctxt "Words"
+msgid "Waiting for you"
+msgstr "आपका इंतज़ार"
+
+msgctxt "Words"
+msgid "Waiting for your permission"
+msgstr "आपकी अनुमति का इंतज़ार है"
+
+msgctxt "Words"
+msgid "Walk"
+msgstr "वॉक"
+
+msgctxt "Words"
+msgid "Wall sit"
+msgstr "वॉल सिट"
+
+msgctxt "Words"
+msgid "Waves"
+msgstr "लहरें"
+
+msgctxt "Words"
+msgid "Wed"
+msgstr "बुध"
+
+msgctxt "Words"
+msgid "Wednesday"
+msgstr "बुधवार"
+
+msgctxt "Words"
+msgid "When a new step starts and Midmari is in the background"
+msgstr "जब नया स्टेप शुरू हो और Midmari बैकग्राउंड में हो"
+
+msgctxt "Words"
+msgid "Whistle"
+msgstr "सीटी"
+
+msgctxt "Words"
+msgid "Win"
+msgstr "Win"
+
+msgctxt "Words"
+msgid "Work"
+msgstr "काम"
+
+msgctxt "Words"
+msgid "Work and walk"
+msgstr "काम और वॉक"
+
+msgctxt "Words"
+msgid "Work presets"
+msgstr "काम के प्रीसेट"
+
+msgctxt "Words"
+msgid "Yes"
+msgstr "हाँ"
+
+msgctxt "Words"
+msgid "Yesterday"
+msgstr "कल"
+
+msgctxt "Words"
+msgid "You can also pull the safety key."
+msgstr "आप सेफ़्टी की भी खींचकर निकाल सकते हैं।"
+
+msgctxt "Words"
+msgid "You can close this page and go back to Midmari."
+msgstr "आप यह पेज बंद करके Midmari पर लौट सकते हैं।"
+
+msgctxt "Words"
+msgid "You can edit this copy"
+msgstr "आप इस कॉपी में बदलाव कर सकते हैं"
+
+msgctxt "Words"
+msgid "You can't remove {0} while the treadmill is moving."
+msgstr "ट्रेडमिल चलते समय आप {0} को नहीं हटा सकते।"
+
+msgctxt "Words"
+msgid "Your computer was asleep for {0}"
+msgstr "आपका कंप्यूटर {0} तक स्लीप मोड में रहा"
+
+msgctxt "Words"
+msgid "Your rest is over"
+msgstr "आराम का समय ख़त्म हुआ"
+
+msgctxt "Words"
+msgid "Your session continues"
+msgstr "आपका सेशन जारी है"
+
+msgctxt "Words"
+msgid "Your system uses this shortcut. Choose another one."
+msgstr "आपका सिस्टम यह शॉर्टकट इस्तेमाल करता है। दूसरा चुनें।"
+
+msgctxt "Words"
+msgid "Your system will ask for permission"
+msgstr "आपका सिस्टम अनुमति माँगेगा"
+
+msgctxt "Words"
+msgid "Your system will ask for permission next."
+msgstr "अब आपका सिस्टम अनुमति माँगेगा।"
+
+msgctxt "Words"
+msgid "added manually"
+msgstr "मैन्युअली जोड़ा गया"
+
+msgctxt "Words"
+msgid "best day"
+msgstr "सबसे अच्छा दिन"
+
+msgctxt "Words"
+msgid "ends {0}"
+msgstr "{0} पर ख़त्म"
+
+msgctxt "Words"
+msgid "for {0}"
+msgstr "{0} के लिए"
+
+msgctxt "Words"
+msgid "less than 1 min left"
+msgstr "1 मिनट से कम बाकी"
+
+msgctxt "Words"
+msgid "loading your calendar"
+msgstr "आपका कैलेंडर लोड हो रहा है"
+
+msgctxt "Words"
+msgid "no calendar access"
+msgstr "कैलेंडर की अनुमति नहीं"
+
+msgctxt "Words"
+msgid "no calendar yet"
+msgstr "अभी कोई कैलेंडर नहीं"
+
+msgctxt "Words"
+msgid "no meetings"
+msgstr "कोई मीटिंग नहीं"
+
+msgctxt "Words"
+msgid "of focus"
+msgstr "का फ़ोकस समय"
+
+msgctxt "Words"
+msgid "of focus, the same as before"
+msgstr "का फ़ोकस समय, पहले जितना ही"
+
+msgctxt "Words"
+msgid "of focus, {0} in total"
+msgstr "का फ़ोकस समय, कुल {0}"
+
+msgctxt "Words"
+msgid "of focus, {0} less than the previous {1} days"
+msgstr "का फ़ोकस समय, पिछले {1} दिनों की तुलना में {0} कम"
+
+msgctxt "Words"
+msgid "of focus, {0} more than the previous {1} days"
+msgstr "का फ़ोकस समय, पिछले {1} दिनों की तुलना में {0} ज़्यादा"
+
+msgctxt "Words"
+msgid "of {0}"
+msgstr "लक्ष्य {0}"
+
+msgctxt "Words"
+msgid "per active day"
+msgstr "प्रति सक्रिय दिन"
+
+msgctxt "Words"
+msgid "round {0} of {1}"
+msgstr "राउंड {0}, कुल {1}"
+
+msgctxt "Words"
+msgid "session"
+msgid_plural "sessions"
+msgstr[0] "सेशन"
+msgstr[1] "सेशन"
+
+msgctxt "Words"
+msgid "starts automatically"
+msgstr "अपने आप शुरू होता है"
+
+msgctxt "Words"
+msgid "starts manually"
+msgstr "ख़ुद शुरू करना होगा"
+
+msgctxt "Words"
+msgid "stopped early"
+msgstr "समय से पहले रोका गया"
+
+msgctxt "Words"
+msgid "study"
+msgstr "पढ़ाई"
+
+msgctxt "Words"
+msgid "training"
+msgstr "ट्रेनिंग"
+
+msgctxt "Words"
+msgid "treadmill"
+msgstr "ट्रेडमिल"
+
+msgctxt "Words"
+msgid "walked"
+msgstr "चले"
+
+msgctxt "Words"
+msgid "work"
+msgstr "काम"
+
+msgctxt "Words"
+msgid "your treadmill"
+msgstr "आपकी ट्रेडमिल"
+
+msgctxt "Words"
+msgid "{0} Apr"
+msgstr "{0} अप्रैल"
+
+msgctxt "Words"
+msgid "{0} April"
+msgstr "{0} अप्रैल"
+
+msgctxt "Words"
+msgid "{0} Aug"
+msgstr "{0} अग॰"
+
+msgctxt "Words"
+msgid "{0} August"
+msgstr "{0} अगस्त"
+
+msgctxt "Words"
+msgid "{0} Dec"
+msgstr "{0} दिस॰"
+
+msgctxt "Words"
+msgid "{0} December"
+msgstr "{0} दिसंबर"
+
+msgctxt "Words"
+msgid "{0} Feb"
+msgstr "{0} फ़र॰"
+
+msgctxt "Words"
+msgid "{0} February"
+msgstr "{0} फ़रवरी"
+
+msgctxt "Words"
+msgid "{0} Jan"
+msgstr "{0} जन॰"
+
+msgctxt "Words"
+msgid "{0} January"
+msgstr "{0} जनवरी"
+
+msgctxt "Words"
+msgid "{0} Jul"
+msgstr "{0} जुल॰"
+
+msgctxt "Words"
+msgid "{0} July"
+msgstr "{0} जुलाई"
+
+msgctxt "Words"
+msgid "{0} Jun"
+msgstr "{0} जून"
+
+msgctxt "Words"
+msgid "{0} June"
+msgstr "{0} जून"
+
+msgctxt "Words"
+msgid "{0} Mar"
+msgstr "{0} मार्च"
+
+msgctxt "Words"
+msgid "{0} March"
+msgstr "{0} मार्च"
+
+msgctxt "Words"
+msgid "{0} May"
+msgstr "{0} मई"
+
+msgctxt "Words"
+msgid "{0} Nov"
+msgstr "{0} नव॰"
+
+msgctxt "Words"
+msgid "{0} November"
+msgstr "{0} नवंबर"
+
+msgctxt "Words"
+msgid "{0} Oct"
+msgstr "{0} अक्तू॰"
+
+msgctxt "Words"
+msgid "{0} October"
+msgstr "{0} अक्तूबर"
+
+msgctxt "Words"
+msgid "{0} Sep"
+msgstr "{0} सित॰"
+
+msgctxt "Words"
+msgid "{0} September"
+msgstr "{0} सितंबर"
+
+msgctxt "Words"
+msgid "{0} a day"
+msgstr "रोज़ {0}"
+
+msgctxt "Words"
+msgid "{0} a week"
+msgstr "हर हफ़्ते {0}"
+
+msgctxt "Words"
+msgid "{0} at {1} is in the past."
+msgstr "{0} के लिए तय समय ({1}) बीत चुका है।"
+
+msgctxt "Words"
+msgid "{0} at {1} km/h"
+msgstr "{0}, {1} किमी/घं"
+
+msgctxt "Words"
+msgid "{0} at {1} km/h for this session"
+msgstr "इस सेशन के लिए {0}, {1} किमी/घं"
+
+msgctxt "Words"
+msgid "{0} at {1} overlaps with {2} at {3}."
+msgstr "{0} ({1}) और {2} ({3}) के समय आपस में टकरा रहे हैं।"
+
+msgctxt "Words"
+msgid "{0} can control a treadmill. Add yours or walk without one."
+msgstr "{0} से ट्रेडमिल को कंट्रोल किया जा सकता है। अपनी ट्रेडमिल जोड़ें या उसके बिना चलें।"
+
+msgctxt "Words"
+msgid "{0} controls the treadmill during each step."
+msgstr "हर स्टेप के दौरान {0} से ट्रेडमिल कंट्रोल होती है।"
+
+msgctxt "Words"
+msgid "{0} doesn't fit a whole number of rounds. The closest is {1}, {2}."
+msgstr "{0} को पूरे राउंड में नहीं बाँटा जा सकता। सबसे नज़दीकी विकल्प: {1}, {2}।"
+
+msgctxt "Words"
+msgid "{0} fits here"
+msgstr "यहाँ {0} के लिए समय है"
+
+msgctxt "Words"
+msgid "{0} focus"
+msgstr "{0} फ़ोकस"
+
+msgctxt "Words"
+msgid "{0} h"
+msgstr "{0} घं"
+
+msgctxt "Words"
+msgid "{0} h {1} min"
+msgstr "{0} घं {1} मिनट"
+
+msgctxt "Words"
+msgid "{0} has its own scene. Change it in Routines."
+msgstr "{0} का अपना दृश्य है। इसे रूटीन में बदलें।"
+
+msgctxt "Words"
+msgid "{0} is at {1}."
+msgstr "{0} {1} पर है।"
+
+msgctxt "Words"
+msgid "{0} is paused"
+msgstr "{0} पॉज़ है"
+
+msgctxt "Words"
+msgid "{0} is paused, with {1}."
+msgstr "{0} पॉज़ है: {1}।"
+
+msgctxt "Words"
+msgid "{0} is ready."
+msgstr "{0} तैयार है।"
+
+msgctxt "Words"
+msgid "{0} is ready. Speed: {1} to {2} km/h"
+msgstr "{0} तैयार है। स्पीड: {1} से {2} किमी/घं"
+
+msgctxt "Words"
+msgid "{0} km"
+msgstr "{0} किमी"
+
+msgctxt "Words"
+msgid "{0} km/h"
+msgstr "{0} किमी/घं"
+
+msgctxt "Words"
+msgid "{0} left in {1}"
+msgstr "{1} में {0} बाकी"
+
+msgctxt "Words"
+msgid "{0} left in {1}, round {2} of {3}"
+msgstr "{1} में {0} बाकी, राउंड {2}, कुल {3}"
+
+msgctxt "Words"
+msgid "{0} m"
+msgstr "{0} मी"
+
+msgctxt "Words"
+msgid "{0} min"
+msgstr "{0} मिनट"
+
+msgctxt "Words"
+msgid "{0} min left"
+msgstr "{0} मिनट बाकी"
+
+msgctxt "Words"
+msgid "{0} min. Did you finish it?"
+msgstr "{0} मिनट। क्या आपने इसे पूरा कर लिया?"
+
+msgctxt "Words"
+msgid "{0} moved from {1} to {2}."
+msgstr "{0} का समय {1} से बदलकर {2} हो गया।"
+
+msgctxt "Words"
+msgid "{0} now has {1}"
+msgstr "{0} में अब {1}"
+
+msgctxt "Words"
+msgid "{0} of focus"
+msgstr "फ़ोकस का समय: {0}"
+
+msgctxt "Words"
+msgid "{0} of study"
+msgstr "पढ़ाई का समय: {0}"
+
+msgctxt "Words"
+msgid "{0} of training"
+msgstr "ट्रेनिंग का समय: {0}"
+
+msgctxt "Words"
+msgid "{0} of work"
+msgstr "काम का समय: {0}"
+
+msgctxt "Words"
+msgid "{0} of {1} min"
+msgstr "{1} में से {0} मिनट"
+
+msgctxt "Words"
+msgid "{0} of {1} min. Did you finish it?"
+msgstr "{1} में से {0} मिनट। क्या आपने इसे पूरा कर लिया?"
+
+msgctxt "Words"
+msgid "{0} on the treadmill"
+msgstr "ट्रेडमिल पर {0}"
+
+msgctxt "Words"
+msgid "{0} s"
+msgstr "{0} सेकंड"
+
+msgctxt "Words"
+msgid "{0} spent"
+msgstr "समय लगा: {0}"
+
+msgctxt "Words"
+msgid "{0} stopped after {1}"
+msgstr "{1} के बाद {0} को रोका गया"
+
+msgctxt "Words"
+msgid "{0} stopped after {1} of focus"
+msgstr "{1} तक फ़ोकस करने के बाद {0} को रोका गया"
+
+msgctxt "Words"
+msgid "{0} this week"
+msgstr "इस हफ़्ते {0}"
+
+msgctxt "Words"
+msgid "{0} to {1}"
+msgstr "{0} से {1}"
+
+msgctxt "Words"
+msgid "{0} to {1} km/h"
+msgstr "{0} से {1} किमी/घं"
+
+msgctxt "Words"
+msgid "{0} today"
+msgstr "आज {0}"
+
+msgctxt "Words"
+msgid "{0} until {1}"
+msgstr "{0}, {1} तक"
+
+msgctxt "Words"
+msgid "{0} was interrupted"
+msgstr "{0} बीच में रुक गया"
+
+msgctxt "Words"
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+msgctxt "Words"
+msgid "{0}, {1} km/h"
+msgstr "{0}, {1} किमी/घं"
+
+msgctxt "Words"
+msgid "{0}. Not added: {1}. Exported files don't include pictures and sounds."
+msgstr "{0}। ये नहीं जोड़े गए: {1}। एक्सपोर्ट की गई फ़ाइलों में तस्वीरें और ध्वनियाँ शामिल नहीं होतीं।"
+
+msgctxt "Words"
+msgid "{0}: {1} of focus."
+msgstr "{0}: फ़ोकस का समय {1}।"
+
+msgctxt "Words"
+msgid "{0}h"
+msgstr "{0}घं"
+
+msgctxt "Words"
+msgid "{0}m"
+msgstr "{0}मि"
+
+msgctxt "Words"
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "{n} कैलेंडर"
+msgstr[1] "{n} कैलेंडर"
+
+msgctxt "Words"
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} दिन"
+msgstr[1] "{n} दिन"
+
+msgctxt "Words"
+msgid "{n} goal"
+msgid_plural "{n} goals"
+msgstr[0] "{n} लक्ष्य"
+msgstr[1] "{n} लक्ष्य"
+
+msgctxt "Words"
+msgid "{n} meeting"
+msgid_plural "{n} meetings"
+msgstr[0] "{n} मीटिंग"
+msgstr[1] "{n} मीटिंगें"
+
+msgctxt "Words"
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} मिनट"
+msgstr[1] "{n} मिनट"
+
+msgctxt "Words"
+msgid "{n} planned routine"
+msgid_plural "{n} planned routines"
+msgstr[0] "{n} प्लान किया गया रूटीन"
+msgstr[1] "{n} प्लान किए गए रूटीन"
+
+msgctxt "Words"
+msgid "{n} round"
+msgid_plural "{n} rounds"
+msgstr[0] "{n} राउंड"
+msgstr[1] "{n} राउंड"
+
+msgctxt "Words"
+msgid "{n} routine"
+msgid_plural "{n} routines"
+msgstr[0] "{n} रूटीन"
+msgstr[1] "{n} रूटीन"
+
+msgctxt "Words"
+msgid "{n} scene"
+msgid_plural "{n} scenes"
+msgstr[0] "{n} दृश्य"
+msgstr[1] "{n} दृश्य"
+
+msgctxt "Words"
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} सेकंड"
+msgstr[1] "{n} सेकंड"
+
+msgctxt "Words"
+msgid "{n} session"
+msgid_plural "{n} sessions"
+msgstr[0] "{n} सेशन"
+msgstr[1] "{n} सेशन"
+
+msgctxt "Words"
+msgid "{n} sound"
+msgid_plural "{n} sounds"
+msgstr[0] "{n} ध्वनि"
+msgstr[1] "{n} ध्वनियाँ"
+
+msgctxt "Words"
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} टास्क"
+msgstr[1] "{n} टास्क"
+
+msgctxt "Words"
+msgid "{n} treadmill"
+msgid_plural "{n} treadmills"
+msgstr[0] "{n} ट्रेडमिल"
+msgstr[1] "{n} ट्रेडमिल"
+
+msgctxt "Words"
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} हफ़्ता"
+msgstr[1] "{n} हफ़्ते"
+
+msgctxt "Words"
+msgid "{n} {0} session"
+msgid_plural "{n} {0} sessions"
+msgstr[0] "{0} का {n} सेशन"
+msgstr[1] "{0} के {n} सेशन"
