@@ -1,0 +1,100 @@
+[package]
+name = "midmari-adapters"
+version.workspace = true
+license-file.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The random word and its proof, for the connection to Slack. `rustls` uses it too.
+aws-lc-rs = "1.20.0"
+base64 = "0.23.1"
+midmari-core.workspace = true
+# Bluetooth on every system. Its calls need a runtime, which runs only on the thread of the treadmill.
+btleplug = "0.13.7"
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+# With the decoders for the sounds that a person adds.
+rodio = { version = "0.23.0", default-features = false, features = ["playback", "mp3", "wav", "flac", "vorbis", "mp4"] }
+# With its own SQLite, so every system runs the same one.
+rusqlite = { version = "0.43", features = ["bundled", "fallible_uint"] }
+rusqlite_migration = "2.9.0"
+serde = { version = "1.0.230", features = ["derive"] }
+tokio = { version = "1.55.1", features = ["macros", "rt", "signal", "sync", "time"] }
+toml = "1.2.3"
+# The API of Slack is a few small calls, so a client without a runtime is enough.
+ureq = { version = "3.6.1", default-features = false, features = ["json", "platform-verifier", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+serde_json = "1"
+uuid = { version = "1.30.0", features = ["v4"] }
+# Reads calendar files, with the names that Outlook gives to time zones.
+calcard = { version = "0.3.14", default-features = false }
+# The time zone of the system, for the meetings of a calendar link.
+jiff = { version = "1.1.1", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo"] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+# The keys that work in every app, without a permission: macOS, and X11 on Linux.
+global-hotkey = "0.11.0"
+# The window of the system that picks a file. The Wayland part only ties it to another window, and needs a library of the system.
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+# The activity of the app. Slint brings the same versions.
+android-activity = { version = "0.6.2", features = ["native-activity"] }
+ndk = { version = "0.9.0", default-features = false }
+# Calls the Java side of Android. The Bluetooth library brings the same version.
+jni = "0.22.5"
+# Android keeps all time zones in one file.
+jiff = { version = "1.1.1", default-features = false, features = ["tzdb-concatenated"] }
+
+[dev-dependencies]
+# The tests of the Linux desktop run on every system, without a bus.
+zbus = { version = "5.19.1", default-features = false, features = ["async-io", "blocking-api", "p2p"] }
+tokio = { version = "1.55.1", features = ["test-util"] }
+tokio-stream = "0.1.19"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = "4.2.0"
+block2 = "0.6.2"
+objc2 = "0.6.5"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSAccessibility", "NSAppearance", "NSApplication", "NSResponder", "NSRunningApplication", "NSWorkspace", "block2"] }
+# Finds the functions that an older macOS does not have.
+libc = "0.2"
+objc2-core-audio = { version = "0.3.2", default-features = false, features = ["std", "AudioHardware", "objc2", "objc2-core-audio-types", "objc2-foundation"] }
+objc2-core-audio-types = { version = "0.3.2", default-features = false, features = ["std", "CoreAudioBaseTypes"] }
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std", "CFDictionary"] }
+objc2-core-bluetooth = { version = "0.3.2", default-features = false, features = ["std", "CBCentralManager", "CBManager"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSBundle", "NSDate", "NSDictionary", "NSError", "NSLocale", "NSNotification", "NSOperation", "NSPredicate", "NSString", "NSURL", "NSUUID", "NSValue", "block2"] }
+objc2-event-kit = { version = "0.3.2", default-features = false, features = ["std", "EKCalendar", "EKCalendarItem", "EKEvent", "EKEventStore", "EKObject", "EKParticipant", "EKTypes", "bitflags", "block2"] }
+objc2-io-kit = { version = "0.3.2", default-features = false, features = ["ps", "std"] }
+objc2-service-management = { version = "0.3.2", default-features = false, features = ["std", "SMAppService", "objc2", "objc2-foundation"] }
+objc2-user-notifications = { version = "0.3.2", default-features = false, features = ["std", "bitflags", "block2", "UNNotification", "UNNotificationContent", "UNNotificationRequest", "UNNotificationResponse", "UNNotificationSettings", "UNNotificationSound", "UNNotificationTrigger", "UNUserNotificationCenter"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = "4.2.0"
+# The desktop. Slint brings the same version for its tray icon.
+zbus = { version = "5.19.1", default-features = false, features = ["async-io", "blocking-api"] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+block2 = "0.6.2"
+# The clock that goes on while the phone sleeps.
+libc = "0.2"
+objc2 = "0.6.5"
+# The library for sounds brings the same version.
+objc2-avf-audio = { version = "0.3.2", default-features = false, features = ["std", "bitflags", "AVAudioSession", "AVAudioSessionTypes"] }
+# The Bluetooth library brings the same version.
+objc2-core-bluetooth = { version = "0.3.2", default-features = false, features = ["std", "CBCentralManager", "CBManager"] }
+objc2-event-kit = { version = "0.3.2", default-features = false, features = ["std", "EKCalendar", "EKCalendarItem", "EKEvent", "EKEventStore", "EKObject", "EKParticipant", "EKTypes", "bitflags", "block2"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSBundle", "NSData", "NSDate", "NSDictionary", "NSEnumerator", "NSError", "NSLocale", "NSNotification", "NSOperation", "NSPredicate", "NSSet", "NSString", "NSTimeZone", "NSURL", "block2"] }
+objc2-ui-kit = { version = "0.3.2", default-features = false, features = ["std", "UIAccessibility", "UIApplication", "UIInterface", "UIResponder", "UIScene", "UITrait", "UITraitCollection", "UIView", "UIViewController", "UIWindow", "UIWindowScene", "block2"] }
+objc2-user-notifications = { version = "0.3.2", default-features = false, features = ["std", "bitflags", "block2", "UNNotification", "UNNotificationContent", "UNNotificationRequest", "UNNotificationResponse", "UNNotificationSettings", "UNNotificationSound", "UNNotificationTrigger", "UNUserNotificationCenter"] }
+# The Keychain. `ureq` brings the same version.
+security-framework = { version = "3.7.0", default-features = false }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+# The file dialog belongs to the window through it.
+raw-window-handle = "0.6"
+# Windows has no files with the time zones, so the app brings them.
+jiff = { version = "1.1.1", default-features = false, features = ["tzdb-bundle-platform"] }
+keyring = "4.2.0"
+# The calls of the system. Slint brings the same version.
+windows = { version = "0.62.2", default-features = false, features = ["std", "Data_Xml_Dom", "Foundation_Collections", "UI_Notifications", "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Media_Audio_Endpoints", "Win32_Security", "Win32_System_Com", "Win32_System_LibraryLoader", "Win32_System_Power", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_WindowsProgramming", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
