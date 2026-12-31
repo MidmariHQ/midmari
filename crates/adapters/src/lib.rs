@@ -1,6 +1,7 @@
 //! Everything that touches the world outside the app.
 
 pub mod audio;
+pub mod calendar;
 pub mod files;
 pub mod import;
 mod names;
@@ -11,3 +12,4 @@ pub mod settings;
 pub mod storage;
 pub mod table;
 pub mod treadmill;
+mod web;
