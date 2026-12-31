@@ -1,5 +1,6 @@
 //! The rules of Midmari. They read no clock, no file, and no network: the caller passes the time in.
 
+pub mod belt;
 pub mod edit;
 pub mod history;
 pub mod planner;
@@ -9,3 +10,4 @@ pub mod scene;
 pub mod session;
 pub mod sound;
 pub mod task;
+pub mod treadmills;
