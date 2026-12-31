@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout
+        android:id="@+id/apart"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="17dp"
+            android:autoSizeMinTextSize="11dp"
+            android:autoSizeStepGranularity="1dp"
+            android:autoSizeTextType="uniform"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="3"
+            android:textAlignment="viewStart"
+            android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+            <Chronometer
+                android:id="@+id/counts"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textSize="34dp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/still"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textSize="34dp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/round"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="@color/soft"
+                android:textSize="11dp" />
+            <!-- The words say the same as the dots. -->
+            <ImageView
+                android:id="@+id/dots"
+                android:layout_width="wrap_content"
+                android:layout_height="5dp"
+                android:layout_marginTop="4dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/text"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="12dp"
+            android:autoSizeMinTextSize="9dp"
+            android:autoSizeStepGranularity="1dp"
+            android:autoSizeTextType="uniform"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="4"
+            android:textAlignment="viewEnd"
+            android:textColor="@color/soft" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/together"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:gravity="center"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/wide_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="20dp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/wide_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/soft"
+            android:textSize="13dp" />
+    </LinearLayout>
+    <!-- The words say the same as the line. -->
+    <ImageView
+        android:id="@+id/line"
+        android:layout_width="match_parent"
+        android:layout_height="13dp"
+        android:layout_marginVertical="5dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter" />
+    <LinearLayout
+        android:id="@+id/buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layoutDirection="ltr">
+        <FrameLayout
+            android:id="@+id/stop"
+            android:layout_width="64dp"
+            android:layout_height="48dp">
+            <ImageView
+                android:id="@+id/stop_icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="@drawable/round"
+                android:importantForAccessibility="no"
+                android:padding="9dp"
+                android:src="@drawable/icon_stop"
+                android:tint="@color/ink" />
+        </FrameLayout>
+        <FrameLayout
+            android:id="@+id/first"
+            android:layout_width="64dp"
+            android:layout_height="48dp">
+            <ImageView
+                android:id="@+id/first_icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="@drawable/round_first"
+                android:importantForAccessibility="no"
+                android:padding="9dp"
+                android:src="@drawable/icon_pause"
+                android:tint="@color/on_first" />
+        </FrameLayout>
+        <FrameLayout
+            android:id="@+id/skip"
+            android:layout_width="64dp"
+            android:layout_height="48dp">
+            <ImageView
+                android:id="@+id/skip_icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="@drawable/round"
+                android:importantForAccessibility="no"
+                android:padding="9dp"
+                android:src="@drawable/icon_skip"
+                android:tint="@color/ink" />
+        </FrameLayout>
+    </LinearLayout>
+</merge>
