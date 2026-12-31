@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+license-file = "LICENSE"
+homepage = "https://github.com/MidmariHQ/packages"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+midmari-core = { path = "crates/core" }
+midmari-adapters = { path = "crates/adapters" }
+# The app uses parts of Slint that may change in any version, so its version is fixed.
+slint = "=1.19.1"
+slint-build = "=1.19.1"
+
+[profile.release]
+lto = "thin"
+# The messages of a crash name each source file. Without this, they have the folders of the one who builds the app.
+trim-paths = "object"
+
+# Without this, the tests need half a minute to read the recordings of the scenes.
+[profile.dev.package.symphonia-bundle-mp3]
+opt-level = 3
+[profile.dev.package.symphonia-core]
+opt-level = 3
+[profile.dev.package.rodio]
+opt-level = 3

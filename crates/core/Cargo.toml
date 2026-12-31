@@ -1,0 +1,6 @@
+[package]
+name = "midmari-core"
+version.workspace = true
+license-file.workspace = true
+edition.workspace = true
+publish.workspace = true
