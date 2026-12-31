@@ -21,6 +21,8 @@ mod linux_desktop;
 #[cfg_attr(target_os = "macos", path = "macos_others.rs")]
 #[cfg_attr(target_os = "windows", path = "windows_others.rs")]
 mod others;
+#[cfg(any(target_os = "android", target_os = "ios"))]
+mod phone;
 #[cfg(not(target_os = "android"))]
 #[cfg_attr(target_os = "ios", path = "picker_ios.rs")]
 mod picker;
