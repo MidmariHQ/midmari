@@ -2,4 +2,6 @@
 
 pub mod edit;
 pub mod routine;
+pub mod scene;
 pub mod session;
+pub mod sound;
