@@ -1,0 +1,3754 @@
+msgid ""
+msgstr ""
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "AboutPage"
+msgid "About"
+msgstr "关于"
+
+msgctxt "AboutPage"
+msgid "Midmari means “my track” in Arabic. It times your work, study, and training sessions and helps you plan your day around them."
+msgstr "Midmari 在阿拉伯语中的意思是“我的跑道”。它在你工作、学习或训练时为你计时，并帮你围绕这些活动安排一天的日程。"
+
+msgctxt "AboutPage"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "AboutPage"
+msgid "Version {}"
+msgstr "版本 {}"
+
+msgctxt "AboutRow"
+msgid "About Midmari {}"
+msgstr "关于 Midmari {}"
+
+msgctxt "AboutRow"
+msgid "What Midmari does"
+msgstr "Midmari 的功能"
+
+msgctxt "AppField"
+msgid "Copy"
+msgstr "复制"
+
+msgctxt "AppField"
+msgid "Cut"
+msgstr "剪切"
+
+msgctxt "AppField"
+msgid "Paste"
+msgstr "粘贴"
+
+msgctxt "AppField"
+msgid "Redo"
+msgstr "重做"
+
+msgctxt "AppField"
+msgid "Select all"
+msgstr "全选"
+
+msgctxt "AppField"
+msgid "Undo"
+msgstr "撤销"
+
+msgctxt "DayScreen"
+msgid "Add to my day"
+msgstr "添加到“我的一天”"
+
+msgctxt "DayScreen"
+msgid "My day"
+msgstr "我的一天"
+
+msgctxt "DayScreen"
+msgid "Plan"
+msgstr "安排"
+
+msgctxt "DayScreen"
+msgid "Plan my day"
+msgstr "安排我的一天"
+
+msgctxt "DayScreen"
+msgid "Tasks"
+msgstr "任务"
+
+msgctxt "DayScreen"
+msgid "Timeline"
+msgstr "时间轴"
+
+msgctxt "Editor"
+msgid "10 seconds before the first step"
+msgstr "第一阶段开始前 10 秒"
+
+msgctxt "Editor"
+msgid "15 minutes"
+msgstr "15 分钟"
+
+msgctxt "Editor"
+msgid "Add step"
+msgstr "添加阶段"
+
+msgctxt "Editor"
+msgid "Category"
+msgstr "分类"
+
+msgctxt "Editor"
+msgid "Changes the number of rounds"
+msgstr "会调整轮数"
+
+msgctxt "Editor"
+msgid "Delete routine"
+msgstr "删除此方案"
+
+msgctxt "Editor"
+msgid "Duplicate"
+msgstr "创建副本"
+
+msgctxt "Editor"
+msgid "Duration"
+msgstr "时长"
+
+msgctxt "Editor"
+msgid "During the session"
+msgstr "计时期间"
+
+msgctxt "Editor"
+msgid "End with a long rest"
+msgstr "最后安排一次长休息"
+
+msgctxt "Editor"
+msgid "Export"
+msgstr "导出"
+
+msgctxt "Editor"
+msgid "Export routine"
+msgstr "导出方案"
+
+msgctxt "Editor"
+msgid "Get-ready countdown"
+msgstr "准备倒计时"
+
+msgctxt "Editor"
+msgid "Name"
+msgstr "名称"
+
+msgctxt "Editor"
+msgid "Restore original"
+msgstr "恢复默认"
+
+msgctxt "Editor"
+msgid "Rounds"
+msgstr "轮数"
+
+msgctxt "Editor"
+msgid "Routine name"
+msgstr "方案名称"
+
+msgctxt "Editor"
+msgid "Routines"
+msgstr "方案"
+
+msgctxt "Editor"
+msgid "Save"
+msgstr "保存"
+
+msgctxt "Editor"
+msgid "Save and start"
+msgstr "保存并开始"
+
+msgctxt "Editor"
+msgid "Saved"
+msgstr "已保存"
+
+msgctxt "Editor"
+msgid "Background"
+msgstr "背景"
+
+msgctxt "Editor"
+msgid "Picture and sound for the whole routine"
+msgstr "整个方案的图片和声音"
+
+msgctxt "Editor"
+msgid "Set a treadmill speed for each step"
+msgstr "可为每个阶段设定跑步机速度"
+
+msgctxt "Editor"
+msgid "Set my Slack status"
+msgstr "设置我的 Slack 状态"
+
+msgctxt "Editor"
+msgid "Skip last rest"
+msgstr "跳过最后一次休息"
+
+msgctxt "Editor"
+msgid "Sound"
+msgstr "声音"
+
+msgctxt "Editor"
+msgid "Start"
+msgstr "开始"
+
+msgctxt "Editor"
+msgid "Steps per round"
+msgstr "每轮的阶段"
+
+msgctxt "Editor"
+msgid "Study"
+msgstr "学习"
+
+msgctxt "Editor"
+msgid "Total time"
+msgstr "总时长"
+
+msgctxt "Editor"
+msgid "Training"
+msgstr "训练"
+
+msgctxt "Editor"
+msgid "Use the treadmill"
+msgstr "使用跑步机"
+
+msgctxt "Editor"
+msgid "Work"
+msgstr "工作"
+
+msgctxt "Editor"
+msgid "all routines"
+msgstr "所有方案"
+
+msgctxt "Editor"
+msgid "rounds"
+msgstr "轮数"
+
+msgctxt "Editor"
+msgid "total time"
+msgstr "总时长"
+
+msgctxt "Entry"
+msgid "Add"
+msgstr "添加"
+
+msgctxt "Entry"
+msgid "Add this"
+msgstr "添加此项"
+
+msgctxt "Entry"
+msgid "Add to my day"
+msgstr "添加到“我的一天”"
+
+msgctxt "Entry"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "Entry"
+msgid "Category"
+msgstr "分类"
+
+msgctxt "Entry"
+msgid "Delete"
+msgstr "删除"
+
+msgctxt "Entry"
+msgid "Done"
+msgstr "完成"
+
+msgctxt "Entry"
+msgid "Due"
+msgstr "截止日期"
+
+msgctxt "Entry"
+msgid "Estimated time (min)"
+msgstr "预计用时（分钟）"
+
+msgctxt "Entry"
+msgid "Link a routine to get suggestions for when to do this task"
+msgstr "关联方案后，即可获取完成此任务的建议时间"
+
+msgctxt "Entry"
+msgid "Meeting"
+msgstr "会议"
+
+msgctxt "Entry"
+msgid "Meeting name"
+msgstr "会议名称"
+
+msgctxt "Entry"
+msgid "Minutes"
+msgstr "分钟"
+
+msgctxt "Entry"
+msgid "My day"
+msgstr "我的一天"
+
+msgctxt "Entry"
+msgid "Planned routine"
+msgstr "已安排的方案"
+
+msgctxt "Entry"
+msgid "Remove"
+msgstr "移除"
+
+msgctxt "Entry"
+msgid "Removes the routine for today only"
+msgstr "仅从今天的安排中移除"
+
+msgctxt "Entry"
+msgid "Repeat"
+msgstr "重复"
+
+msgctxt "Entry"
+msgid "Rounds"
+msgstr "轮数"
+
+msgctxt "Entry"
+msgid "Routine"
+msgstr "方案"
+
+msgctxt "Entry"
+msgid "Start now"
+msgstr "立即开始"
+
+msgctxt "Entry"
+msgid "Starts"
+msgstr "开始时间"
+
+msgctxt "Entry"
+msgid "Study"
+msgstr "学习"
+
+msgctxt "Entry"
+msgid "Task"
+msgstr "任务"
+
+msgctxt "Entry"
+msgid "Task name"
+msgstr "任务名称"
+
+msgctxt "Entry"
+msgid "Training"
+msgstr "训练"
+
+msgctxt "Entry"
+msgid "Work"
+msgstr "工作"
+
+msgctxt "Entry"
+msgid "due date"
+msgstr "截止日期"
+
+msgctxt "Entry"
+msgid "estimated time in minutes"
+msgstr "预计用时，单位为分钟"
+
+msgctxt "Entry"
+msgid "minutes"
+msgstr "分钟"
+
+msgctxt "Entry"
+msgid "rounds"
+msgstr "轮数"
+
+msgctxt "Entry"
+msgid "start"
+msgstr "开始时间"
+
+msgctxt "GoalForm"
+msgid "Add"
+msgstr "添加"
+
+msgctxt "GoalForm"
+msgid "All"
+msgstr "全部"
+
+msgctxt "GoalForm"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "GoalForm"
+msgid "Days off on weekends don't break your streak"
+msgstr "周末休息不影响连续达标天数"
+
+msgctxt "GoalForm"
+msgid "Delete"
+msgstr "删除"
+
+msgctxt "GoalForm"
+msgid "Done"
+msgstr "完成"
+
+msgctxt "GoalForm"
+msgid "Every day"
+msgstr "每天"
+
+msgctxt "GoalForm"
+msgid "Every week"
+msgstr "每周"
+
+msgctxt "GoalForm"
+msgid "Focus time"
+msgstr "专注时间"
+
+msgctxt "GoalForm"
+msgid "Goal"
+msgstr "目标"
+
+msgctxt "GoalForm"
+msgid "Minutes"
+msgstr "分钟"
+
+msgctxt "GoalForm"
+msgid "New goal"
+msgstr "新目标"
+
+msgctxt "GoalForm"
+msgid "Only on weekdays"
+msgstr "仅工作日"
+
+msgctxt "GoalForm"
+msgid "Sessions"
+msgstr "计时次数"
+
+msgctxt "GoalForm"
+msgid "Stats"
+msgstr "统计"
+
+msgctxt "GoalForm"
+msgid "Study"
+msgstr "学习"
+
+msgctxt "GoalForm"
+msgid "Training"
+msgstr "训练"
+
+msgctxt "GoalForm"
+msgid "Work"
+msgstr "工作"
+
+msgctxt "GoalForm"
+msgid "goal"
+msgstr "目标"
+
+msgctxt "List"
+msgid "New routine"
+msgstr "新方案"
+
+msgctxt "List"
+msgid "Routines"
+msgstr "方案"
+
+msgctxt "Lists"
+msgid "Add a past session"
+msgstr "补录计时"
+
+msgctxt "Lists"
+msgid "Add goal"
+msgstr "添加目标"
+
+msgctxt "Lists"
+msgid "Export"
+msgstr "导出"
+
+msgctxt "Lists"
+msgid "Export history"
+msgstr "导出历史记录"
+
+msgctxt "Lists"
+msgid "Goals"
+msgstr "目标"
+
+msgctxt "Lists"
+msgid "History"
+msgstr "历史记录"
+
+msgctxt "Lists"
+msgid "No goals yet. Set a goal for focus time or number of sessions."
+msgstr "还没有目标。可以设置专注时间或计时次数目标。"
+
+msgctxt "Lists"
+msgid "No sessions yet."
+msgstr "还没有计时记录。"
+
+msgctxt "Lists"
+msgid "Show more"
+msgstr "显示更多"
+
+msgctxt "MillChooser"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "MillChooser"
+msgid "Choose a treadmill"
+msgstr "选择跑步机"
+
+msgctxt "MillChooser"
+msgid "Use this treadmill"
+msgstr "使用此跑步机"
+
+msgctxt "MillChooser"
+msgid "Walk without a treadmill"
+msgstr "直接步行，不使用跑步机"
+
+msgctxt "MillPage"
+msgid "Before you walk"
+msgstr "开始步行之前"
+
+msgctxt "MillPage"
+msgid "Clip the safety key to your clothing. Stand beside the belt until it starts moving. The treadmill's controls always take priority."
+msgstr "请将安全锁夹在衣服上。站在跑带旁，等跑带开始转动后再踏上去。跑步机上的操作始终优先。"
+
+msgctxt "MillPage"
+msgid "Connection"
+msgstr "连接状态"
+
+msgctxt "MillPage"
+msgid "Default"
+msgstr "默认"
+
+msgctxt "MillPage"
+msgid "Keep"
+msgstr "保留"
+
+msgctxt "MillPage"
+msgid "Keep treadmill"
+msgstr "保留跑步机"
+
+msgctxt "MillPage"
+msgid "Maximum speed"
+msgstr "最高速度"
+
+msgctxt "MillPage"
+msgid "Midmari never sets a higher speed, and stops the treadmill if it goes over this one"
+msgstr "Midmari 不会设置高于此上限的速度。跑步机一旦超速，Midmari 就会让它停下"
+
+msgctxt "MillPage"
+msgid "Midmari uses this treadmill unless you choose another one"
+msgstr "Midmari 默认使用这台跑步机，你也可以另选一台"
+
+msgctxt "MillPage"
+msgid "My treadmill"
+msgstr "我的跑步机"
+
+msgctxt "MillPage"
+msgid "Name"
+msgstr "名称"
+
+msgctxt "MillPage"
+msgid "Remove"
+msgstr "移除"
+
+msgctxt "MillPage"
+msgid "Remove this treadmill"
+msgstr "移除此跑步机"
+
+msgctxt "MillPage"
+msgid "Remove this treadmill?"
+msgstr "移除此跑步机？"
+
+msgctxt "MillPage"
+msgid "Remove treadmill"
+msgstr "移除跑步机"
+
+msgctxt "MillPage"
+msgid "Set as default"
+msgstr "设为默认"
+
+msgctxt "MillPage"
+msgid "Set {} as default"
+msgstr "将{}设为默认"
+
+msgctxt "MillPage"
+msgid "Stays connected while the belt is moving"
+msgstr "跑带转动时会保持连接"
+
+msgctxt "MillPage"
+msgid "Test"
+msgstr "测试"
+
+msgctxt "MillPage"
+msgid "To use this treadmill, choose it when you start a session"
+msgstr "如需使用这台跑步机，请在开始计时时选择它"
+
+msgctxt "MillPage"
+msgid "Treadmills"
+msgstr "跑步机"
+
+msgctxt "MillPage"
+msgid "Try again"
+msgstr "重试"
+
+msgctxt "MillPage"
+msgid "Yes, remove treadmill"
+msgstr "确认移除跑步机"
+
+msgctxt "MillPage"
+msgid "You'll keep your session history. You can add this treadmill again later."
+msgstr "计时历史记录会保留。你以后可以重新添加这台跑步机。"
+
+msgctxt "MillPage"
+msgid "{} km/h"
+msgstr "{} 公里/小时"
+
+msgctxt "MillSearch"
+msgid "Add {}"
+msgstr "添加{}"
+
+msgctxt "MillSearch"
+msgid "Nearby treadmills"
+msgstr "附近的跑步机"
+
+msgctxt "MillSearch"
+msgid "Search again"
+msgstr "重新搜索"
+
+msgctxt "MillSearch"
+msgid "Searching for treadmills"
+msgstr "正在搜索跑步机"
+
+msgctxt "MillsPage"
+msgid "Midmari works with treadmills that support the Bluetooth Fitness Machine Service (FTMS)."
+msgstr "Midmari 可与支持蓝牙健身器材服务（FTMS）的跑步机配合使用。"
+
+msgctxt "MillsPage"
+msgid "My treadmills"
+msgstr "我的跑步机"
+
+msgctxt "MillsPage"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "MillsPage"
+msgid "Treadmills"
+msgstr "跑步机"
+
+msgctxt "NavBar"
+msgid "My day"
+msgstr "我的一天"
+
+msgctxt "NavBar"
+msgid "Routines"
+msgstr "方案"
+
+msgctxt "NavBar"
+msgid "Stats"
+msgstr "统计"
+
+msgctxt "NavBar"
+msgid "Timer"
+msgstr "计时器"
+
+msgctxt "Nothing"
+msgid "Add a past session"
+msgstr "补录计时"
+
+msgctxt "Nothing"
+msgid "Couldn't load your history. The timer still works."
+msgstr "无法加载历史记录。计时器仍可使用。"
+
+msgctxt "Nothing"
+msgid "Nothing here yet. Finish a session to see your focus time."
+msgstr "暂无记录。完成一次计时后，即可查看专注时间。"
+
+msgctxt "NoticeCard"
+msgid "Connecting"
+msgstr "正在连接"
+
+msgctxt "NoticeCard"
+msgid "Not yet"
+msgstr "还没有"
+
+msgctxt "NoticeCard"
+msgid "OK"
+msgstr "好"
+
+msgctxt "Numbers"
+msgid "By category"
+msgstr "按分类统计"
+
+msgctxt "Numbers"
+msgid "Earlier"
+msgstr "更早"
+
+msgctxt "Numbers"
+msgid "Focus time today"
+msgstr "今日专注"
+
+msgctxt "Numbers"
+msgid "Later"
+msgstr "更晚"
+
+msgctxt "Numbers"
+msgid "Next"
+msgstr "接下来"
+
+msgctxt "Numbers"
+msgid "Planned"
+msgstr "已安排"
+
+msgctxt "PastForm"
+msgid "Add"
+msgstr "添加"
+
+msgctxt "PastForm"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "PastForm"
+msgid "Date"
+msgstr "日期"
+
+msgctxt "PastForm"
+msgid "Minutes"
+msgstr "分钟"
+
+msgctxt "PastForm"
+msgid "Past session"
+msgstr "补录计时"
+
+msgctxt "PastForm"
+msgid "Routine"
+msgstr "方案"
+
+msgctxt "PastForm"
+msgid "Starts"
+msgstr "开始时间"
+
+msgctxt "PastForm"
+msgid "Stats"
+msgstr "统计"
+
+msgctxt "PastForm"
+msgid "date"
+msgstr "日期"
+
+msgctxt "PastForm"
+msgid "minutes"
+msgstr "分钟"
+
+msgctxt "PastForm"
+msgid "start"
+msgstr "开始时间"
+
+msgctxt "Proposal"
+msgid "Not now"
+msgstr "以后再说"
+
+msgctxt "Proposal"
+msgid "Use this plan"
+msgstr "采用此安排"
+
+msgctxt "Range"
+msgid "30 days"
+msgstr "30 天"
+
+msgctxt "Range"
+msgid "7 days"
+msgstr "7 天"
+
+msgctxt "Row"
+msgid "Add: {}"
+msgstr "添加：{}"
+
+msgctxt "Row"
+msgid "Dismiss: {}"
+msgstr "忽略：{}"
+
+msgctxt "Row"
+msgid "Start {}"
+msgstr "开始{}"
+
+msgctxt "Row"
+msgid "Start {} now"
+msgstr "立即开始{}"
+
+msgctxt "Row"
+msgid "Suggest"
+msgstr "推荐"
+
+msgctxt "Row"
+msgid "Suggest a routine for {}"
+msgstr "为{}推荐方案"
+
+msgctxt "Row"
+msgid "Suggest another routine for {}"
+msgstr "为{}推荐其他方案"
+
+msgctxt "ScenePage"
+msgid "Animation"
+msgstr "动画"
+
+msgctxt "ScenePage"
+msgid "Appearance"
+msgstr "外观"
+
+msgctxt "ScenePage"
+msgid "Choose"
+msgstr "选择"
+
+msgctxt "ScenePage"
+msgid "Choose a light mode picture"
+msgstr "选择浅色模式的图片"
+
+msgctxt "ScenePage"
+msgid "Choose a picture"
+msgstr "选择图片"
+
+msgctxt "ScenePage"
+msgid "Choose a sound for this scene"
+msgstr "选择场景声音"
+
+msgctxt "ScenePage"
+msgid "Custom"
+msgstr "自定义"
+
+msgctxt "ScenePage"
+msgid "Delete"
+msgstr "删除"
+
+msgctxt "ScenePage"
+msgid "Delete scene"
+msgstr "删除此场景"
+
+msgctxt "ScenePage"
+msgid "Delete this scene?"
+msgstr "删除此场景？"
+
+msgctxt "ScenePage"
+msgid "Its original picture, animation, and sound will be restored"
+msgstr "将恢复原来的图片、动画和声音"
+
+msgctxt "ScenePage"
+msgid "JPG or PNG. Midmari keeps its own copy."
+msgstr "支持 JPG 和 PNG 格式。Midmari 会另存一份图片。"
+
+msgctxt "ScenePage"
+msgid "Keep"
+msgstr "保留"
+
+msgctxt "ScenePage"
+msgid "Keep scene"
+msgstr "保留场景"
+
+msgctxt "ScenePage"
+msgid "Light mode picture"
+msgstr "浅色模式的图片"
+
+msgctxt "ScenePage"
+msgid "Loading picture"
+msgstr "正在加载图片"
+
+msgctxt "ScenePage"
+msgid "Loading sound"
+msgstr "正在加载声音"
+
+msgctxt "ScenePage"
+msgid "My scene"
+msgstr "我的场景"
+
+msgctxt "ScenePage"
+msgid "Name"
+msgstr "名称"
+
+msgctxt "ScenePage"
+msgid "Picture"
+msgstr "图片"
+
+msgctxt "ScenePage"
+msgid "Play scene sound"
+msgstr "播放场景声音"
+
+msgctxt "ScenePage"
+msgid "Plays during a session"
+msgstr "计时期间播放"
+
+msgctxt "ScenePage"
+msgid "Plays on repeat"
+msgstr "循环播放"
+
+msgctxt "ScenePage"
+msgid "Preview"
+msgstr "试听"
+
+msgctxt "ScenePage"
+msgid "Remove"
+msgstr "移除"
+
+msgctxt "ScenePage"
+msgid "Remove light mode picture"
+msgstr "移除浅色模式的图片"
+
+msgctxt "ScenePage"
+msgid "Restore"
+msgstr "恢复"
+
+msgctxt "ScenePage"
+msgid "Restore original"
+msgstr "恢复默认"
+
+msgctxt "ScenePage"
+msgid "Restore scene"
+msgstr "恢复场景"
+
+msgctxt "ScenePage"
+msgid "Restore the original?"
+msgstr "恢复默认？"
+
+msgctxt "ScenePage"
+msgid "Routines that use this scene will have no scene"
+msgstr "使用此场景的方案将不再使用任何场景"
+
+msgctxt "ScenePage"
+msgid "Same as dark mode"
+msgstr "同深色模式"
+
+msgctxt "ScenePage"
+msgid "Scenes"
+msgstr "场景"
+
+msgctxt "ScenePage"
+msgid "Sound"
+msgstr "声音"
+
+msgctxt "ScenePage"
+msgid "Stop scene sound"
+msgstr "停止场景声音"
+
+msgctxt "ScenePage"
+msgid "Volume"
+msgstr "音量"
+
+msgctxt "ScenePage"
+msgid "Yes, delete scene"
+msgstr "确认删除场景"
+
+msgctxt "ScenePage"
+msgid "Yes, restore scene"
+msgstr "确认恢复场景"
+
+msgctxt "ScenePage"
+msgid "Your picture"
+msgstr "自定义图片"
+
+msgctxt "ScenePage"
+msgid "Your sound"
+msgstr "自定义声音"
+
+msgctxt "SceneStrip"
+msgid "More scenes"
+msgstr "更多场景"
+
+msgctxt "SceneStrip"
+msgid "New scene"
+msgstr "新场景"
+
+msgctxt "SceneStrip"
+msgid "Previous scenes"
+msgstr "上一组场景"
+
+msgctxt "ScenesPage"
+msgid "A scene is a picture, an animation, and a sound. Choose each one separately."
+msgstr "每个场景由图片、动画和声音组成，可以分别选择。"
+
+msgctxt "ScenesPage"
+msgid "New scene"
+msgstr "新场景"
+
+msgctxt "ScenesPage"
+msgid "Scenes"
+msgstr "场景"
+
+msgctxt "ScenesPage"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "SessionForm"
+msgid "Delete"
+msgstr "删除"
+
+msgctxt "SessionForm"
+msgid "Done"
+msgstr "完成"
+
+msgctxt "SessionForm"
+msgid "How did it go?"
+msgstr "感觉怎么样？"
+
+msgctxt "SessionForm"
+msgid "Note"
+msgstr "备注"
+
+msgctxt "SessionForm"
+msgid "Start again"
+msgstr "重新开始"
+
+msgctxt "SessionForm"
+msgid "Stats"
+msgstr "统计"
+
+msgctxt "SettingsPanel"
+msgid "Control, Option, and Command"
+msgstr "Control、Option 和 Command"
+
+msgctxt "SettingsPanel"
+msgid "Focusing"
+msgstr "专注中"
+
+msgctxt "SettingsScreen"
+msgid "10 min"
+msgstr "10 分钟"
+
+msgctxt "SettingsScreen"
+msgid "15 min"
+msgstr "15 分钟"
+
+msgctxt "SettingsScreen"
+msgid "5 min"
+msgstr "5 分钟"
+
+msgctxt "SettingsScreen"
+msgid "About"
+msgstr "关于"
+
+msgctxt "SettingsScreen"
+msgid "Add"
+msgstr "添加"
+
+msgctxt "SettingsScreen"
+msgid "Add calendar link"
+msgstr "添加日历链接"
+
+msgctxt "SettingsScreen"
+msgid "Add routines to a calendar"
+msgstr "将方案添加到日历"
+
+msgctxt "SettingsScreen"
+msgid "Add sound"
+msgstr "添加声音"
+
+msgctxt "SettingsScreen"
+msgid "Add treadmill"
+msgstr "添加跑步机"
+
+msgctxt "SettingsScreen"
+msgid "Adds only what isn't on this device yet"
+msgstr "仅导入此设备上尚未保存的内容"
+
+msgctxt "SettingsScreen"
+msgid "Alert sound"
+msgstr "提示音"
+
+msgctxt "SettingsScreen"
+msgid "Alerts"
+msgstr "提醒"
+
+msgctxt "SettingsScreen"
+msgid "Alerts that use this sound will play the bell. Scenes that use it will be silent."
+msgstr "使用此声音的提醒将改用铃声，使用此声音的场景将静音。"
+
+msgctxt "SettingsScreen"
+msgid "All scenes"
+msgstr "所有场景"
+
+msgctxt "SettingsScreen"
+msgid "All treadmills"
+msgstr "所有跑步机"
+
+msgctxt "SettingsScreen"
+msgid "All your data in one file, in Downloads. Pictures and sounds aren't included."
+msgstr "所有数据将保存为一个文件，存放在“下载”文件夹中。不包含图片和声音文件。"
+
+msgctxt "SettingsScreen"
+msgid "All your data in one file, in the Files app under Midmari. Pictures and sounds aren't included."
+msgstr "所有数据将保存为一个文件，存放在“文件”App 的 Midmari 文件夹中。不包含图片和声音文件。"
+
+msgctxt "SettingsScreen"
+msgid "Allow"
+msgstr "允许"
+
+msgctxt "SettingsScreen"
+msgid "Allow calendar access"
+msgstr "允许访问日历"
+
+msgctxt "SettingsScreen"
+msgid "Appearance"
+msgstr "外观"
+
+msgctxt "SettingsScreen"
+msgid "Authorize Midmari in your browser"
+msgstr "请在浏览器中为 Midmari 授权"
+
+msgctxt "SettingsScreen"
+msgid "Buffer around meetings"
+msgstr "会议前后预留时间"
+
+msgctxt "SettingsScreen"
+msgid "Calendar app"
+msgstr "日历应用"
+
+msgctxt "SettingsScreen"
+msgid "Calendar link"
+msgstr "日历链接"
+
+msgctxt "SettingsScreen"
+msgid "Calendars"
+msgstr "日历"
+
+msgctxt "SettingsScreen"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "SettingsScreen"
+msgid "Cancel Slack connection"
+msgstr "取消连接 Slack"
+
+msgctxt "SettingsScreen"
+msgid "Change the shortcut {}"
+msgstr "更改快捷键 {}"
+
+msgctxt "SettingsScreen"
+msgid "Choose"
+msgstr "选择"
+
+msgctxt "SettingsScreen"
+msgid "Choose a sound"
+msgstr "选择声音"
+
+msgctxt "SettingsScreen"
+msgid "Connect"
+msgstr "连接"
+
+msgctxt "SettingsScreen"
+msgid "Connect Slack"
+msgstr "连接 Slack"
+
+msgctxt "SettingsScreen"
+msgid "Connect calendar"
+msgstr "连接日历"
+
+msgctxt "SettingsScreen"
+msgid "Connected"
+msgstr "已连接"
+
+msgctxt "SettingsScreen"
+msgid "Continue without calendar access"
+msgstr "不允许访问日历，继续使用"
+
+msgctxt "SettingsScreen"
+msgid "Dark"
+msgstr "深色"
+
+msgctxt "SettingsScreen"
+msgid "Data"
+msgstr "数据"
+
+msgctxt "SettingsScreen"
+msgid "Delete"
+msgstr "删除"
+
+msgctxt "SettingsScreen"
+msgid "Delete everything"
+msgstr "删除所有数据"
+
+msgctxt "SettingsScreen"
+msgid "Delete everything?"
+msgstr "删除所有数据？"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect"
+msgstr "断开连接"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect Slack"
+msgstr "断开与 Slack 的连接"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect calendar"
+msgstr "断开与日历的连接"
+
+msgctxt "SettingsScreen"
+msgid "During focus steps"
+msgstr "在专注阶段"
+
+msgctxt "SettingsScreen"
+msgid "Export"
+msgstr "导出"
+
+msgctxt "SettingsScreen"
+msgid "Finish"
+msgstr "结束"
+
+msgctxt "SettingsScreen"
+msgid "Focus"
+msgstr "专注"
+
+msgctxt "SettingsScreen"
+msgid "Focusing"
+msgstr "专注中"
+
+msgctxt "SettingsScreen"
+msgid "For alerts and scenes: MP3, WAV, FLAC, OGG, or M4A. Midmari keeps its own copy."
+msgstr "提醒和场景支持 MP3、WAV、FLAC、OGG 和 M4A 格式。Midmari 会另存一份声音文件。"
+
+msgctxt "SettingsScreen"
+msgid "For presets and new routines"
+msgstr "用于预设方案和新方案"
+
+msgctxt "SettingsScreen"
+msgid "General"
+msgstr "通用"
+
+msgctxt "SettingsScreen"
+msgid "Hold two of these keys: {}. Then press another key"
+msgstr "按住以下任意两个键：{}，再按另一个键"
+
+msgctxt "SettingsScreen"
+msgid "Import"
+msgstr "导入"
+
+msgctxt "SettingsScreen"
+msgid "Keep"
+msgstr "保留"
+
+msgctxt "SettingsScreen"
+msgid "Keep current shortcut"
+msgstr "保留当前快捷键"
+
+msgctxt "SettingsScreen"
+msgid "Keep everything"
+msgstr "保留所有数据"
+
+msgctxt "SettingsScreen"
+msgid "Keep the screen awake"
+msgstr "保持屏幕常亮"
+
+msgctxt "SettingsScreen"
+msgid "Keep {}"
+msgstr "保留{}"
+
+msgctxt "SettingsScreen"
+msgid "Language"
+msgstr "语言"
+
+msgctxt "SettingsScreen"
+msgid "Light"
+msgstr "浅色"
+
+msgctxt "SettingsScreen"
+msgid "Loading calendar"
+msgstr "正在加载日历"
+
+msgctxt "SettingsScreen"
+msgid "Loading sound"
+msgstr "正在加载声音"
+
+msgctxt "SettingsScreen"
+msgid "Mute when other apps play"
+msgstr "其他应用播放时静音"
+
+msgctxt "SettingsScreen"
+msgid "Mutes scenes while another app plays audio"
+msgstr "其他应用播放音频时，场景会自动静音"
+
+msgctxt "SettingsScreen"
+msgid "None"
+msgstr "无"
+
+msgctxt "SettingsScreen"
+msgid "Not available on this system"
+msgstr "此系统不支持"
+
+msgctxt "SettingsScreen"
+msgid "Not available on this system. Add Midmari to your startup apps manually."
+msgstr "此系统不支持。请手动将 Midmari 添加到开机启动项。"
+
+msgctxt "SettingsScreen"
+msgid "Notifications"
+msgstr "通知"
+
+msgctxt "SettingsScreen"
+msgid "Open System Settings"
+msgstr "打开系统设置"
+
+msgctxt "SettingsScreen"
+msgid "Open at login"
+msgstr "登录时打开"
+
+msgctxt "SettingsScreen"
+msgid "Paste"
+msgstr "粘贴"
+
+msgctxt "SettingsScreen"
+msgid "Paste a calendar link"
+msgstr "粘贴日历链接"
+
+msgctxt "SettingsScreen"
+msgid "Paste a calendar link (ICS). It's kept in your system's secure storage."
+msgstr "请粘贴日历链接（ICS）。链接将保存在系统的安全存储区中。"
+
+msgctxt "SettingsScreen"
+msgid "Pause Slack notifications"
+msgstr "暂停 Slack 通知"
+
+msgctxt "SettingsScreen"
+msgid "Play {}"
+msgstr "播放{}"
+
+msgctxt "SettingsScreen"
+msgid "Preview"
+msgstr "试听"
+
+msgctxt "SettingsScreen"
+msgid "Preview {}"
+msgstr "试听{}"
+
+msgctxt "SettingsScreen"
+msgid "Rain and other background sounds"
+msgstr "雨声等背景音"
+
+msgctxt "SettingsScreen"
+msgid "Reconnect Slack"
+msgstr "重新连接 Slack"
+
+msgctxt "SettingsScreen"
+msgid "Reduce motion"
+msgstr "减弱动态效果"
+
+msgctxt "SettingsScreen"
+msgid "Reload {}"
+msgstr "重新加载{}"
+
+msgctxt "SettingsScreen"
+msgid "Remove"
+msgstr "移除"
+
+msgctxt "SettingsScreen"
+msgid "Remove shortcut"
+msgstr "移除快捷键"
+
+msgctxt "SettingsScreen"
+msgid "Remove the calendar {}"
+msgstr "移除日历{}"
+
+msgctxt "SettingsScreen"
+msgid "Remove {}"
+msgstr "移除{}"
+
+msgctxt "SettingsScreen"
+msgid "Remove {}?"
+msgstr "移除{}？"
+
+msgctxt "SettingsScreen"
+msgid "Rest"
+msgstr "休息"
+
+msgctxt "SettingsScreen"
+msgid "Save battery"
+msgstr "节省电量"
+
+msgctxt "SettingsScreen"
+msgid "Scene"
+msgstr "场景"
+
+msgctxt "SettingsScreen"
+msgid "Scene sound"
+msgstr "场景声音"
+
+msgctxt "SettingsScreen"
+msgid "Scene volume"
+msgstr "场景音量"
+
+msgctxt "SettingsScreen"
+msgid "Scenes"
+msgstr "场景"
+
+msgctxt "SettingsScreen"
+msgid "Set"
+msgstr "设置"
+
+msgctxt "SettingsScreen"
+msgid "Set a shortcut"
+msgstr "设置快捷键"
+
+msgctxt "SettingsScreen"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "SettingsScreen"
+msgid "Short fades instead of animations"
+msgstr "用短暂的淡入淡出代替动画"
+
+msgctxt "SettingsScreen"
+msgid "Shortcut"
+msgstr "快捷键"
+
+msgctxt "SettingsScreen"
+msgid "Shows that you're focusing and pauses Slack notifications"
+msgstr "显示你正在专注，并暂停 Slack 通知"
+
+msgctxt "SettingsScreen"
+msgid "Slack"
+msgstr "Slack"
+
+msgctxt "SettingsScreen"
+msgid "Slack isn't available in this version of Midmari"
+msgstr "此版本的 Midmari 不支持 Slack"
+
+msgctxt "SettingsScreen"
+msgid "Sound"
+msgstr "声音"
+
+msgctxt "SettingsScreen"
+msgid "Start and pause from any app"
+msgstr "在任何应用中都能开始或暂停计时"
+
+msgctxt "SettingsScreen"
+msgid "Status during focus"
+msgstr "专注时的状态"
+
+msgctxt "SettingsScreen"
+msgid "System"
+msgstr "跟随系统"
+
+msgctxt "SettingsScreen"
+msgid "System permission"
+msgstr "系统权限"
+
+msgctxt "SettingsScreen"
+msgid "The end time is added after your text"
+msgstr "末尾会附上结束时间"
+
+msgctxt "SettingsScreen"
+msgid "Theme"
+msgstr "主题"
+
+msgctxt "SettingsScreen"
+msgid "Treadmills"
+msgstr "跑步机"
+
+msgctxt "SettingsScreen"
+msgid "Try again"
+msgstr "重试"
+
+msgctxt "SettingsScreen"
+msgid "Turn on Midmari in your system's login items"
+msgstr "请在系统设置的“登录项”中启用 Midmari"
+
+msgctxt "SettingsScreen"
+msgid "Turn this on for each routine separately."
+msgstr "请为每个方案单独开启此项。"
+
+msgctxt "SettingsScreen"
+msgid "Turned on in your system settings"
+msgstr "已在系统设置中开启"
+
+msgctxt "SettingsScreen"
+msgid "Turns off scene animations on battery power"
+msgstr "使用电池时关闭场景动画"
+
+msgctxt "SettingsScreen"
+msgid "Use Midmari without Slack"
+msgstr "不连接 Slack，继续使用 Midmari"
+
+msgctxt "SettingsScreen"
+msgid "View all treadmills or add one"
+msgstr "查看所有跑步机或添加新的"
+
+msgctxt "SettingsScreen"
+msgid "View and edit all scenes"
+msgstr "查看和编辑所有场景"
+
+msgctxt "SettingsScreen"
+msgid "Volume"
+msgstr "音量"
+
+msgctxt "SettingsScreen"
+msgid "Waiting for your permission"
+msgstr "正在等待你授权"
+
+msgctxt "SettingsScreen"
+msgid "While Midmari is on screen"
+msgstr "Midmari 在前台运行时"
+
+msgctxt "SettingsScreen"
+msgid "While the window is open or a session is running"
+msgstr "窗口打开或正在计时时"
+
+msgctxt "SettingsScreen"
+msgid "Workday ends"
+msgstr "下班时间"
+
+msgctxt "SettingsScreen"
+msgid "Workday starts"
+msgstr "上班时间"
+
+msgctxt "SettingsScreen"
+msgid "Yes, delete everything"
+msgstr "确认删除所有数据"
+
+msgctxt "SettingsScreen"
+msgid "Yes, remove {}"
+msgstr "确认移除{}"
+
+msgctxt "SettingsScreen"
+msgid "Your day"
+msgstr "你的一天"
+
+msgctxt "SettingsScreen"
+msgid "Your sounds"
+msgstr "自定义声音"
+
+msgctxt "SettingsScreen"
+msgid "Your system doesn't support shortcuts for all apps. The mini window has the same controls."
+msgstr "此系统不支持全局快捷键。迷你窗口中也有相同的控制按钮。"
+
+msgctxt "SettingsScreen"
+msgid "Your system doesn't tell Midmari when other apps play audio"
+msgstr "其他应用播放音频时，系统不会通知 Midmari"
+
+msgctxt "SettingsScreen"
+msgid "end of workday"
+msgstr "下班时间"
+
+msgctxt "SettingsScreen"
+msgid "start of workday"
+msgstr "上班时间"
+
+msgctxt "SettingsScreen"
+msgid "{}. This can't be undone."
+msgstr "{}。此操作无法撤销。"
+
+msgctxt "Sounds"
+msgid "Bell"
+msgstr "铃声"
+
+msgctxt "Sounds"
+msgid "Soft chime"
+msgstr "柔和钟声"
+
+msgctxt "Sounds"
+msgid "Whistle"
+msgstr "哨声"
+
+msgctxt "StatsScreen"
+msgid "Loading your history"
+msgstr "正在加载历史记录"
+
+msgctxt "StepCard"
+msgid "Delete {}"
+msgstr "删除{}"
+
+msgctxt "StepCard"
+msgid "Faster, {}"
+msgstr "加速，{}"
+
+msgctxt "StepCard"
+msgid "Focus"
+msgstr "专注"
+
+msgctxt "StepCard"
+msgid "Move {} down"
+msgstr "下移{}"
+
+msgctxt "StepCard"
+msgid "Move {} up"
+msgstr "上移{}"
+
+msgctxt "StepCard"
+msgid "Rest"
+msgstr "休息"
+
+msgctxt "StepCard"
+msgid "Scene"
+msgstr "场景"
+
+msgctxt "StepCard"
+msgid "Slower, {}"
+msgstr "减速，{}"
+
+msgctxt "StepCard"
+msgid "Speed"
+msgstr "速度"
+
+msgctxt "StepCard"
+msgid "Start this step manually"
+msgstr "手动开始此阶段"
+
+msgctxt "StepCard"
+msgid "Step {} name"
+msgstr "阶段 {} 的名称"
+
+msgctxt "StepCard"
+msgid "Use the treadmill for this step"
+msgstr "在此阶段使用跑步机"
+
+msgctxt "StepCard"
+msgid "time for {}"
+msgstr "{}的时长"
+
+msgctxt "StepCard"
+msgid "{} km/h"
+msgstr "{} 公里/小时"
+
+msgctxt "Stepper"
+msgid "Less, {}"
+msgstr "减少{}"
+
+msgctxt "Stepper"
+msgid "More, {}"
+msgstr "增加{}"
+
+msgctxt "Summary"
+msgid "How did it go?"
+msgstr "感觉怎么样？"
+
+msgctxt "Summary"
+msgid "Note"
+msgstr "备注"
+
+msgctxt "Summary"
+msgid "{} is done"
+msgstr "{}已完成"
+
+msgctxt "TaskCard"
+msgid "Start {}"
+msgstr "开始{}"
+
+msgctxt "TaskCard"
+msgid "{} is done"
+msgstr "{}已完成"
+
+msgctxt "Tasks"
+msgid "Add task"
+msgstr "添加任务"
+
+msgctxt "Tasks"
+msgid "Delete completed tasks"
+msgstr "删除已完成的任务"
+
+msgctxt "Tasks"
+msgid "New task"
+msgstr "新任务"
+
+msgctxt "Tasks"
+msgid "No tasks yet. Link a task to a routine, and Midmari suggests when to do it."
+msgstr "还没有任务。将任务与方案关联后，Midmari 会推荐合适的时间来完成任务。"
+
+msgctxt "Tasks"
+msgid "Tasks"
+msgstr "任务"
+
+msgctxt "TimerWindow"
+msgid "1 minute"
+msgstr "1 分钟"
+
+msgctxt "TimerWindow"
+msgid "About Midmari"
+msgstr "关于 Midmari"
+
+msgctxt "TimerWindow"
+msgid "Add 1 minute"
+msgstr "增加 1 分钟"
+
+msgctxt "TimerWindow"
+msgid "Appearance"
+msgstr "外观"
+
+msgctxt "TimerWindow"
+msgid "Back"
+msgstr "返回"
+
+msgctxt "TimerWindow"
+msgid "Done"
+msgstr "完成"
+
+msgctxt "TimerWindow"
+msgid "Faster, {}"
+msgstr "加速，{}"
+
+msgctxt "TimerWindow"
+msgid "Full screen"
+msgstr "全屏"
+
+msgctxt "TimerWindow"
+msgid "Hide Midmari"
+msgstr "隐藏 Midmari"
+
+msgctxt "TimerWindow"
+msgid "Hide others"
+msgstr "隐藏其他"
+
+msgctxt "TimerWindow"
+msgid "Hide today"
+msgstr "隐藏今天"
+
+msgctxt "TimerWindow"
+msgid "Hold to unlock"
+msgstr "长按解锁"
+
+msgctxt "TimerWindow"
+msgid "Keep the screen awake"
+msgstr "保持屏幕常亮"
+
+msgctxt "TimerWindow"
+msgid "Landscape, compact"
+msgstr "横向紧凑窗口"
+
+msgctxt "TimerWindow"
+msgid "Landscape, large"
+msgstr "横向大窗"
+
+msgctxt "TimerWindow"
+msgid "Light mode"
+msgstr "浅色模式"
+
+msgctxt "TimerWindow"
+msgid "Lock screen"
+msgstr "锁定屏幕"
+
+msgctxt "TimerWindow"
+msgid "Mini window"
+msgstr "迷你窗口"
+
+msgctxt "TimerWindow"
+msgid "Portrait, small"
+msgstr "纵向小窗"
+
+msgctxt "TimerWindow"
+msgid "Portrait, tall"
+msgstr "纵向长窗"
+
+msgctxt "TimerWindow"
+msgid "Previous step"
+msgstr "上一阶段"
+
+msgctxt "TimerWindow"
+msgid "Quit Midmari"
+msgstr "退出 Midmari"
+
+msgctxt "TimerWindow"
+msgid "Reduce motion"
+msgstr "减弱动态效果"
+
+msgctxt "TimerWindow"
+msgid "Rest 5 min"
+msgstr "休息 5 分钟"
+
+msgctxt "TimerWindow"
+msgid "Routine"
+msgstr "方案"
+
+msgctxt "TimerWindow"
+msgid "Scene"
+msgstr "场景"
+
+msgctxt "TimerWindow"
+msgid "Services"
+msgstr "服务"
+
+msgctxt "TimerWindow"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "TimerWindow"
+msgid "Show all"
+msgstr "全部显示"
+
+msgctxt "TimerWindow"
+msgid "Show today"
+msgstr "显示今天"
+
+msgctxt "TimerWindow"
+msgid "Size"
+msgstr "大小"
+
+msgctxt "TimerWindow"
+msgid "Skip"
+msgstr "跳过"
+
+msgctxt "TimerWindow"
+msgid "Skip step"
+msgstr "跳过此阶段"
+
+msgctxt "TimerWindow"
+msgid "Slower, {}"
+msgstr "减速，{}"
+
+msgctxt "TimerWindow"
+msgid "Stop"
+msgstr "停止"
+
+msgctxt "TimerWindow"
+msgid "Switch to dark mode"
+msgstr "切换到深色模式"
+
+msgctxt "TimerWindow"
+msgid "Switch to light mode"
+msgstr "切换到浅色模式"
+
+msgctxt "TimerWindow"
+msgid "Today"
+msgstr "今天"
+
+msgctxt "Title"
+msgid "Stats"
+msgstr "统计"
+
+msgctxt "TitleBar"
+msgid "Back to {}"
+msgstr "返回{}"
+
+msgctxt "Tray"
+msgid "Add 1 minute"
+msgstr "增加 1 分钟"
+
+msgctxt "Tray"
+msgid "Keep the screen awake"
+msgstr "保持屏幕常亮"
+
+msgctxt "Tray"
+msgid "Mini window"
+msgstr "迷你窗口"
+
+msgctxt "Tray"
+msgid "Open Midmari"
+msgstr "打开 Midmari"
+
+msgctxt "Tray"
+msgid "Quit"
+msgstr "退出"
+
+msgctxt "Tray"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "Tray"
+msgid "Skip step"
+msgstr "跳过此阶段"
+
+msgctxt "Tray"
+msgid "Start {}"
+msgstr "开始{}"
+
+msgctxt "Tray"
+msgid "Stop"
+msgstr "停止"
+
+msgctxt "WelcomeScreen"
+msgid "Choose your first routine"
+msgstr "选择你的第一个方案"
+
+msgctxt "WelcomeScreen"
+msgid "Explore first"
+msgstr "先看看"
+
+msgctxt "WelcomeScreen"
+msgid "Start"
+msgstr "开始"
+
+msgctxt "WelcomeScreen"
+msgid "Start {}"
+msgstr "开始{}"
+
+msgctxt "WelcomeScreen"
+msgid "Study"
+msgstr "学习"
+
+msgctxt "WelcomeScreen"
+msgid "Training"
+msgstr "训练"
+
+msgctxt "WelcomeScreen"
+msgid "Welcome"
+msgstr "欢迎"
+
+msgctxt "WelcomeScreen"
+msgid "Work"
+msgstr "工作"
+
+msgctxt "WelcomeScreen"
+msgid "You can change it later or create your own."
+msgstr "以后可以更改，也可以自己创建。"
+
+msgctxt "Words"
+msgid "1 of {0}"
+msgstr "第 1 个，共 {0} 个"
+
+msgctxt "Words"
+msgid "< 1 min"
+msgstr "< 1 分钟"
+
+msgctxt "Words"
+msgid "Access wasn't granted in your browser"
+msgstr "未在浏览器中获得授权"
+
+msgctxt "Words"
+msgid "Add note"
+msgstr "添加备注"
+
+msgctxt "Words"
+msgid "Added manually"
+msgstr "手动添加"
+
+msgctxt "Words"
+msgid "Added to your history"
+msgstr "已添加到历史记录"
+
+msgctxt "Words"
+msgid "Added {0}"
+msgstr "已添加{0}"
+
+msgctxt "Words"
+msgid "Added {0} at {1}"
+msgstr "已添加{0}，时间为 {1}"
+
+msgctxt "Words"
+msgid "Allow it in your system settings."
+msgstr "请在系统设置中授予相应权限。"
+
+msgctxt "Words"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "Words"
+msgid "Another app is blocking Slack sign-in"
+msgstr "其他应用正在阻止你登录 Slack"
+
+msgctxt "Words"
+msgid "Another app is using it. Close your treadmill's app on your phone."
+msgstr "其他应用正在使用它。请关闭手机上的跑步机应用。"
+
+msgctxt "Words"
+msgid "Another app is using the treadmill"
+msgstr "其他应用正在使用跑步机"
+
+msgctxt "Words"
+msgid "Another app uses this shortcut. Choose another one."
+msgstr "其他应用正在使用此快捷键。请另选一个。"
+
+msgctxt "Words"
+msgid "Automatic"
+msgstr "自动"
+
+msgctxt "Words"
+msgid "Autumn forest"
+msgstr "秋日森林"
+
+msgctxt "Words"
+msgid "Bell"
+msgstr "铃声"
+
+msgctxt "Words"
+msgid "Blocked in your system settings"
+msgstr "系统设置已禁止访问"
+
+msgctxt "Words"
+msgid "Bluetooth is off"
+msgstr "蓝牙已关闭"
+
+msgctxt "Words"
+msgid "Bluetooth is off. Press Stop on the treadmill"
+msgstr "蓝牙已关闭。请按跑步机上的停止键"
+
+msgctxt "Words"
+msgid "Bluetooth isn't working"
+msgstr "蓝牙目前无法使用"
+
+msgctxt "Words"
+msgid "Bluetooth isn't working. Try again."
+msgstr "蓝牙目前无法使用。请重试。"
+
+msgctxt "Words"
+msgid "Browser sign-in timed out"
+msgstr "浏览器登录已超时"
+
+msgctxt "Words"
+msgid "Bubbles and fish"
+msgstr "气泡和鱼"
+
+msgctxt "Words"
+msgid "Category"
+msgstr "分类"
+
+msgctxt "Words"
+msgid "Change to {0}"
+msgstr "改为 {0}"
+
+msgctxt "Words"
+msgid "Changed"
+msgstr "已更改"
+
+msgctxt "Words"
+msgid "Choose 1 to 99 rounds."
+msgstr "请选择 1 到 99 轮。"
+
+msgctxt "Words"
+msgid "Choose a picture"
+msgstr "选择图片"
+
+msgctxt "Words"
+msgid "Choose a sound"
+msgstr "选择声音"
+
+msgctxt "Words"
+msgid "Choose an exported file"
+msgstr "选择导出的文件"
+
+msgctxt "Words"
+msgid "Close your treadmill's app on your phone, then try again."
+msgstr "请关闭手机上的跑步机应用，然后重试。"
+
+msgctxt "Words"
+msgid "Connect"
+msgstr "连接"
+
+msgctxt "Words"
+msgid "Connect Slack in Settings first"
+msgstr "请先在设置中连接 Slack"
+
+msgctxt "Words"
+msgid "Connect your calendar to see your meetings here and plan around them."
+msgstr "连接日历后，你可以在这里查看会议，安排日程时避开会议时段。"
+
+msgctxt "Words"
+msgid "Connected"
+msgstr "已连接"
+
+msgctxt "Words"
+msgid "Connected to Slack"
+msgstr "已连接 Slack"
+
+msgctxt "Words"
+msgid "Connected. Start when you're ready."
+msgstr "已连接。准备好后即可开始。"
+
+msgctxt "Words"
+msgid "Connecting"
+msgstr "正在连接"
+
+msgctxt "Words"
+msgid "Connecting takes a few seconds if your treadmill is on."
+msgstr "如果跑步机已开机，连接只需几秒钟。"
+
+msgctxt "Words"
+msgid "Connecting to {0}"
+msgstr "正在连接 {0}"
+
+msgctxt "Words"
+msgid "Connection lost"
+msgstr "连接已断开"
+
+msgctxt "Words"
+msgid "Connects when a session starts"
+msgstr "计时开始时自动连接"
+
+msgctxt "Words"
+msgid "Continue"
+msgstr "继续"
+
+msgctxt "Words"
+msgid "Continue without it"
+msgstr "跳过并继续"
+
+msgctxt "Words"
+msgid "Control, Alt, and Super"
+msgstr "Control、Alt 和 Super"
+
+msgctxt "Words"
+msgid "Control, Alt, and Windows"
+msgstr "Control、Alt 和 Windows"
+
+msgctxt "Words"
+msgid "Control, Option, and Command"
+msgstr "Control、Option 和 Command"
+
+msgctxt "Words"
+msgid "Couldn't find a folder to save the file in"
+msgstr "找不到可保存文件的文件夹"
+
+msgctxt "Words"
+msgid "Couldn't import the picture"
+msgstr "无法导入图片"
+
+msgctxt "Words"
+msgid "Couldn't import the sound"
+msgstr "无法导入声音"
+
+msgctxt "Words"
+msgid "Couldn't load the calendar from {0}."
+msgstr "无法从 {0} 加载日历。"
+
+msgctxt "Words"
+msgid "Couldn't load your history. The timer still works."
+msgstr "无法加载历史记录。计时器仍可使用。"
+
+msgctxt "Words"
+msgid "Couldn't reach the calendar"
+msgstr "无法连接到日历"
+
+msgctxt "Words"
+msgid "Couldn't retrieve the saved calendar link"
+msgstr "无法读取已保存的日历链接"
+
+msgctxt "Words"
+msgid "Couldn't save the file"
+msgstr "无法保存文件"
+
+msgctxt "Words"
+msgid "Couldn't save the last change"
+msgstr "无法保存上次更改"
+
+msgctxt "Words"
+msgid "Couldn't save your sign-in securely"
+msgstr "无法安全保存登录信息"
+
+msgctxt "Words"
+msgid "Couldn't securely save the calendar link"
+msgstr "无法安全保存日历链接"
+
+msgctxt "Words"
+msgid "Couldn't set the treadmill speed"
+msgstr "无法设置跑步机速度"
+
+msgctxt "Words"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgctxt "Words"
+msgid "Custom"
+msgstr "自定义"
+
+msgctxt "Words"
+msgid "Custom routines"
+msgstr "自定义方案"
+
+msgctxt "Words"
+msgid "Date"
+msgstr "日期"
+
+msgctxt "Words"
+msgid "Default, connected"
+msgstr "默认，已连接"
+
+msgctxt "Words"
+msgid "Default, connecting"
+msgstr "默认，正在连接"
+
+msgctxt "Words"
+msgid "Default, nearby"
+msgstr "默认，在附近"
+
+msgctxt "Words"
+msgid "Default, not connected"
+msgstr "默认，未连接"
+
+msgctxt "Words"
+msgid "Default. {0}"
+msgstr "默认。{0}"
+
+msgctxt "Words"
+msgid "Deleted {0}"
+msgstr "已删除{0}"
+
+msgctxt "Words"
+msgid "Deleted {0} from your history"
+msgstr "已从历史记录中删除{0}"
+
+msgctxt "Words"
+msgid "Deleted {n} task"
+msgid_plural "Deleted {n} tasks"
+msgstr[0] "已删除 {n} 个任务"
+
+msgctxt "Words"
+msgid "Desert stars"
+msgstr "沙漠星空"
+
+msgctxt "Words"
+msgid "Distance (m)"
+msgstr "距离（米）"
+
+msgctxt "Words"
+msgid "Doesn't repeat"
+msgstr "不重复"
+
+msgctxt "Words"
+msgid "Down"
+msgstr "下"
+
+msgctxt "Words"
+msgid "Drifting sand"
+msgstr "风沙"
+
+msgctxt "Words"
+msgid "Due today"
+msgstr "今天截止"
+
+msgctxt "Words"
+msgid "Due tomorrow"
+msgstr "明天截止"
+
+msgctxt "Words"
+msgid "Due {0}"
+msgstr "{0}截止"
+
+msgctxt "Words"
+msgid "Ends {0}"
+msgstr "{0} 结束"
+
+msgctxt "Words"
+msgid "Enter minutes and seconds, such as 2:00. A step can be 5 seconds to 180 minutes long."
+msgstr "请按“分:秒”格式输入，例如 2:00。每个阶段的时长可设为 5 秒至 180 分钟。"
+
+msgctxt "Words"
+msgid "Evening hills"
+msgstr "暮色山丘"
+
+msgctxt "Words"
+msgid "Every Friday"
+msgstr "每周五"
+
+msgctxt "Words"
+msgid "Every Monday"
+msgstr "每周一"
+
+msgctxt "Words"
+msgid "Every Saturday"
+msgstr "每周六"
+
+msgctxt "Words"
+msgid "Every Sunday"
+msgstr "每周日"
+
+msgctxt "Words"
+msgid "Every Thursday"
+msgstr "每周四"
+
+msgctxt "Words"
+msgid "Every Tuesday"
+msgstr "每周二"
+
+msgctxt "Words"
+msgid "Every Wednesday"
+msgstr "每周三"
+
+msgctxt "Words"
+msgid "Every day"
+msgstr "每天"
+
+msgctxt "Words"
+msgid "Every weekday"
+msgstr "每个工作日"
+
+msgctxt "Words"
+msgid "Fast"
+msgstr "快走"
+
+msgctxt "Words"
+msgid "Fireflies"
+msgstr "萤火虫"
+
+msgctxt "Words"
+msgid "Focus"
+msgstr "专注"
+
+msgctxt "Words"
+msgid "Focus time (min)"
+msgstr "专注时间（分钟）"
+
+msgctxt "Words"
+msgid "Focusing"
+msgstr "专注中"
+
+msgctxt "Words"
+msgid "For {0}"
+msgstr "用于{0}"
+
+msgctxt "Words"
+msgid "Free time"
+msgstr "空闲时段"
+
+msgctxt "Words"
+msgid "Fri"
+msgstr "周五"
+
+msgctxt "Words"
+msgid "Friday"
+msgstr "星期五"
+
+msgctxt "Words"
+msgid "Same as routine"
+msgstr "跟随方案"
+
+msgctxt "Words"
+msgid "Get ready"
+msgstr "准备"
+
+msgctxt "Words"
+msgid "Goal deleted"
+msgstr "目标已删除"
+
+msgctxt "Words"
+msgid "Goal reached, {0} this week"
+msgstr "本周已达标，完成 {0}"
+
+msgctxt "Words"
+msgid "Goal reached, {0} today"
+msgstr "今天已达标，完成 {0}"
+
+msgctxt "Words"
+msgid "Goal: {0} a day"
+msgstr "目标：每天 {0}"
+
+msgctxt "Words"
+msgid "Goal: {0} on weekdays"
+msgstr "目标：工作日 {0}"
+
+msgctxt "Words"
+msgid "Hold"
+msgstr "保持"
+
+msgctxt "Words"
+msgid "Hold two of these keys: {0}"
+msgstr "按住以下任意两个键：{0}"
+
+msgctxt "Words"
+msgid "If you stop now, {0} will be saved."
+msgstr "如果现在停止，已完成的 {0} 将会保存。"
+
+msgctxt "Words"
+msgid "Interval walk"
+msgstr "间歇步行"
+
+msgctxt "Words"
+msgid "Keep it"
+msgstr "保持不变"
+
+msgctxt "Words"
+msgid "Lantern night"
+msgstr "灯笼之夜"
+
+msgctxt "Words"
+msgid "Lanterns"
+msgstr "灯笼"
+
+msgctxt "Words"
+msgid "Lap {0}"
+msgstr "第 {0} 圈"
+
+msgctxt "Words"
+msgid "Last step"
+msgstr "最后一个阶段"
+
+msgctxt "Words"
+msgid "Last {0} days"
+msgstr "最近 {0} 天"
+
+msgctxt "Words"
+msgid "Lasts {0}."
+msgstr "持续 {0}。"
+
+msgctxt "Words"
+msgid "Leaves"
+msgstr "落叶"
+
+msgctxt "Words"
+msgid "Left"
+msgstr "左"
+
+msgctxt "Words"
+msgid "Left leg"
+msgstr "左腿"
+
+msgctxt "Words"
+msgid "Loading"
+msgstr "正在加载"
+
+msgctxt "Words"
+msgid "Long rest"
+msgstr "长休息"
+
+msgctxt "Words"
+msgid "Lunges"
+msgstr "弓步蹲"
+
+msgctxt "Words"
+msgid "Meeting"
+msgstr "会议"
+
+msgctxt "Words"
+msgid "Meetings last updated at {0}."
+msgstr "会议信息上次更新于 {0}。"
+
+msgctxt "Words"
+msgid "Midmari can see your calendar and add your planned routines"
+msgstr "Midmari 可以读取日历，并将已安排的方案添加到日历中"
+
+msgctxt "Words"
+msgid "Midmari can see your calendar but can't change it"
+msgstr "Midmari 可以读取日历，但无法更改日历内容"
+
+msgctxt "Words"
+msgid "Midmari can't access your calendar. You can still plan routines and add meetings manually."
+msgstr "Midmari 无法读取你的日历。你仍可以安排方案，并手动添加会议。"
+
+msgctxt "Words"
+msgid "Midmari can't use Bluetooth"
+msgstr "Midmari 无法使用蓝牙"
+
+msgctxt "Words"
+msgid "Midmari closed during a walk. It will stop the treadmill when it reconnects."
+msgstr "步行期间，Midmari 退出了。重新连接后，Midmari 会停止跑步机。"
+
+msgctxt "Words"
+msgid "Midmari couldn't keep running in the background, so the treadmill is stopping."
+msgstr "Midmari 无法在后台继续运行，因此跑步机正在停止。"
+
+msgctxt "Words"
+msgid "Midmari files"
+msgstr "Midmari 文件"
+
+msgctxt "Words"
+msgid "Midmari keeps sending stop commands until the treadmill stops."
+msgstr "Midmari 会持续发送停止指令，直到跑步机停下。"
+
+msgctxt "Words"
+msgid "Midmari needs Bluetooth to find your treadmill"
+msgstr "Midmari 需要蓝牙来查找你的跑步机"
+
+msgctxt "Words"
+msgid "Midmari sent a stop command. Check the safety key, then try again."
+msgstr "Midmari 已发送停止指令。请检查安全锁，然后重试。"
+
+msgctxt "Words"
+msgid "Mon"
+msgstr "周一"
+
+msgctxt "Words"
+msgid "Monday"
+msgstr "星期一"
+
+msgctxt "Words"
+msgid "Move it to {0}"
+msgstr "移到 {0}"
+
+msgctxt "Words"
+msgid "Moved {0} to {1}"
+msgstr "已将{0}移到 {1}"
+
+msgctxt "Words"
+msgid "My scene"
+msgstr "我的场景"
+
+msgctxt "Words"
+msgid "My sound"
+msgstr "我的声音"
+
+msgctxt "Words"
+msgid "My {0}"
+msgstr "我的{0}"
+
+msgctxt "Words"
+msgid "Nearby"
+msgstr "在附近"
+
+msgctxt "Words"
+msgid "New routine"
+msgstr "新方案"
+
+msgctxt "Words"
+msgid "Next: {0}, {1}"
+msgstr "接下来：{0}，{1}"
+
+msgctxt "Words"
+msgid "Next: {0}, {1} at {2} km/h"
+msgstr "接下来：{0}，{1}，{2} 公里/小时"
+
+msgctxt "Words"
+msgid "Night train"
+msgstr "夜行列车"
+
+msgctxt "Words"
+msgid "No date"
+msgstr "无日期"
+
+msgctxt "Words"
+msgid "No new treadmills found nearby. Turn yours on and close any other apps using it."
+msgstr "附近未发现新的跑步机。请开启跑步机，并关闭其他正在使用它的应用。"
+
+msgctxt "Words"
+msgid "No scene"
+msgstr "无场景"
+
+msgctxt "Words"
+msgid "No streak yet"
+msgstr "还没有连续达标记录"
+
+msgctxt "Words"
+msgid "None"
+msgstr "无"
+
+msgctxt "Words"
+msgid "Northern lights"
+msgstr "北极光"
+
+msgctxt "Words"
+msgid "Not available on this system"
+msgstr "此系统不支持"
+
+msgctxt "Words"
+msgid "Not connected"
+msgstr "未连接"
+
+msgctxt "Words"
+msgid "Not found. Turn it on, stay close to it, and close Midmari on any other phone."
+msgstr "未找到跑步机。请开启跑步机并靠近它，同时关闭其他手机上的 Midmari。"
+
+msgctxt "Words"
+msgid "Not now"
+msgstr "以后再说"
+
+msgctxt "Words"
+msgid "Not responding"
+msgstr "无响应"
+
+msgctxt "Words"
+msgid "Not responding. Last updated at {0}."
+msgstr "无响应。上次更新于 {0}。"
+
+msgctxt "Words"
+msgid "Not responding. Sessions continue without it."
+msgstr "无响应。计时将继续，但不会使用此功能。"
+
+msgctxt "Words"
+msgid "Note"
+msgstr "备注"
+
+msgctxt "Words"
+msgid "Nothing here."
+msgstr "暂无内容。"
+
+msgctxt "Words"
+msgid "Nothing new in this file"
+msgstr "此文件中没有新内容"
+
+msgctxt "Words"
+msgid "Nothing planned"
+msgstr "没有安排"
+
+msgctxt "Words"
+msgid "OK"
+msgstr "好"
+
+msgctxt "Words"
+msgid "Open"
+msgstr "打开"
+
+msgctxt "Words"
+msgid "Open Midmari to keep receiving alerts."
+msgstr "请打开 Midmari 以继续接收提醒。"
+
+msgctxt "Words"
+msgid "Open Midmari to see the step"
+msgstr "打开 Midmari 查看当前阶段"
+
+msgctxt "Words"
+msgid "Open System Settings"
+msgstr "打开系统设置"
+
+msgctxt "Words"
+msgid "Open settings"
+msgstr "打开设置"
+
+msgctxt "Words"
+msgid "Open the timer"
+msgstr "打开计时器"
+
+msgctxt "Words"
+msgid "Original"
+msgstr "原始"
+
+msgctxt "Words"
+msgid "Others see you as busy during today's planned routines"
+msgstr "今天安排了方案的时段会向他人显示为“忙碌”"
+
+msgctxt "Words"
+msgid "Overdue"
+msgstr "已逾期"
+
+msgctxt "Words"
+msgid "Overlaps with {0}"
+msgstr "与{0}冲突"
+
+msgctxt "Words"
+msgid "Paste a calendar link starting with https:// or webcal://"
+msgstr "请粘贴以 https:// 或 webcal:// 开头的日历链接"
+
+msgctxt "Words"
+msgid "Pause"
+msgstr "暂停"
+
+msgctxt "Words"
+msgid "Paused"
+msgstr "已暂停"
+
+msgctxt "Words"
+msgid "Paused, {0} left"
+msgstr "已暂停，剩余 {0}"
+
+msgctxt "Words"
+msgid "Paused: {0}, {1}"
+msgstr "已暂停：{0}，{1}"
+
+msgctxt "Words"
+msgid "Paused: {0}."
+msgstr "已暂停：{0}。"
+
+msgctxt "Words"
+msgid "Pauses the session"
+msgstr "暂停计时"
+
+msgctxt "Words"
+msgid "Petals"
+msgstr "花瓣"
+
+msgctxt "Words"
+msgid "Pictures"
+msgstr "图片"
+
+msgctxt "Words"
+msgid "Planned in Midmari"
+msgstr "已在 Midmari 中安排"
+
+msgctxt "Words"
+msgid "Planned routine"
+msgstr "已安排的方案"
+
+msgctxt "Words"
+msgid "Planned {n} routine"
+msgid_plural "Planned {n} routines"
+msgstr[0] "已安排 {n} 个方案"
+
+msgctxt "Words"
+msgid "Pomodoro"
+msgstr "番茄钟"
+
+msgctxt "Words"
+msgid "Press Start to begin this step."
+msgstr "请按“开始”进入此阶段。"
+
+msgctxt "Words"
+msgid "Press Start when you're standing beside the belt."
+msgstr "站到跑带旁边后，按“开始”。"
+
+msgctxt "Words"
+msgid "Press Stop on the treadmill"
+msgstr "请按跑步机上的停止键"
+
+msgctxt "Words"
+msgid "Quiet beach"
+msgstr "宁静海滩"
+
+msgctxt "Words"
+msgid "Rain"
+msgstr "雨"
+
+msgctxt "Words"
+msgid "Rainy room"
+msgstr "窗外听雨"
+
+msgctxt "Words"
+msgid "Ramadan lanterns"
+msgstr "斋月灯笼"
+
+msgctxt "Words"
+msgid "Ramadan night"
+msgstr "斋月之夜"
+
+msgctxt "Words"
+msgid "Read"
+msgstr "阅读"
+
+msgctxt "Words"
+msgid "Recall"
+msgstr "主动回忆"
+
+msgctxt "Words"
+msgid "Reconnected"
+msgstr "已重新连接"
+
+msgctxt "Words"
+msgid "Reconnected. Stay off the belt until it stops."
+msgstr "已重新连接。跑带停稳之前请不要站上去。"
+
+msgctxt "Words"
+msgid "Reconnecting"
+msgstr "正在重新连接"
+
+msgctxt "Words"
+msgid "Remove it"
+msgstr "移除"
+
+msgctxt "Words"
+msgid "Removed {0}"
+msgstr "已移除{0}"
+
+msgctxt "Words"
+msgid "Removed {0} for today"
+msgstr "已从今天的安排中移除{0}"
+
+msgctxt "Words"
+msgid "Rest"
+msgstr "休息"
+
+msgctxt "Words"
+msgid "Restored {0}"
+msgstr "已恢复{0}"
+
+msgctxt "Words"
+msgid "Resume"
+msgstr "继续"
+
+msgctxt "Words"
+msgid "Right"
+msgstr "右"
+
+msgctxt "Words"
+msgid "Right leg"
+msgstr "右腿"
+
+msgctxt "Words"
+msgid "Round {0} of {1}"
+msgstr "第 {0} 轮，共 {1} 轮"
+
+msgctxt "Words"
+msgid "Round {0} of {1}. {2}"
+msgstr "第 {0} 轮，共 {1} 轮。{2}"
+
+msgctxt "Words"
+msgid "Routine"
+msgstr "方案"
+
+msgctxt "Words"
+msgid "Running until {0}"
+msgstr "进行中，{0} 结束"
+
+msgctxt "Words"
+msgid "Sat"
+msgstr "周六"
+
+msgctxt "Words"
+msgid "Saturday"
+msgstr "星期六"
+
+msgctxt "Words"
+msgid "Saved"
+msgstr "已保存"
+
+msgctxt "Words"
+msgid "Saved as {0}"
+msgstr "已保存为 {0}"
+
+msgctxt "Words"
+msgid "Saved {0}"
+msgstr "已保存{0}"
+
+msgctxt "Words"
+msgid "Session finished"
+msgstr "计时完成"
+
+msgctxt "Words"
+msgid "Session in progress"
+msgstr "正在计时"
+
+msgctxt "Words"
+msgid "Session in progress, app open"
+msgstr "正在计时（应用在前台）"
+
+msgctxt "Words"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "Words"
+msgid "Shift"
+msgstr "Shift"
+
+msgctxt "Words"
+msgid "Show all {0} days"
+msgstr "显示全部 {0} 天"
+
+msgctxt "Words"
+msgid "Shows every step change when Midmari is in the background"
+msgstr "Midmari 在后台运行时，每次切换阶段都会显示提醒"
+
+msgctxt "Words"
+msgid "Shows that you're focusing"
+msgstr "显示你正在专注"
+
+msgctxt "Words"
+msgid "Shows that you're focusing and pauses Slack notifications"
+msgstr "显示你正在专注，并暂停 Slack 通知"
+
+msgctxt "Words"
+msgid "Shows your meetings in My day and plans around them"
+msgstr "在“我的一天”中显示会议，安排日程时自动避开会议时段"
+
+msgctxt "Words"
+msgid "Skip"
+msgstr "跳过"
+
+msgctxt "Words"
+msgid "Slack denied access"
+msgstr "Slack 拒绝了访问请求"
+
+msgctxt "Words"
+msgid "Slack isn't connected yet"
+msgstr "尚未连接 Slack"
+
+msgctxt "Words"
+msgid "Slack isn't connected. You can close this page."
+msgstr "Slack 未连接。你可以关闭此页面。"
+
+msgctxt "Words"
+msgid "Slack isn't responding. The session continues."
+msgstr "Slack 没有响应。计时继续进行。"
+
+msgctxt "Words"
+msgid "Slack needs you to reconnect"
+msgstr "需要重新连接 Slack"
+
+msgctxt "Words"
+msgid "Slow"
+msgstr "慢走"
+
+msgctxt "Words"
+msgid "Snow"
+msgstr "雪"
+
+msgctxt "Words"
+msgid "Snow and petals"
+msgstr "雪花与花瓣"
+
+msgctxt "Words"
+msgid "Snowy blossoms"
+msgstr "雪中花开"
+
+msgctxt "Words"
+msgid "Soft chime"
+msgstr "柔和钟声"
+
+msgctxt "Words"
+msgid "Sounds"
+msgstr "声音"
+
+msgctxt "Words"
+msgid "Space"
+msgstr "空格"
+
+msgctxt "Words"
+msgid "Stars"
+msgstr "星星"
+
+msgctxt "Words"
+msgid "Start"
+msgstr "开始"
+
+msgctxt "Words"
+msgid "Start again"
+msgstr "重新开始"
+
+msgctxt "Words"
+msgid "Start without a treadmill"
+msgstr "不使用跑步机，直接开始"
+
+msgctxt "Words"
+msgid "Start {0}"
+msgstr "开始{0}"
+
+msgctxt "Words"
+msgid "Started at {0}"
+msgstr "{0} 开始"
+
+msgctxt "Words"
+msgid "Starts"
+msgstr "开始时间"
+
+msgctxt "Words"
+msgid "Starts in {0}, at {1}"
+msgstr "{0}后开始（{1}）"
+
+msgctxt "Words"
+msgid "Starts with {0} for {1}"
+msgstr "先进行{0}，持续 {1}"
+
+msgctxt "Words"
+msgid "Stay beside the belt. It starts when the app connects."
+msgstr "请站在跑带旁边。应用连接成功后，跑带就会启动。"
+
+msgctxt "Words"
+msgid "Step changes"
+msgstr "阶段切换"
+
+msgctxt "Words"
+msgid "Step changes without sound"
+msgstr "阶段切换（静音）"
+
+msgctxt "Words"
+msgid "Step onto the belt within 10 seconds or press Pause."
+msgstr "请在 10 秒内踏上跑带，或按“暂停”。"
+
+msgctxt "Words"
+msgid "Stop"
+msgstr "停止"
+
+msgctxt "Words"
+msgid "Stopped after {0}"
+msgstr "{0} 后停止"
+
+msgctxt "Words"
+msgid "Stopped after {0} of focus"
+msgstr "专注 {0} 后停止"
+
+msgctxt "Words"
+msgid "Stopped early"
+msgstr "提前停止"
+
+msgctxt "Words"
+msgid "Stopping the treadmill"
+msgstr "正在停止跑步机"
+
+msgctxt "Words"
+msgid "Streak: {0}"
+msgstr "连续 {0}"
+
+msgctxt "Words"
+msgid "Streak: {0}, best: {1}"
+msgstr "连续 {0}，最长 {1}"
+
+msgctxt "Words"
+msgid "Stretching"
+msgstr "拉伸"
+
+msgctxt "Words"
+msgid "Study"
+msgstr "学习"
+
+msgctxt "Words"
+msgid "Study and recall"
+msgstr "学习与主动回忆"
+
+msgctxt "Words"
+msgid "Study presets"
+msgstr "学习预设方案"
+
+msgctxt "Words"
+msgid "Suggestion"
+msgstr "推荐"
+
+msgctxt "Words"
+msgid "Sun"
+msgstr "周日"
+
+msgctxt "Words"
+msgid "Sunday"
+msgstr "星期日"
+
+msgctxt "Words"
+msgid "Super"
+msgstr "Super"
+
+msgctxt "Words"
+msgid "Switch"
+msgstr "换边"
+
+msgctxt "Words"
+msgid "Tap + or enter the day of the month"
+msgstr "轻点“+”或输入当月的日期"
+
+msgctxt "Words"
+msgid "Task"
+msgstr "任务"
+
+msgctxt "Words"
+msgid "The app stopped the treadmill."
+msgstr "应用已停止跑步机。"
+
+msgctxt "Words"
+msgid "The app stopped the treadmill. Resume when you're ready."
+msgstr "应用已停止跑步机。准备好后再继续。"
+
+msgctxt "Words"
+msgid "The belt isn't stopping. Press Stop on the treadmill"
+msgstr "跑带没有停下。请按跑步机上的停止键"
+
+msgctxt "Words"
+msgid "The belt may still be moving. Press Stop on the treadmill"
+msgstr "跑带可能仍在转动。请按跑步机上的停止键"
+
+msgctxt "Words"
+msgid "The session is paused, but the app can't stop the treadmill right now."
+msgstr "计时已暂停，但应用现在无法停止跑步机。"
+
+msgctxt "Words"
+msgid "The session is paused, but the app can't stop the treadmill until Bluetooth is on."
+msgstr "计时已暂停，但在蓝牙打开之前，应用无法停止跑步机。"
+
+msgctxt "Words"
+msgid "The treadmill"
+msgstr "跑步机"
+
+msgctxt "Words"
+msgid "The treadmill couldn't switch to {0} km/h. It stays at {1} km/h until the next step."
+msgstr "跑步机未能调至 {0} 公里/小时。下一阶段开始前，速度将保持在 {1} 公里/小时。"
+
+msgctxt "Words"
+msgid "The treadmill didn't start"
+msgstr "跑步机没有启动"
+
+msgctxt "Words"
+msgid "The treadmill has stopped"
+msgstr "跑步机已停止"
+
+msgctxt "Words"
+msgid "The treadmill is still moving. You can switch to another one when it stops."
+msgstr "跑步机仍在运行。停止后才能换用另一台。"
+
+msgctxt "Words"
+msgid "The treadmill starts, pauses, and stops with your session"
+msgstr "跑步机随计时一起启动、暂停和停止"
+
+msgctxt "Words"
+msgid "The treadmill went over your maximum speed"
+msgstr "跑步机已超过你设定的速度上限"
+
+msgctxt "Words"
+msgid "The treadmill went over your maximum speed of {0} km/h. Midmari is stopping it."
+msgstr "跑步机已超过你设定的速度上限（{0} 公里/小时）。Midmari 正在停止跑步机。"
+
+msgctxt "Words"
+msgid "The treadmill won't start on its own. Press Start when you're ready to walk."
+msgstr "跑步机不会自动启动。准备好步行后，请按“开始”。"
+
+msgctxt "Words"
+msgid "This calendar doesn't accept new events. Choose another one."
+msgstr "该日历无法添加新日程。请另选一个。"
+
+msgctxt "Words"
+msgid "This file can't be opened. Choose a file exported from Midmari."
+msgstr "无法打开此文件。请选择从 Midmari 导出的文件。"
+
+msgctxt "Words"
+msgid "This isn't a valid calendar link"
+msgstr "这不是有效的日历链接"
+
+msgctxt "Words"
+msgid "This key can't be used in a shortcut. Choose another one."
+msgstr "该按键不能用于快捷键。请另选一个。"
+
+msgctxt "Words"
+msgid "This overlaps with {0} at {1}."
+msgstr "与安排在 {1} 的{0}时间冲突。"
+
+msgctxt "Words"
+msgid "This picture can't be opened. Use a JPG or PNG file."
+msgstr "无法打开此图片。请使用 JPG 或 PNG 文件。"
+
+msgctxt "Words"
+msgid "This sound can't be played. Use an MP3, WAV, FLAC, OGG, or M4A file without copy protection."
+msgstr "无法播放此声音。请使用未加复制保护的 MP3、WAV、FLAC、OGG 或 M4A 文件。"
+
+msgctxt "Words"
+msgid "Thu"
+msgstr "周四"
+
+msgctxt "Words"
+msgid "Thursday"
+msgstr "星期四"
+
+msgctxt "Words"
+msgid "Today"
+msgstr "今天"
+
+msgctxt "Words"
+msgid "Total time (min)"
+msgstr "总时长（分钟）"
+
+msgctxt "Words"
+msgid "Train"
+msgstr "训练"
+
+msgctxt "Words"
+msgid "Training"
+msgstr "训练"
+
+msgctxt "Words"
+msgid "Training presets"
+msgstr "训练预设方案"
+
+msgctxt "Words"
+msgid "Treadmill"
+msgstr "跑步机"
+
+msgctxt "Words"
+msgid "Treadmill disconnected. Press Stop on the treadmill"
+msgstr "跑步机已断开连接。请按跑步机上的停止键"
+
+msgctxt "Words"
+msgid "Treadmill not found"
+msgstr "未找到跑步机"
+
+msgctxt "Words"
+msgid "Treadmill starting"
+msgstr "跑步机正在启动"
+
+msgctxt "Words"
+msgid "Treadmill starting soon"
+msgstr "跑步机即将启动"
+
+msgctxt "Words"
+msgid "Try again"
+msgstr "重试"
+
+msgctxt "Words"
+msgid "Tue"
+msgstr "周二"
+
+msgctxt "Words"
+msgid "Tuesday"
+msgstr "星期二"
+
+msgctxt "Words"
+msgid "Turn it off and on, then try again."
+msgstr "请将跑步机关机后再开机，然后重试。"
+
+msgctxt "Words"
+msgid "Turn on"
+msgstr "开启"
+
+msgctxt "Words"
+msgid "Turn on your treadmill and stay close to it."
+msgstr "请开启跑步机并靠近它。"
+
+msgctxt "Words"
+msgid "Turn on your treadmill and stay nearby. Close the treadmill's own app, and Midmari on any other phone."
+msgstr "请开启跑步机并留在跑步机附近。关闭跑步机的配套应用，以及其他手机上的 Midmari。"
+
+msgctxt "Words"
+msgid "Turn on your treadmill. Midmari then connects automatically."
+msgstr "请开启跑步机，Midmari 会自动连接。"
+
+msgctxt "Words"
+msgid "Under the sea"
+msgstr "海底世界"
+
+msgctxt "Words"
+msgid "Undo"
+msgstr "撤销"
+
+msgctxt "Words"
+msgid "Up"
+msgstr "上"
+
+msgctxt "Words"
+msgid "Updated at {0}"
+msgstr "更新于 {0}"
+
+msgctxt "Words"
+msgid "Use minutes and seconds, such as 16:00."
+msgstr "请按“分:秒”格式输入，例如 16:00。"
+
+msgctxt "Words"
+msgid "Wait until it stops"
+msgstr "等它停稳"
+
+msgctxt "Words"
+msgid "Waiting for the treadmill"
+msgstr "等待跑步机"
+
+msgctxt "Words"
+msgid "Waiting for you"
+msgstr "等你开始"
+
+msgctxt "Words"
+msgid "Waiting for your permission"
+msgstr "正在等待你授权"
+
+msgctxt "Words"
+msgid "Walk"
+msgstr "步行"
+
+msgctxt "Words"
+msgid "Wall sit"
+msgstr "靠墙静蹲"
+
+msgctxt "Words"
+msgid "Waves"
+msgstr "海浪"
+
+msgctxt "Words"
+msgid "Wed"
+msgstr "周三"
+
+msgctxt "Words"
+msgid "Wednesday"
+msgstr "星期三"
+
+msgctxt "Words"
+msgid "When a new step starts and Midmari is in the background"
+msgstr "Midmari 在后台运行时，每个新阶段开始时都会提醒"
+
+msgctxt "Words"
+msgid "Whistle"
+msgstr "哨声"
+
+msgctxt "Words"
+msgid "Win"
+msgstr "Win"
+
+msgctxt "Words"
+msgid "Work"
+msgstr "工作"
+
+msgctxt "Words"
+msgid "Work and walk"
+msgstr "工作与步行"
+
+msgctxt "Words"
+msgid "Work presets"
+msgstr "工作预设方案"
+
+msgctxt "Words"
+msgid "Yes"
+msgstr "是"
+
+msgctxt "Words"
+msgid "Yesterday"
+msgstr "昨天"
+
+msgctxt "Words"
+msgid "You can also pull the safety key."
+msgstr "你也可以拔下安全锁。"
+
+msgctxt "Words"
+msgid "You can close this page and go back to Midmari."
+msgstr "你可以关闭此页面并返回 Midmari。"
+
+msgctxt "Words"
+msgid "You can edit this copy"
+msgstr "你可以编辑此副本"
+
+msgctxt "Words"
+msgid "You can't remove {0} while the treadmill is moving."
+msgstr "跑步机运行时无法移除{0}。"
+
+msgctxt "Words"
+msgid "Your computer was asleep for {0}"
+msgstr "电脑已休眠 {0}"
+
+msgctxt "Words"
+msgid "Your rest is over"
+msgstr "休息结束了"
+
+msgctxt "Words"
+msgid "Your session continues"
+msgstr "计时仍在继续"
+
+msgctxt "Words"
+msgid "Your system uses this shortcut. Choose another one."
+msgstr "系统正在使用此快捷键。请另选一个。"
+
+msgctxt "Words"
+msgid "Your system will ask for permission"
+msgstr "系统会请求权限"
+
+msgctxt "Words"
+msgid "Your system will ask for permission next."
+msgstr "接下来，系统会请求授权。"
+
+msgctxt "Words"
+msgid "added manually"
+msgstr "手动添加"
+
+msgctxt "Words"
+msgid "best day"
+msgstr "单日最长"
+
+msgctxt "Words"
+msgid "ends {0}"
+msgstr "{0} 结束"
+
+msgctxt "Words"
+msgid "for {0}"
+msgstr "用于{0}"
+
+msgctxt "Words"
+msgid "less than 1 min left"
+msgstr "剩余不到 1 分钟"
+
+msgctxt "Words"
+msgid "loading your calendar"
+msgstr "正在加载日历"
+
+msgctxt "Words"
+msgid "no calendar access"
+msgstr "无法访问日历"
+
+msgctxt "Words"
+msgid "no calendar yet"
+msgstr "还没有日历"
+
+msgctxt "Words"
+msgid "no meetings"
+msgstr "没有会议"
+
+msgctxt "Words"
+msgid "of focus"
+msgstr "专注"
+
+msgctxt "Words"
+msgid "of focus, the same as before"
+msgstr "专注，与之前持平"
+
+msgctxt "Words"
+msgid "of focus, {0} in total"
+msgstr "专注，共 {0}"
+
+msgctxt "Words"
+msgid "of focus, {0} less than the previous {1} days"
+msgstr "专注，比之前 {1} 天少 {0}"
+
+msgctxt "Words"
+msgid "of focus, {0} more than the previous {1} days"
+msgstr "专注，比之前 {1} 天多 {0}"
+
+msgctxt "Words"
+msgid "of {0}"
+msgstr "目标 {0}"
+
+msgctxt "Words"
+msgid "per active day"
+msgstr "活跃日平均"
+
+msgctxt "Words"
+msgid "round {0} of {1}"
+msgstr "第 {0} 轮，共 {1} 轮"
+
+msgctxt "Words"
+msgid "session"
+msgid_plural "sessions"
+msgstr[0] "次计时"
+
+msgctxt "Words"
+msgid "starts automatically"
+msgstr "自动开始"
+
+msgctxt "Words"
+msgid "starts manually"
+msgstr "手动开始"
+
+msgctxt "Words"
+msgid "stopped early"
+msgstr "提前停止"
+
+msgctxt "Words"
+msgid "study"
+msgstr "学习"
+
+msgctxt "Words"
+msgid "training"
+msgstr "训练"
+
+msgctxt "Words"
+msgid "treadmill"
+msgstr "跑步机"
+
+msgctxt "Words"
+msgid "walked"
+msgstr "步行距离"
+
+msgctxt "Words"
+msgid "work"
+msgstr "工作"
+
+msgctxt "Words"
+msgid "your treadmill"
+msgstr "你的跑步机"
+
+msgctxt "Words"
+msgid "{0} Apr"
+msgstr "4月{0}日"
+
+msgctxt "Words"
+msgid "{0} April"
+msgstr "4月{0}日"
+
+msgctxt "Words"
+msgid "{0} Aug"
+msgstr "8月{0}日"
+
+msgctxt "Words"
+msgid "{0} August"
+msgstr "8月{0}日"
+
+msgctxt "Words"
+msgid "{0} Dec"
+msgstr "12月{0}日"
+
+msgctxt "Words"
+msgid "{0} December"
+msgstr "12月{0}日"
+
+msgctxt "Words"
+msgid "{0} Feb"
+msgstr "2月{0}日"
+
+msgctxt "Words"
+msgid "{0} February"
+msgstr "2月{0}日"
+
+msgctxt "Words"
+msgid "{0} Jan"
+msgstr "1月{0}日"
+
+msgctxt "Words"
+msgid "{0} January"
+msgstr "1月{0}日"
+
+msgctxt "Words"
+msgid "{0} Jul"
+msgstr "7月{0}日"
+
+msgctxt "Words"
+msgid "{0} July"
+msgstr "7月{0}日"
+
+msgctxt "Words"
+msgid "{0} Jun"
+msgstr "6月{0}日"
+
+msgctxt "Words"
+msgid "{0} June"
+msgstr "6月{0}日"
+
+msgctxt "Words"
+msgid "{0} Mar"
+msgstr "3月{0}日"
+
+msgctxt "Words"
+msgid "{0} March"
+msgstr "3月{0}日"
+
+msgctxt "Words"
+msgid "{0} May"
+msgstr "5月{0}日"
+
+msgctxt "Words"
+msgid "{0} Nov"
+msgstr "11月{0}日"
+
+msgctxt "Words"
+msgid "{0} November"
+msgstr "11月{0}日"
+
+msgctxt "Words"
+msgid "{0} Oct"
+msgstr "10月{0}日"
+
+msgctxt "Words"
+msgid "{0} October"
+msgstr "10月{0}日"
+
+msgctxt "Words"
+msgid "{0} Sep"
+msgstr "9月{0}日"
+
+msgctxt "Words"
+msgid "{0} September"
+msgstr "9月{0}日"
+
+msgctxt "Words"
+msgid "{0} a day"
+msgstr "每天 {0}"
+
+msgctxt "Words"
+msgid "{0} a week"
+msgstr "每周 {0}"
+
+msgctxt "Words"
+msgid "{0} at {1} is in the past."
+msgstr "{0}（{1}）的时间已过。"
+
+msgctxt "Words"
+msgid "{0} at {1} km/h"
+msgstr "{0}，{1} 公里/小时"
+
+msgctxt "Words"
+msgid "{0} at {1} km/h for this session"
+msgstr "本次计时中，{0}的速度为 {1} 公里/小时"
+
+msgctxt "Words"
+msgid "{0} at {1} overlaps with {2} at {3}."
+msgstr "{1} 的{0}与 {3} 的{2}冲突。"
+
+msgctxt "Words"
+msgid "{0} can control a treadmill. Add yours or walk without one."
+msgstr "{0}可以控制跑步机。你可以添加跑步机，也可以直接步行。"
+
+msgctxt "Words"
+msgid "{0} controls the treadmill during each step."
+msgstr "{0}会在每个阶段控制跑步机。"
+
+msgctxt "Words"
+msgid "{0} doesn't fit a whole number of rounds. The closest is {1}, {2}."
+msgstr "{0} 无法刚好排满整轮。最接近的设置是 {1}，{2}。"
+
+msgctxt "Words"
+msgid "{0} fits here"
+msgstr "这里可以安排{0}"
+
+msgctxt "Words"
+msgid "{0} focus"
+msgstr "专注 {0}"
+
+msgctxt "Words"
+msgid "{0} h"
+msgstr "{0} 小时"
+
+msgctxt "Words"
+msgid "{0} h {1} min"
+msgstr "{0} 小时 {1} 分钟"
+
+msgctxt "Words"
+msgid "{0} has its own scene. Change it in Routines."
+msgstr "{0}有自己的场景。请在“方案”中更改。"
+
+msgctxt "Words"
+msgid "{0} is at {1}."
+msgstr "{0}安排在 {1}。"
+
+msgctxt "Words"
+msgid "{0} is paused"
+msgstr "{0}已暂停"
+
+msgctxt "Words"
+msgid "{0} is paused, with {1}."
+msgstr "{0}已暂停：{1}。"
+
+msgctxt "Words"
+msgid "{0} is ready."
+msgstr "{0}已就绪。"
+
+msgctxt "Words"
+msgid "{0} is ready. Speed: {1} to {2} km/h"
+msgstr "{0}已就绪。速度范围：{1} 至 {2} 公里/小时"
+
+msgctxt "Words"
+msgid "{0} km"
+msgstr "{0} 公里"
+
+msgctxt "Words"
+msgid "{0} km/h"
+msgstr "{0} 公里/小时"
+
+msgctxt "Words"
+msgid "{0} left in {1}"
+msgstr "{1}剩余 {0}"
+
+msgctxt "Words"
+msgid "{0} left in {1}, round {2} of {3}"
+msgstr "{1}剩余 {0}，第 {2} 轮，共 {3} 轮"
+
+msgctxt "Words"
+msgid "{0} m"
+msgstr "{0} 米"
+
+msgctxt "Words"
+msgid "{0} min"
+msgstr "{0} 分钟"
+
+msgctxt "Words"
+msgid "{0} min left"
+msgstr "剩余 {0} 分钟"
+
+msgctxt "Words"
+msgid "{0} min. Did you finish it?"
+msgstr "{0} 分钟。完成了吗？"
+
+msgctxt "Words"
+msgid "{0} moved from {1} to {2}."
+msgstr "{0}从 {1} 改到了 {2}。"
+
+msgctxt "Words"
+msgid "{0} now has {1}"
+msgstr "{0}现已调整为 {1}"
+
+msgctxt "Words"
+msgid "{0} of focus"
+msgstr "专注 {0}"
+
+msgctxt "Words"
+msgid "{0} of study"
+msgstr "学习 {0}"
+
+msgctxt "Words"
+msgid "{0} of training"
+msgstr "训练 {0}"
+
+msgctxt "Words"
+msgid "{0} of work"
+msgstr "工作 {0}"
+
+msgctxt "Words"
+msgid "{0} of {1} min"
+msgstr "{0}/{1} 分钟"
+
+msgctxt "Words"
+msgid "{0} of {1} min. Did you finish it?"
+msgstr "{0}/{1} 分钟。完成了吗？"
+
+msgctxt "Words"
+msgid "{0} on the treadmill"
+msgstr "在跑步机上步行 {0}"
+
+msgctxt "Words"
+msgid "{0} s"
+msgstr "{0} 秒"
+
+msgctxt "Words"
+msgid "{0} spent"
+msgstr "已用 {0}"
+
+msgctxt "Words"
+msgid "{0} stopped after {1}"
+msgstr "{0}在 {1} 后停止"
+
+msgctxt "Words"
+msgid "{0} stopped after {1} of focus"
+msgstr "{0}在专注 {1} 后停止"
+
+msgctxt "Words"
+msgid "{0} this week"
+msgstr "本周 {0}"
+
+msgctxt "Words"
+msgid "{0} to {1}"
+msgstr "{0} 至 {1}"
+
+msgctxt "Words"
+msgid "{0} to {1} km/h"
+msgstr "{0} 至 {1} 公里/小时"
+
+msgctxt "Words"
+msgid "{0} today"
+msgstr "今天 {0}"
+
+msgctxt "Words"
+msgid "{0} until {1}"
+msgstr "{0}，至 {1}"
+
+msgctxt "Words"
+msgid "{0} was interrupted"
+msgstr "{0}被中断"
+
+msgctxt "Words"
+msgid "{0}, {1}"
+msgstr "{0}，{1}"
+
+msgctxt "Words"
+msgid "{0}, {1} km/h"
+msgstr "{0}，{1} 公里/小时"
+
+msgctxt "Words"
+msgid "{0}. Not added: {1}. Exported files don't include pictures and sounds."
+msgstr "{0}。未添加：{1}。导出的文件不包含图片和声音文件。"
+
+msgctxt "Words"
+msgid "{0}: {1} of focus."
+msgstr "{0}：专注 {1}。"
+
+msgctxt "Words"
+msgid "{0}h"
+msgstr "{0}小时"
+
+msgctxt "Words"
+msgid "{0}m"
+msgstr "{0}分"
+
+msgctxt "Words"
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "{n} 个日历"
+
+msgctxt "Words"
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} 天"
+
+msgctxt "Words"
+msgid "{n} goal"
+msgid_plural "{n} goals"
+msgstr[0] "{n} 个目标"
+
+msgctxt "Words"
+msgid "{n} meeting"
+msgid_plural "{n} meetings"
+msgstr[0] "{n} 场会议"
+
+msgctxt "Words"
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} 分钟"
+
+msgctxt "Words"
+msgid "{n} planned routine"
+msgid_plural "{n} planned routines"
+msgstr[0] "{n} 个已安排的方案"
+
+msgctxt "Words"
+msgid "{n} round"
+msgid_plural "{n} rounds"
+msgstr[0] "{n} 轮"
+
+msgctxt "Words"
+msgid "{n} routine"
+msgid_plural "{n} routines"
+msgstr[0] "{n} 个方案"
+
+msgctxt "Words"
+msgid "{n} scene"
+msgid_plural "{n} scenes"
+msgstr[0] "{n} 个场景"
+
+msgctxt "Words"
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} 秒"
+
+msgctxt "Words"
+msgid "{n} session"
+msgid_plural "{n} sessions"
+msgstr[0] "{n} 次计时"
+
+msgctxt "Words"
+msgid "{n} sound"
+msgid_plural "{n} sounds"
+msgstr[0] "{n} 个声音"
+
+msgctxt "Words"
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} 个任务"
+
+msgctxt "Words"
+msgid "{n} treadmill"
+msgid_plural "{n} treadmills"
+msgstr[0] "{n} 台跑步机"
+
+msgctxt "Words"
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} 周"
+
+msgctxt "Words"
+msgid "{n} {0} session"
+msgid_plural "{n} {0} sessions"
+msgstr[0] "{n} 次{0}计时"

@@ -1,0 +1,8 @@
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Midmari checks how loud other apps are, so your scene goes quiet while they play. It never records or saves their sound.</string>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>Midmari starts and stops your treadmill and sets its speed during your sessions.</string>
+  <key>NSCalendarsFullAccessUsageDescription</key>
+  <string>Midmari shows your meetings in My day and plans your routines around them. It adds your planned routines to your calendar only if you turn that on.</string>
+  <key>NSCalendarsUsageDescription</key>
+  <string>Midmari shows your meetings in My day and plans your routines around them. It adds your planned routines to your calendar only if you turn that on.</string>

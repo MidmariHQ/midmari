@@ -1,0 +1,5 @@
+/* Why the system asks. It asks in its own language, and not in the one of the app. */
+NSBluetoothAlwaysUsageDescription = "يتحكم Midmari في جهاز المشي أثناء جلساتك: يشغّله ويضبط سرعته ويوقفه.";
+NSCalendarsFullAccessUsageDescription = "يعرض Midmari اجتماعاتك في «يومي» ويجدول برامجك بما يناسب مواعيدها. ولا يضيف برامجك المجدولة إلى تقويمك إلا إذا فعّلت ذلك.";
+NSCalendarsUsageDescription = "يعرض Midmari اجتماعاتك في «يومي» ويجدول برامجك بما يناسب مواعيدها. ولا يضيف برامجك المجدولة إلى تقويمك إلا إذا فعّلت ذلك.";
+NSAudioCaptureUsageDescription = "يتحقق Midmari من مستوى صوت التطبيقات الأخرى ليكتم صوت المشهد عندما يصدر منها صوت. ولا يسجّل صوتها ولا يحفظه أبدًا.";

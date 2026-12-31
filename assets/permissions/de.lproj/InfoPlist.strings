@@ -1,0 +1,5 @@
+/* Why the system asks. It asks in its own language, and not in the one of the app. */
+NSBluetoothAlwaysUsageDescription = "Midmari startet und stoppt dein Laufband während der Sitzung und regelt das Tempo.";
+NSCalendarsFullAccessUsageDescription = "Midmari zeigt deine Termine unter „Mein Tag“ und berücksichtigt sie bei der Planung deiner Routinen. Geplante Routinen trägt die App nur in deinen Kalender ein, wenn du das einschaltest.";
+NSCalendarsUsageDescription = "Midmari zeigt deine Termine unter „Mein Tag“ und berücksichtigt sie bei der Planung deiner Routinen. Geplante Routinen trägt die App nur in deinen Kalender ein, wenn du das einschaltest.";
+NSAudioCaptureUsageDescription = "Midmari prüft, wie laut andere Apps sind, damit deine Szene stumm bleibt, solange diese Audio wiedergeben. Der Ton anderer Apps wird nie aufgenommen oder gespeichert.";

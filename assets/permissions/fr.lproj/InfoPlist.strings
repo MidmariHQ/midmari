@@ -1,0 +1,5 @@
+/* Why the system asks. It asks in its own language, and not in the one of the app. */
+NSBluetoothAlwaysUsageDescription = "Midmari démarre et arrête votre tapis de course et règle sa vitesse pendant la séance.";
+NSCalendarsFullAccessUsageDescription = "Midmari affiche vos réunions dans « Ma journée » et en tient compte pour planifier vos routines. Vos routines planifiées ne sont ajoutées à votre calendrier que si vous activez cette option.";
+NSCalendarsUsageDescription = "Midmari affiche vos réunions dans « Ma journée » et en tient compte pour planifier vos routines. Vos routines planifiées ne sont ajoutées à votre calendrier que si vous activez cette option.";
+NSAudioCaptureUsageDescription = "Midmari vérifie le niveau sonore des autres apps pour couper le son de la scène lorsqu’elles diffusent du son. Leur son n’est jamais enregistré ni conservé.";

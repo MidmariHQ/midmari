@@ -1,0 +1,3773 @@
+msgid ""
+msgstr ""
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "AboutPage"
+msgid "About"
+msgstr "Hakkında"
+
+msgctxt "AboutPage"
+msgid "Midmari means “my track” in Arabic. It times your work, study, and training sessions and helps you plan your day around them."
+msgstr "Midmari Arapçada “pistim” demektir. İş, ders ve antrenman oturumlarınızın süresini tutar ve gününüzü bu oturumlara göre planlamanıza yardımcı olur."
+
+msgctxt "AboutPage"
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgctxt "AboutPage"
+msgid "Version {}"
+msgstr "Sürüm {}"
+
+msgctxt "AboutRow"
+msgid "About Midmari {}"
+msgstr "Midmari {} hakkında"
+
+msgctxt "AboutRow"
+msgid "What Midmari does"
+msgstr "Midmari ne işe yarar?"
+
+msgctxt "AppField"
+msgid "Copy"
+msgstr "Kopyala"
+
+msgctxt "AppField"
+msgid "Cut"
+msgstr "Kes"
+
+msgctxt "AppField"
+msgid "Paste"
+msgstr "Yapıştır"
+
+msgctxt "AppField"
+msgid "Redo"
+msgstr "Yinele"
+
+msgctxt "AppField"
+msgid "Select all"
+msgstr "Tümünü seç"
+
+msgctxt "AppField"
+msgid "Undo"
+msgstr "Geri al"
+
+msgctxt "DayScreen"
+msgid "Add to my day"
+msgstr "Günüme ekle"
+
+msgctxt "DayScreen"
+msgid "My day"
+msgstr "Günüm"
+
+msgctxt "DayScreen"
+msgid "Plan"
+msgstr "Planla"
+
+msgctxt "DayScreen"
+msgid "Plan my day"
+msgstr "Günümü planla"
+
+msgctxt "DayScreen"
+msgid "Tasks"
+msgstr "Görevler"
+
+msgctxt "DayScreen"
+msgid "Timeline"
+msgstr "Zaman çizelgesi"
+
+msgctxt "Editor"
+msgid "10 seconds before the first step"
+msgstr "İlk adımdan 10 saniye önce"
+
+msgctxt "Editor"
+msgid "15 minutes"
+msgstr "15 dakika"
+
+msgctxt "Editor"
+msgid "Add step"
+msgstr "Adım ekle"
+
+msgctxt "Editor"
+msgid "Category"
+msgstr "Kategori"
+
+msgctxt "Editor"
+msgid "Changes the number of rounds"
+msgstr "Tur sayısını değiştirir"
+
+msgctxt "Editor"
+msgid "Delete routine"
+msgstr "Rutini sil"
+
+msgctxt "Editor"
+msgid "Duplicate"
+msgstr "Çoğalt"
+
+msgctxt "Editor"
+msgid "Duration"
+msgstr "Süre"
+
+msgctxt "Editor"
+msgid "During the session"
+msgstr "Oturum sırasında"
+
+msgctxt "Editor"
+msgid "End with a long rest"
+msgstr "Uzun molayla bitir"
+
+msgctxt "Editor"
+msgid "Export"
+msgstr "Dışa aktar"
+
+msgctxt "Editor"
+msgid "Export routine"
+msgstr "Rutini dışa aktar"
+
+msgctxt "Editor"
+msgid "Get-ready countdown"
+msgstr "Hazırlık geri sayımı"
+
+msgctxt "Editor"
+msgid "Name"
+msgstr "Ad"
+
+msgctxt "Editor"
+msgid "Restore original"
+msgstr "Orijinali geri yükle"
+
+msgctxt "Editor"
+msgid "Rounds"
+msgstr "Tur sayısı"
+
+msgctxt "Editor"
+msgid "Routine name"
+msgstr "Rutin adı"
+
+msgctxt "Editor"
+msgid "Routines"
+msgstr "Rutinler"
+
+msgctxt "Editor"
+msgid "Save"
+msgstr "Kaydet"
+
+msgctxt "Editor"
+msgid "Save and start"
+msgstr "Kaydet ve başlat"
+
+msgctxt "Editor"
+msgid "Saved"
+msgstr "Kaydedildi"
+
+msgctxt "Editor"
+msgid "Background"
+msgstr "Arka plan"
+
+msgctxt "Editor"
+msgid "Picture and sound for the whole routine"
+msgstr "Rutinin tamamı için resim ve ses"
+
+msgctxt "Editor"
+msgid "Set a treadmill speed for each step"
+msgstr "Her adım için koşu bandının hızını ayarlayın"
+
+msgctxt "Editor"
+msgid "Set my Slack status"
+msgstr "Slack durumumu ayarla"
+
+msgctxt "Editor"
+msgid "Skip last rest"
+msgstr "Son molayı atla"
+
+msgctxt "Editor"
+msgid "Sound"
+msgstr "Ses"
+
+msgctxt "Editor"
+msgid "Start"
+msgstr "Başlat"
+
+msgctxt "Editor"
+msgid "Steps per round"
+msgstr "Her turdaki adımlar"
+
+msgctxt "Editor"
+msgid "Study"
+msgstr "Ders"
+
+msgctxt "Editor"
+msgid "Total time"
+msgstr "Toplam süre"
+
+msgctxt "Editor"
+msgid "Training"
+msgstr "Antrenman"
+
+msgctxt "Editor"
+msgid "Use the treadmill"
+msgstr "Koşu bandını kullan"
+
+msgctxt "Editor"
+msgid "Work"
+msgstr "İş"
+
+msgctxt "Editor"
+msgid "all routines"
+msgstr "tüm rutinler"
+
+msgctxt "Editor"
+msgid "rounds"
+msgstr "tur sayısı"
+
+msgctxt "Editor"
+msgid "total time"
+msgstr "toplam süre"
+
+msgctxt "Entry"
+msgid "Add"
+msgstr "Ekle"
+
+msgctxt "Entry"
+msgid "Add this"
+msgstr "Bunu ekle"
+
+msgctxt "Entry"
+msgid "Add to my day"
+msgstr "Günüme ekle"
+
+msgctxt "Entry"
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgctxt "Entry"
+msgid "Category"
+msgstr "Kategori"
+
+msgctxt "Entry"
+msgid "Delete"
+msgstr "Sil"
+
+msgctxt "Entry"
+msgid "Done"
+msgstr "Bitti"
+
+msgctxt "Entry"
+msgid "Due"
+msgstr "Son tarih"
+
+msgctxt "Entry"
+msgid "Estimated time (min)"
+msgstr "Tahmini süre (dk)"
+
+msgctxt "Entry"
+msgid "Link a routine to get suggestions for when to do this task"
+msgstr "Midmari’nin bu görev için uygun zamanlar önermesi için bir rutin seçin"
+
+msgctxt "Entry"
+msgid "Meeting"
+msgstr "Toplantı"
+
+msgctxt "Entry"
+msgid "Meeting name"
+msgstr "Toplantı adı"
+
+msgctxt "Entry"
+msgid "Minutes"
+msgstr "Dakika"
+
+msgctxt "Entry"
+msgid "My day"
+msgstr "Günüm"
+
+msgctxt "Entry"
+msgid "Planned routine"
+msgstr "Planlanan rutin"
+
+msgctxt "Entry"
+msgid "Remove"
+msgstr "Kaldır"
+
+msgctxt "Entry"
+msgid "Removes the routine for today only"
+msgstr "Yalnızca bugünkü rutini kaldırır"
+
+msgctxt "Entry"
+msgid "Repeat"
+msgstr "Tekrar"
+
+msgctxt "Entry"
+msgid "Rounds"
+msgstr "Tur sayısı"
+
+msgctxt "Entry"
+msgid "Routine"
+msgstr "Rutin"
+
+msgctxt "Entry"
+msgid "Start now"
+msgstr "Şimdi başlat"
+
+msgctxt "Entry"
+msgid "Starts"
+msgstr "Başlangıç"
+
+msgctxt "Entry"
+msgid "Study"
+msgstr "Ders"
+
+msgctxt "Entry"
+msgid "Task"
+msgstr "Görev"
+
+msgctxt "Entry"
+msgid "Task name"
+msgstr "Görev adı"
+
+msgctxt "Entry"
+msgid "Training"
+msgstr "Antrenman"
+
+msgctxt "Entry"
+msgid "Work"
+msgstr "İş"
+
+msgctxt "Entry"
+msgid "due date"
+msgstr "son tarih"
+
+msgctxt "Entry"
+msgid "estimated time in minutes"
+msgstr "dakika cinsinden tahmini süre"
+
+msgctxt "Entry"
+msgid "minutes"
+msgstr "dakika"
+
+msgctxt "Entry"
+msgid "rounds"
+msgstr "tur sayısı"
+
+msgctxt "Entry"
+msgid "start"
+msgstr "başlangıç"
+
+msgctxt "GoalForm"
+msgid "Add"
+msgstr "Ekle"
+
+msgctxt "GoalForm"
+msgid "All"
+msgstr "Tümü"
+
+msgctxt "GoalForm"
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgctxt "GoalForm"
+msgid "Days off on weekends don't break your streak"
+msgstr "Hafta sonu ara vermeniz serinizi bozmaz"
+
+msgctxt "GoalForm"
+msgid "Delete"
+msgstr "Sil"
+
+msgctxt "GoalForm"
+msgid "Done"
+msgstr "Bitti"
+
+msgctxt "GoalForm"
+msgid "Every day"
+msgstr "Her gün"
+
+msgctxt "GoalForm"
+msgid "Every week"
+msgstr "Her hafta"
+
+msgctxt "GoalForm"
+msgid "Focus time"
+msgstr "Odak süresi"
+
+msgctxt "GoalForm"
+msgid "Goal"
+msgstr "Hedef"
+
+msgctxt "GoalForm"
+msgid "Minutes"
+msgstr "Dakika"
+
+msgctxt "GoalForm"
+msgid "New goal"
+msgstr "Yeni hedef"
+
+msgctxt "GoalForm"
+msgid "Only on weekdays"
+msgstr "Yalnızca hafta içi"
+
+msgctxt "GoalForm"
+msgid "Sessions"
+msgstr "Oturumlar"
+
+msgctxt "GoalForm"
+msgid "Stats"
+msgstr "İstatistikler"
+
+msgctxt "GoalForm"
+msgid "Study"
+msgstr "Ders"
+
+msgctxt "GoalForm"
+msgid "Training"
+msgstr "Antrenman"
+
+msgctxt "GoalForm"
+msgid "Work"
+msgstr "İş"
+
+msgctxt "GoalForm"
+msgid "goal"
+msgstr "hedef"
+
+msgctxt "List"
+msgid "New routine"
+msgstr "Yeni rutin"
+
+msgctxt "List"
+msgid "Routines"
+msgstr "Rutinler"
+
+msgctxt "Lists"
+msgid "Add a past session"
+msgstr "Geçmiş oturum ekle"
+
+msgctxt "Lists"
+msgid "Add goal"
+msgstr "Hedef ekle"
+
+msgctxt "Lists"
+msgid "Export"
+msgstr "Dışa aktar"
+
+msgctxt "Lists"
+msgid "Export history"
+msgstr "Geçmişi dışa aktar"
+
+msgctxt "Lists"
+msgid "Goals"
+msgstr "Hedefler"
+
+msgctxt "Lists"
+msgid "History"
+msgstr "Geçmiş"
+
+msgctxt "Lists"
+msgid "No goals yet. Set a goal for focus time or number of sessions."
+msgstr "Henüz hedef yok. Odak süreniz veya oturum sayınız için bir hedef belirleyin."
+
+msgctxt "Lists"
+msgid "No sessions yet."
+msgstr "Henüz oturum yok."
+
+msgctxt "Lists"
+msgid "Show more"
+msgstr "Daha fazla göster"
+
+msgctxt "MillChooser"
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgctxt "MillChooser"
+msgid "Choose a treadmill"
+msgstr "Koşu bandı seçin"
+
+msgctxt "MillChooser"
+msgid "Use this treadmill"
+msgstr "Bu koşu bandını kullan"
+
+msgctxt "MillChooser"
+msgid "Walk without a treadmill"
+msgstr "Koşu bandı olmadan yürü"
+
+msgctxt "MillPage"
+msgid "Before you walk"
+msgstr "Yürümeden önce"
+
+msgctxt "MillPage"
+msgid "Clip the safety key to your clothing. Stand beside the belt until it starts moving. The treadmill's controls always take priority."
+msgstr "Güvenlik anahtarının klipsini giysinize tutturun. Bant hareket etmeye başlayana kadar bandın yanında durun. Koşu bandının kendi kontrolleri her zaman önceliklidir."
+
+msgctxt "MillPage"
+msgid "Connection"
+msgstr "Bağlantı"
+
+msgctxt "MillPage"
+msgid "Default"
+msgstr "Varsayılan"
+
+msgctxt "MillPage"
+msgid "Keep"
+msgstr "Vazgeç"
+
+msgctxt "MillPage"
+msgid "Keep treadmill"
+msgstr "Koşu bandı kalsın"
+
+msgctxt "MillPage"
+msgid "Maximum speed"
+msgstr "En yüksek hız"
+
+msgctxt "MillPage"
+msgid "Midmari never sets a higher speed, and stops the treadmill if it goes over this one"
+msgstr "Midmari daha yüksek bir hız ayarlamaz ve bu hız aşılırsa koşu bandını durdurur"
+
+msgctxt "MillPage"
+msgid "Midmari uses this treadmill unless you choose another one"
+msgstr "Başka bir koşu bandı seçmediğiniz sürece Midmari bu koşu bandını kullanır"
+
+msgctxt "MillPage"
+msgid "My treadmill"
+msgstr "Koşu bandım"
+
+msgctxt "MillPage"
+msgid "Name"
+msgstr "Ad"
+
+msgctxt "MillPage"
+msgid "Remove"
+msgstr "Kaldır"
+
+msgctxt "MillPage"
+msgid "Remove this treadmill"
+msgstr "Bu koşu bandını kaldır"
+
+msgctxt "MillPage"
+msgid "Remove this treadmill?"
+msgstr "Bu koşu bandı kaldırılsın mı?"
+
+msgctxt "MillPage"
+msgid "Remove treadmill"
+msgstr "Koşu bandını kaldır"
+
+msgctxt "MillPage"
+msgid "Set as default"
+msgstr "Varsayılan yap"
+
+msgctxt "MillPage"
+msgid "Set {} as default"
+msgstr "Varsayılan yap: {}"
+
+msgctxt "MillPage"
+msgid "Stays connected while the belt is moving"
+msgstr "Bant hareket ederken bağlı kalır"
+
+msgctxt "MillPage"
+msgid "Test"
+msgstr "Test et"
+
+msgctxt "MillPage"
+msgid "To use this treadmill, choose it when you start a session"
+msgstr "Bu koşu bandını kullanmak için oturumu başlatırken seçin"
+
+msgctxt "MillPage"
+msgid "Treadmills"
+msgstr "Koşu bantları"
+
+msgctxt "MillPage"
+msgid "Try again"
+msgstr "Yeniden dene"
+
+msgctxt "MillPage"
+msgid "Yes, remove treadmill"
+msgstr "Evet, koşu bandını kaldır"
+
+msgctxt "MillPage"
+msgid "You'll keep your session history. You can add this treadmill again later."
+msgstr "Oturum geçmişiniz silinmez. Bu koşu bandını daha sonra yeniden ekleyebilirsiniz."
+
+msgctxt "MillPage"
+msgid "{} km/h"
+msgstr "{} km/sa"
+
+msgctxt "MillSearch"
+msgid "Add {}"
+msgstr "Ekle: {}"
+
+msgctxt "MillSearch"
+msgid "Nearby treadmills"
+msgstr "Yakınlardaki koşu bantları"
+
+msgctxt "MillSearch"
+msgid "Search again"
+msgstr "Yeniden ara"
+
+msgctxt "MillSearch"
+msgid "Searching for treadmills"
+msgstr "Koşu bantları aranıyor"
+
+msgctxt "MillsPage"
+msgid "Midmari works with treadmills that support the Bluetooth Fitness Machine Service (FTMS)."
+msgstr "Midmari, Bluetooth Fitness Machine Service (FTMS) protokolünü destekleyen koşu bantlarıyla çalışır."
+
+msgctxt "MillsPage"
+msgid "My treadmills"
+msgstr "Koşu bantlarım"
+
+msgctxt "MillsPage"
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgctxt "MillsPage"
+msgid "Treadmills"
+msgstr "Koşu bantları"
+
+msgctxt "NavBar"
+msgid "My day"
+msgstr "Günüm"
+
+msgctxt "NavBar"
+msgid "Routines"
+msgstr "Rutinler"
+
+msgctxt "NavBar"
+msgid "Stats"
+msgstr "İstatistikler"
+
+msgctxt "NavBar"
+msgid "Timer"
+msgstr "Zamanlayıcı"
+
+msgctxt "Nothing"
+msgid "Add a past session"
+msgstr "Geçmiş oturum ekle"
+
+msgctxt "Nothing"
+msgid "Couldn't load your history. The timer still works."
+msgstr "Geçmişiniz yüklenemedi. Zamanlayıcı yine de çalışıyor."
+
+msgctxt "Nothing"
+msgid "Nothing here yet. Finish a session to see your focus time."
+msgstr "Henüz veri yok. Odak sürenizi görmek için bir oturumu tamamlayın."
+
+msgctxt "NoticeCard"
+msgid "Connecting"
+msgstr "Bağlanıyor"
+
+msgctxt "NoticeCard"
+msgid "Not yet"
+msgstr "Henüz değil"
+
+msgctxt "NoticeCard"
+msgid "OK"
+msgstr "Tamam"
+
+msgctxt "Numbers"
+msgid "By category"
+msgstr "Kategoriye göre"
+
+msgctxt "Numbers"
+msgid "Earlier"
+msgstr "Daha önce"
+
+msgctxt "Numbers"
+msgid "Focus time today"
+msgstr "Bugünkü odak süresi"
+
+msgctxt "Numbers"
+msgid "Later"
+msgstr "Daha sonra"
+
+msgctxt "Numbers"
+msgid "Next"
+msgstr "Sıradaki"
+
+msgctxt "Numbers"
+msgid "Planned"
+msgstr "Planlanan"
+
+msgctxt "PastForm"
+msgid "Add"
+msgstr "Ekle"
+
+msgctxt "PastForm"
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgctxt "PastForm"
+msgid "Date"
+msgstr "Tarih"
+
+msgctxt "PastForm"
+msgid "Minutes"
+msgstr "Dakika"
+
+msgctxt "PastForm"
+msgid "Past session"
+msgstr "Geçmiş oturum"
+
+msgctxt "PastForm"
+msgid "Routine"
+msgstr "Rutin"
+
+msgctxt "PastForm"
+msgid "Starts"
+msgstr "Başlangıç"
+
+msgctxt "PastForm"
+msgid "Stats"
+msgstr "İstatistikler"
+
+msgctxt "PastForm"
+msgid "date"
+msgstr "tarih"
+
+msgctxt "PastForm"
+msgid "minutes"
+msgstr "dakika"
+
+msgctxt "PastForm"
+msgid "start"
+msgstr "başlangıç"
+
+msgctxt "Proposal"
+msgid "Not now"
+msgstr "Şimdi değil"
+
+msgctxt "Proposal"
+msgid "Use this plan"
+msgstr "Bu planı kullan"
+
+msgctxt "Range"
+msgid "30 days"
+msgstr "30 gün"
+
+msgctxt "Range"
+msgid "7 days"
+msgstr "7 gün"
+
+msgctxt "Row"
+msgid "Add: {}"
+msgstr "Ekle: {}"
+
+msgctxt "Row"
+msgid "Dismiss: {}"
+msgstr "Kapat: {}"
+
+msgctxt "Row"
+msgid "Start {}"
+msgstr "Başlat: {}"
+
+msgctxt "Row"
+msgid "Start {} now"
+msgstr "Şimdi başlat: {}"
+
+msgctxt "Row"
+msgid "Suggest"
+msgstr "Öner"
+
+msgctxt "Row"
+msgid "Suggest a routine for {}"
+msgstr "{} için bir rutin öner"
+
+msgctxt "Row"
+msgid "Suggest another routine for {}"
+msgstr "{} için başka bir rutin öner"
+
+msgctxt "ScenePage"
+msgid "Animation"
+msgstr "Animasyon"
+
+msgctxt "ScenePage"
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgctxt "ScenePage"
+msgid "Choose"
+msgstr "Seç"
+
+msgctxt "ScenePage"
+msgid "Choose a light mode picture"
+msgstr "Açık tema için resim seç"
+
+msgctxt "ScenePage"
+msgid "Choose a picture"
+msgstr "Resim seç"
+
+msgctxt "ScenePage"
+msgid "Choose a sound for this scene"
+msgstr "Bu sahne için ses seç"
+
+msgctxt "ScenePage"
+msgid "Custom"
+msgstr "Özel"
+
+msgctxt "ScenePage"
+msgid "Delete"
+msgstr "Sil"
+
+msgctxt "ScenePage"
+msgid "Delete scene"
+msgstr "Sahneyi sil"
+
+msgctxt "ScenePage"
+msgid "Delete this scene?"
+msgstr "Bu sahne silinsin mi?"
+
+msgctxt "ScenePage"
+msgid "Its original picture, animation, and sound will be restored"
+msgstr "Sahnenin orijinal resmi, animasyonu ve sesi geri yüklenir"
+
+msgctxt "ScenePage"
+msgid "JPG or PNG. Midmari keeps its own copy."
+msgstr "JPG veya PNG. Midmari resmin bir kopyasını saklar."
+
+msgctxt "ScenePage"
+msgid "Keep"
+msgstr "Vazgeç"
+
+msgctxt "ScenePage"
+msgid "Keep scene"
+msgstr "Sahne kalsın"
+
+msgctxt "ScenePage"
+msgid "Light mode picture"
+msgstr "Açık tema resmi"
+
+msgctxt "ScenePage"
+msgid "Loading picture"
+msgstr "Resim yükleniyor"
+
+msgctxt "ScenePage"
+msgid "Loading sound"
+msgstr "Ses yükleniyor"
+
+msgctxt "ScenePage"
+msgid "My scene"
+msgstr "Sahnem"
+
+msgctxt "ScenePage"
+msgid "Name"
+msgstr "Ad"
+
+msgctxt "ScenePage"
+msgid "Picture"
+msgstr "Resim"
+
+msgctxt "ScenePage"
+msgid "Play scene sound"
+msgstr "Sahnenin sesini çal"
+
+msgctxt "ScenePage"
+msgid "Plays during a session"
+msgstr "Oturum sırasında çalar"
+
+msgctxt "ScenePage"
+msgid "Plays on repeat"
+msgstr "Sürekli tekrarlanır"
+
+msgctxt "ScenePage"
+msgid "Preview"
+msgstr "Dinle"
+
+msgctxt "ScenePage"
+msgid "Remove"
+msgstr "Kaldır"
+
+msgctxt "ScenePage"
+msgid "Remove light mode picture"
+msgstr "Açık tema resmini kaldır"
+
+msgctxt "ScenePage"
+msgid "Restore"
+msgstr "Geri yükle"
+
+msgctxt "ScenePage"
+msgid "Restore original"
+msgstr "Orijinali geri yükle"
+
+msgctxt "ScenePage"
+msgid "Restore scene"
+msgstr "Sahneyi geri yükle"
+
+msgctxt "ScenePage"
+msgid "Restore the original?"
+msgstr "Orijinal geri yüklensin mi?"
+
+msgctxt "ScenePage"
+msgid "Routines that use this scene will have no scene"
+msgstr "Bu sahneyi kullanan rutinlerden sahne kaldırılır"
+
+msgctxt "ScenePage"
+msgid "Same as dark mode"
+msgstr "Koyu temayla aynı"
+
+msgctxt "ScenePage"
+msgid "Scenes"
+msgstr "Sahneler"
+
+msgctxt "ScenePage"
+msgid "Sound"
+msgstr "Ses"
+
+msgctxt "ScenePage"
+msgid "Stop scene sound"
+msgstr "Sahnenin sesini durdur"
+
+msgctxt "ScenePage"
+msgid "Volume"
+msgstr "Ses düzeyi"
+
+msgctxt "ScenePage"
+msgid "Yes, delete scene"
+msgstr "Evet, sahneyi sil"
+
+msgctxt "ScenePage"
+msgid "Yes, restore scene"
+msgstr "Evet, sahneyi geri yükle"
+
+msgctxt "ScenePage"
+msgid "Your picture"
+msgstr "Kendi resminiz"
+
+msgctxt "ScenePage"
+msgid "Your sound"
+msgstr "Seçtiğiniz ses"
+
+msgctxt "SceneStrip"
+msgid "More scenes"
+msgstr "Diğer sahneler"
+
+msgctxt "SceneStrip"
+msgid "New scene"
+msgstr "Yeni sahne"
+
+msgctxt "SceneStrip"
+msgid "Previous scenes"
+msgstr "Önceki sahneler"
+
+msgctxt "ScenesPage"
+msgid "A scene is a picture, an animation, and a sound. Choose each one separately."
+msgstr "Her sahne bir resim, bir animasyon ve bir sesten oluşur. Her birini ayrı ayrı seçin."
+
+msgctxt "ScenesPage"
+msgid "New scene"
+msgstr "Yeni sahne"
+
+msgctxt "ScenesPage"
+msgid "Scenes"
+msgstr "Sahneler"
+
+msgctxt "ScenesPage"
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgctxt "SessionForm"
+msgid "Delete"
+msgstr "Sil"
+
+msgctxt "SessionForm"
+msgid "Done"
+msgstr "Bitti"
+
+msgctxt "SessionForm"
+msgid "How did it go?"
+msgstr "Nasıl geçti?"
+
+msgctxt "SessionForm"
+msgid "Note"
+msgstr "Not"
+
+msgctxt "SessionForm"
+msgid "Start again"
+msgstr "Yeniden başlat"
+
+msgctxt "SessionForm"
+msgid "Stats"
+msgstr "İstatistikler"
+
+msgctxt "SettingsPanel"
+msgid "Control, Option, and Command"
+msgstr "Control, Option ve Command"
+
+msgctxt "SettingsPanel"
+msgid "Focusing"
+msgstr "Odaklanıyorum"
+
+msgctxt "SettingsScreen"
+msgid "10 min"
+msgstr "10 dk"
+
+msgctxt "SettingsScreen"
+msgid "15 min"
+msgstr "15 dk"
+
+msgctxt "SettingsScreen"
+msgid "5 min"
+msgstr "5 dk"
+
+msgctxt "SettingsScreen"
+msgid "About"
+msgstr "Hakkında"
+
+msgctxt "SettingsScreen"
+msgid "Add"
+msgstr "Ekle"
+
+msgctxt "SettingsScreen"
+msgid "Add calendar link"
+msgstr "Takvim bağlantısı ekle"
+
+msgctxt "SettingsScreen"
+msgid "Add routines to a calendar"
+msgstr "Rutinleri takvime ekle"
+
+msgctxt "SettingsScreen"
+msgid "Add sound"
+msgstr "Ses ekle"
+
+msgctxt "SettingsScreen"
+msgid "Add treadmill"
+msgstr "Koşu bandı ekle"
+
+msgctxt "SettingsScreen"
+msgid "Adds only what isn't on this device yet"
+msgstr "Yalnızca bu cihazda henüz bulunmayan verileri ekler"
+
+msgctxt "SettingsScreen"
+msgid "Alert sound"
+msgstr "Uyarı sesi"
+
+msgctxt "SettingsScreen"
+msgid "Alerts"
+msgstr "Uyarılar"
+
+msgctxt "SettingsScreen"
+msgid "Alerts that use this sound will play the bell. Scenes that use it will be silent."
+msgstr "Bu sesi kullanan uyarılarda zil çalar. Bu sesi kullanan sahneler sessize alınır."
+
+msgctxt "SettingsScreen"
+msgid "All scenes"
+msgstr "Tüm sahneler"
+
+msgctxt "SettingsScreen"
+msgid "All treadmills"
+msgstr "Tüm koşu bantları"
+
+msgctxt "SettingsScreen"
+msgid "All your data in one file, in Downloads. Pictures and sounds aren't included."
+msgstr "Tüm verileriniz İndirilenler klasörüne tek dosya olarak kaydedilir. Resimler ve sesler dahil edilmez."
+
+msgctxt "SettingsScreen"
+msgid "All your data in one file, in the Files app under Midmari. Pictures and sounds aren't included."
+msgstr "Tüm verileriniz Dosyalar uygulamasındaki Midmari klasörüne tek dosya olarak kaydedilir. Resimler ve sesler dahil edilmez."
+
+msgctxt "SettingsScreen"
+msgid "Allow"
+msgstr "İzin ver"
+
+msgctxt "SettingsScreen"
+msgid "Allow calendar access"
+msgstr "Takvim erişimine izin ver"
+
+msgctxt "SettingsScreen"
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgctxt "SettingsScreen"
+msgid "Authorize Midmari in your browser"
+msgstr "Tarayıcınızda Midmari’ye izin verin"
+
+msgctxt "SettingsScreen"
+msgid "Buffer around meetings"
+msgstr "Toplantı öncesi ve sonrası boşluk"
+
+msgctxt "SettingsScreen"
+msgid "Calendar app"
+msgstr "Takvim uygulaması"
+
+msgctxt "SettingsScreen"
+msgid "Calendar link"
+msgstr "Takvim bağlantısı"
+
+msgctxt "SettingsScreen"
+msgid "Calendars"
+msgstr "Takvimler"
+
+msgctxt "SettingsScreen"
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgctxt "SettingsScreen"
+msgid "Cancel Slack connection"
+msgstr "Slack’e bağlanmaktan vazgeç"
+
+msgctxt "SettingsScreen"
+msgid "Change the shortcut {}"
+msgstr "{} kısayolunu değiştir"
+
+msgctxt "SettingsScreen"
+msgid "Choose"
+msgstr "Seç"
+
+msgctxt "SettingsScreen"
+msgid "Choose a sound"
+msgstr "Ses seç"
+
+msgctxt "SettingsScreen"
+msgid "Connect"
+msgstr "Bağlan"
+
+msgctxt "SettingsScreen"
+msgid "Connect Slack"
+msgstr "Slack’e bağlan"
+
+msgctxt "SettingsScreen"
+msgid "Connect calendar"
+msgstr "Takvimi bağla"
+
+msgctxt "SettingsScreen"
+msgid "Connected"
+msgstr "Bağlı"
+
+msgctxt "SettingsScreen"
+msgid "Continue without calendar access"
+msgstr "Takvim erişimi olmadan devam et"
+
+msgctxt "SettingsScreen"
+msgid "Dark"
+msgstr "Koyu"
+
+msgctxt "SettingsScreen"
+msgid "Data"
+msgstr "Veriler"
+
+msgctxt "SettingsScreen"
+msgid "Delete"
+msgstr "Sil"
+
+msgctxt "SettingsScreen"
+msgid "Delete everything"
+msgstr "Her şeyi sil"
+
+msgctxt "SettingsScreen"
+msgid "Delete everything?"
+msgstr "Her şey silinsin mi?"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect Slack"
+msgstr "Slack bağlantısını kes"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect calendar"
+msgstr "Takvim bağlantısını kes"
+
+msgctxt "SettingsScreen"
+msgid "During focus steps"
+msgstr "Odak adımlarında"
+
+msgctxt "SettingsScreen"
+msgid "Export"
+msgstr "Dışa aktar"
+
+msgctxt "SettingsScreen"
+msgid "Finish"
+msgstr "Bitiş"
+
+msgctxt "SettingsScreen"
+msgid "Focus"
+msgstr "Odak"
+
+msgctxt "SettingsScreen"
+msgid "Focusing"
+msgstr "Odaklanıyorum"
+
+msgctxt "SettingsScreen"
+msgid "For alerts and scenes: MP3, WAV, FLAC, OGG, or M4A. Midmari keeps its own copy."
+msgstr "Uyarılar ve sahneler için MP3, WAV, FLAC, OGG veya M4A kullanabilirsiniz. Midmari ses dosyasının bir kopyasını saklar."
+
+msgctxt "SettingsScreen"
+msgid "For presets and new routines"
+msgstr "Hazır ve yeni rutinler için"
+
+msgctxt "SettingsScreen"
+msgid "General"
+msgstr "Genel"
+
+msgctxt "SettingsScreen"
+msgid "Hold two of these keys: {}. Then press another key"
+msgstr "{} tuşlarından ikisini basılı tutup başka bir tuşa basın"
+
+msgctxt "SettingsScreen"
+msgid "Import"
+msgstr "İçe aktar"
+
+msgctxt "SettingsScreen"
+msgid "Keep"
+msgstr "Vazgeç"
+
+msgctxt "SettingsScreen"
+msgid "Keep current shortcut"
+msgstr "Mevcut kısayol kalsın"
+
+msgctxt "SettingsScreen"
+msgid "Keep everything"
+msgstr "Her şey kalsın"
+
+msgctxt "SettingsScreen"
+msgid "Keep the screen awake"
+msgstr "Ekranı açık tut"
+
+msgctxt "SettingsScreen"
+msgid "Keep {}"
+msgstr "{} kalsın"
+
+msgctxt "SettingsScreen"
+msgid "Language"
+msgstr "Dil"
+
+msgctxt "SettingsScreen"
+msgid "Light"
+msgstr "Açık"
+
+msgctxt "SettingsScreen"
+msgid "Loading calendar"
+msgstr "Takvim yükleniyor"
+
+msgctxt "SettingsScreen"
+msgid "Loading sound"
+msgstr "Ses yükleniyor"
+
+msgctxt "SettingsScreen"
+msgid "Mute when other apps play"
+msgstr "Diğer uygulamalar ses çalarken sessize al"
+
+msgctxt "SettingsScreen"
+msgid "Mutes scenes while another app plays audio"
+msgstr "Başka bir uygulama ses çalarken sahnelerin sesini kapatır"
+
+msgctxt "SettingsScreen"
+msgid "None"
+msgstr "Yok"
+
+msgctxt "SettingsScreen"
+msgid "Not available on this system"
+msgstr "Bu sistemde kullanılamıyor"
+
+msgctxt "SettingsScreen"
+msgid "Not available on this system. Add Midmari to your startup apps manually."
+msgstr "Bu sistemde kullanılamıyor. Midmari’yi başlangıç uygulamalarına elle ekleyin."
+
+msgctxt "SettingsScreen"
+msgid "Notifications"
+msgstr "Bildirimler"
+
+msgctxt "SettingsScreen"
+msgid "Open System Settings"
+msgstr "Sistem Ayarları’nı aç"
+
+msgctxt "SettingsScreen"
+msgid "Open at login"
+msgstr "Girişte aç"
+
+msgctxt "SettingsScreen"
+msgid "Paste"
+msgstr "Yapıştır"
+
+msgctxt "SettingsScreen"
+msgid "Paste a calendar link"
+msgstr "Bir takvim bağlantısı yapıştırın"
+
+msgctxt "SettingsScreen"
+msgid "Paste a calendar link (ICS). It's kept in your system's secure storage."
+msgstr "Bir takvim bağlantısı (ICS) yapıştırın. Bağlantı, sisteminizin güvenli depolama alanında saklanır."
+
+msgctxt "SettingsScreen"
+msgid "Pause Slack notifications"
+msgstr "Slack bildirimlerini duraklat"
+
+msgctxt "SettingsScreen"
+msgid "Play {}"
+msgstr "Çal: {}"
+
+msgctxt "SettingsScreen"
+msgid "Preview"
+msgstr "Dinle"
+
+msgctxt "SettingsScreen"
+msgid "Preview {}"
+msgstr "Dinle: {}"
+
+msgctxt "SettingsScreen"
+msgid "Rain and other background sounds"
+msgstr "Yağmur ve diğer arka plan sesleri"
+
+msgctxt "SettingsScreen"
+msgid "Reconnect Slack"
+msgstr "Slack’e yeniden bağlan"
+
+msgctxt "SettingsScreen"
+msgid "Reduce motion"
+msgstr "Hareketi azalt"
+
+msgctxt "SettingsScreen"
+msgid "Reload {}"
+msgstr "Yenile: {}"
+
+msgctxt "SettingsScreen"
+msgid "Remove"
+msgstr "Kaldır"
+
+msgctxt "SettingsScreen"
+msgid "Remove shortcut"
+msgstr "Kısayolu kaldır"
+
+msgctxt "SettingsScreen"
+msgid "Remove the calendar {}"
+msgstr "{} takvimini kaldır"
+
+msgctxt "SettingsScreen"
+msgid "Remove {}"
+msgstr "Kaldır: {}"
+
+msgctxt "SettingsScreen"
+msgid "Remove {}?"
+msgstr "{} kaldırılsın mı?"
+
+msgctxt "SettingsScreen"
+msgid "Rest"
+msgstr "Mola"
+
+msgctxt "SettingsScreen"
+msgid "Save battery"
+msgstr "Pil tasarrufu"
+
+msgctxt "SettingsScreen"
+msgid "Scene"
+msgstr "Sahne"
+
+msgctxt "SettingsScreen"
+msgid "Scene sound"
+msgstr "Sahne sesi"
+
+msgctxt "SettingsScreen"
+msgid "Scene volume"
+msgstr "Sahne ses düzeyi"
+
+msgctxt "SettingsScreen"
+msgid "Scenes"
+msgstr "Sahneler"
+
+msgctxt "SettingsScreen"
+msgid "Set"
+msgstr "Ayarla"
+
+msgctxt "SettingsScreen"
+msgid "Set a shortcut"
+msgstr "Kısayol ayarla"
+
+msgctxt "SettingsScreen"
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgctxt "SettingsScreen"
+msgid "Short fades instead of animations"
+msgstr "Animasyon yerine kısa geçişler"
+
+msgctxt "SettingsScreen"
+msgid "Shortcut"
+msgstr "Kısayol"
+
+msgctxt "SettingsScreen"
+msgid "Shows that you're focusing and pauses Slack notifications"
+msgstr "Odaklandığınızı gösterir ve Slack bildirimlerini duraklatır"
+
+msgctxt "SettingsScreen"
+msgid "Slack"
+msgstr "Slack"
+
+msgctxt "SettingsScreen"
+msgid "Slack isn't available in this version of Midmari"
+msgstr "Slack, Midmari’nin bu sürümünde kullanılamıyor"
+
+msgctxt "SettingsScreen"
+msgid "Sound"
+msgstr "Ses"
+
+msgctxt "SettingsScreen"
+msgid "Start and pause from any app"
+msgstr "Herhangi bir uygulamadayken başlatın ve duraklatın"
+
+msgctxt "SettingsScreen"
+msgid "Status during focus"
+msgstr "Odaklanırken gösterilen durum"
+
+msgctxt "SettingsScreen"
+msgid "System"
+msgstr "Sistem"
+
+msgctxt "SettingsScreen"
+msgid "System permission"
+msgstr "Sistem izni"
+
+msgctxt "SettingsScreen"
+msgid "The end time is added after your text"
+msgstr "Ardından bitiş saati gösterilir"
+
+msgctxt "SettingsScreen"
+msgid "Theme"
+msgstr "Tema"
+
+msgctxt "SettingsScreen"
+msgid "Treadmills"
+msgstr "Koşu bantları"
+
+msgctxt "SettingsScreen"
+msgid "Try again"
+msgstr "Yeniden dene"
+
+msgctxt "SettingsScreen"
+msgid "Turn on Midmari in your system's login items"
+msgstr "Sisteminizin giriş öğelerinde Midmari’yi etkinleştirin"
+
+msgctxt "SettingsScreen"
+msgid "Turn this on for each routine separately."
+msgstr "Bu ayarı her rutin için ayrı ayrı açın."
+
+msgctxt "SettingsScreen"
+msgid "Turned on in your system settings"
+msgstr "Sistem ayarlarınızda açık"
+
+msgctxt "SettingsScreen"
+msgid "Turns off scene animations on battery power"
+msgstr "Pil gücündeyken sahne animasyonlarını kapatır"
+
+msgctxt "SettingsScreen"
+msgid "Use Midmari without Slack"
+msgstr "Midmari’yi Slack olmadan kullan"
+
+msgctxt "SettingsScreen"
+msgid "View all treadmills or add one"
+msgstr "Tüm koşu bantlarını gör veya yenisini ekle"
+
+msgctxt "SettingsScreen"
+msgid "View and edit all scenes"
+msgstr "Tüm sahneleri gör ve düzenle"
+
+msgctxt "SettingsScreen"
+msgid "Volume"
+msgstr "Ses düzeyi"
+
+msgctxt "SettingsScreen"
+msgid "Waiting for your permission"
+msgstr "İzniniz bekleniyor"
+
+msgctxt "SettingsScreen"
+msgid "While Midmari is on screen"
+msgstr "Midmari ekranda görünürken"
+
+msgctxt "SettingsScreen"
+msgid "While the window is open or a session is running"
+msgstr "Pencere açıkken veya bir oturum sürerken"
+
+msgctxt "SettingsScreen"
+msgid "Workday ends"
+msgstr "Mesai bitişi"
+
+msgctxt "SettingsScreen"
+msgid "Workday starts"
+msgstr "Mesai başlangıcı"
+
+msgctxt "SettingsScreen"
+msgid "Yes, delete everything"
+msgstr "Evet, her şeyi sil"
+
+msgctxt "SettingsScreen"
+msgid "Yes, remove {}"
+msgstr "Evet, kaldır: {}"
+
+msgctxt "SettingsScreen"
+msgid "Your day"
+msgstr "Gününüz"
+
+msgctxt "SettingsScreen"
+msgid "Your sounds"
+msgstr "Sesleriniz"
+
+msgctxt "SettingsScreen"
+msgid "Your system doesn't support shortcuts for all apps. The mini window has the same controls."
+msgstr "Sisteminiz tüm uygulamalarda çalışan kısayolları desteklemiyor. Aynı kontroller mini pencerede de var."
+
+msgctxt "SettingsScreen"
+msgid "Your system doesn't tell Midmari when other apps play audio"
+msgstr "Sisteminiz diğer uygulamaların ne zaman ses çaldığını Midmari’ye bildirmiyor"
+
+msgctxt "SettingsScreen"
+msgid "end of workday"
+msgstr "mesai bitişi"
+
+msgctxt "SettingsScreen"
+msgid "start of workday"
+msgstr "mesai başlangıcı"
+
+msgctxt "SettingsScreen"
+msgid "{}. This can't be undone."
+msgstr "{}. Bu işlem geri alınamaz."
+
+msgctxt "Sounds"
+msgid "Bell"
+msgstr "Zil"
+
+msgctxt "Sounds"
+msgid "Soft chime"
+msgstr "Hafif çan sesi"
+
+msgctxt "Sounds"
+msgid "Whistle"
+msgstr "Düdük"
+
+msgctxt "StatsScreen"
+msgid "Loading your history"
+msgstr "Geçmişiniz yükleniyor"
+
+msgctxt "StepCard"
+msgid "Delete {}"
+msgstr "Sil: {}"
+
+msgctxt "StepCard"
+msgid "Faster, {}"
+msgstr "Daha hızlı, {}"
+
+msgctxt "StepCard"
+msgid "Focus"
+msgstr "Odak"
+
+msgctxt "StepCard"
+msgid "Move {} down"
+msgstr "Aşağı taşı: {}"
+
+msgctxt "StepCard"
+msgid "Move {} up"
+msgstr "Yukarı taşı: {}"
+
+msgctxt "StepCard"
+msgid "Rest"
+msgstr "Mola"
+
+msgctxt "StepCard"
+msgid "Scene"
+msgstr "Sahne"
+
+msgctxt "StepCard"
+msgid "Slower, {}"
+msgstr "Daha yavaş, {}"
+
+msgctxt "StepCard"
+msgid "Speed"
+msgstr "Hız"
+
+msgctxt "StepCard"
+msgid "Start this step manually"
+msgstr "Bu adımı elle başlat"
+
+msgctxt "StepCard"
+msgid "Step {} name"
+msgstr "{}. adımın adı"
+
+msgctxt "StepCard"
+msgid "Use the treadmill for this step"
+msgstr "Bu adımda koşu bandını kullan"
+
+msgctxt "StepCard"
+msgid "time for {}"
+msgstr "{} süresi"
+
+msgctxt "StepCard"
+msgid "{} km/h"
+msgstr "{} km/sa"
+
+msgctxt "Stepper"
+msgid "Less, {}"
+msgstr "Daha az, {}"
+
+msgctxt "Stepper"
+msgid "More, {}"
+msgstr "Daha fazla, {}"
+
+msgctxt "Summary"
+msgid "How did it go?"
+msgstr "Nasıl geçti?"
+
+msgctxt "Summary"
+msgid "Note"
+msgstr "Not"
+
+msgctxt "Summary"
+msgid "{} is done"
+msgstr "{} bitti"
+
+msgctxt "TaskCard"
+msgid "Start {}"
+msgstr "Başlat: {}"
+
+msgctxt "TaskCard"
+msgid "{} is done"
+msgstr "{} bitti"
+
+msgctxt "Tasks"
+msgid "Add task"
+msgstr "Görev ekle"
+
+msgctxt "Tasks"
+msgid "Delete completed tasks"
+msgstr "Tamamlanan görevleri sil"
+
+msgctxt "Tasks"
+msgid "New task"
+msgstr "Yeni görev"
+
+msgctxt "Tasks"
+msgid "No tasks yet. Link a task to a routine, and Midmari suggests when to do it."
+msgstr "Henüz görev yok. Bir görevi bir rutinle ilişkilendirdiğinizde Midmari bu görev için uygun zamanlar önerir."
+
+msgctxt "Tasks"
+msgid "Tasks"
+msgstr "Görevler"
+
+msgctxt "TimerWindow"
+msgid "1 minute"
+msgstr "1 dakika"
+
+msgctxt "TimerWindow"
+msgid "About Midmari"
+msgstr "Midmari Hakkında"
+
+msgctxt "TimerWindow"
+msgid "Add 1 minute"
+msgstr "1 dakika ekle"
+
+msgctxt "TimerWindow"
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgctxt "TimerWindow"
+msgid "Back"
+msgstr "Geri"
+
+msgctxt "TimerWindow"
+msgid "Done"
+msgstr "Bitti"
+
+msgctxt "TimerWindow"
+msgid "Faster, {}"
+msgstr "Daha hızlı, {}"
+
+msgctxt "TimerWindow"
+msgid "Full screen"
+msgstr "Tam ekran"
+
+msgctxt "TimerWindow"
+msgid "Hide Midmari"
+msgstr "Midmari’yi Gizle"
+
+msgctxt "TimerWindow"
+msgid "Hide others"
+msgstr "Diğerlerini Gizle"
+
+msgctxt "TimerWindow"
+msgid "Hide today"
+msgstr "Bugünü gizle"
+
+msgctxt "TimerWindow"
+msgid "Hold to unlock"
+msgstr "Kilidi açmak için basılı tutun"
+
+msgctxt "TimerWindow"
+msgid "Keep the screen awake"
+msgstr "Ekranı açık tut"
+
+msgctxt "TimerWindow"
+msgid "Landscape, compact"
+msgstr "Yatay, kompakt"
+
+msgctxt "TimerWindow"
+msgid "Landscape, large"
+msgstr "Yatay, büyük"
+
+msgctxt "TimerWindow"
+msgid "Light mode"
+msgstr "Açık tema"
+
+msgctxt "TimerWindow"
+msgid "Lock screen"
+msgstr "Ekranı kilitle"
+
+msgctxt "TimerWindow"
+msgid "Mini window"
+msgstr "Mini pencere"
+
+msgctxt "TimerWindow"
+msgid "Portrait, small"
+msgstr "Dikey, küçük"
+
+msgctxt "TimerWindow"
+msgid "Portrait, tall"
+msgstr "Dikey, uzun"
+
+msgctxt "TimerWindow"
+msgid "Previous step"
+msgstr "Önceki adım"
+
+msgctxt "TimerWindow"
+msgid "Quit Midmari"
+msgstr "Midmari’den Çık"
+
+msgctxt "TimerWindow"
+msgid "Reduce motion"
+msgstr "Hareketi azalt"
+
+msgctxt "TimerWindow"
+msgid "Rest 5 min"
+msgstr "5 dk mola"
+
+msgctxt "TimerWindow"
+msgid "Routine"
+msgstr "Rutin"
+
+msgctxt "TimerWindow"
+msgid "Scene"
+msgstr "Sahne"
+
+msgctxt "TimerWindow"
+msgid "Services"
+msgstr "Servisler"
+
+msgctxt "TimerWindow"
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgctxt "TimerWindow"
+msgid "Show all"
+msgstr "Tümünü Göster"
+
+msgctxt "TimerWindow"
+msgid "Show today"
+msgstr "Bugünü göster"
+
+msgctxt "TimerWindow"
+msgid "Size"
+msgstr "Boyut"
+
+msgctxt "TimerWindow"
+msgid "Skip"
+msgstr "Atla"
+
+msgctxt "TimerWindow"
+msgid "Skip step"
+msgstr "Adımı atla"
+
+msgctxt "TimerWindow"
+msgid "Slower, {}"
+msgstr "Daha yavaş, {}"
+
+msgctxt "TimerWindow"
+msgid "Stop"
+msgstr "Durdur"
+
+msgctxt "TimerWindow"
+msgid "Switch to dark mode"
+msgstr "Koyu temaya geç"
+
+msgctxt "TimerWindow"
+msgid "Switch to light mode"
+msgstr "Açık temaya geç"
+
+msgctxt "TimerWindow"
+msgid "Today"
+msgstr "Bugün"
+
+msgctxt "Title"
+msgid "Stats"
+msgstr "İstatistikler"
+
+msgctxt "TitleBar"
+msgid "Back to {}"
+msgstr "Geri dön: {}"
+
+msgctxt "Tray"
+msgid "Add 1 minute"
+msgstr "1 dakika ekle"
+
+msgctxt "Tray"
+msgid "Keep the screen awake"
+msgstr "Ekranı açık tut"
+
+msgctxt "Tray"
+msgid "Mini window"
+msgstr "Mini pencere"
+
+msgctxt "Tray"
+msgid "Open Midmari"
+msgstr "Midmari’yi aç"
+
+msgctxt "Tray"
+msgid "Quit"
+msgstr "Çık"
+
+msgctxt "Tray"
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgctxt "Tray"
+msgid "Skip step"
+msgstr "Adımı atla"
+
+msgctxt "Tray"
+msgid "Start {}"
+msgstr "Başlat: {}"
+
+msgctxt "Tray"
+msgid "Stop"
+msgstr "Durdur"
+
+msgctxt "WelcomeScreen"
+msgid "Choose your first routine"
+msgstr "İlk rutininizi seçin"
+
+msgctxt "WelcomeScreen"
+msgid "Explore first"
+msgstr "Önce göz at"
+
+msgctxt "WelcomeScreen"
+msgid "Start"
+msgstr "Başlat"
+
+msgctxt "WelcomeScreen"
+msgid "Start {}"
+msgstr "Başlat: {}"
+
+msgctxt "WelcomeScreen"
+msgid "Study"
+msgstr "Ders"
+
+msgctxt "WelcomeScreen"
+msgid "Training"
+msgstr "Antrenman"
+
+msgctxt "WelcomeScreen"
+msgid "Welcome"
+msgstr "Hoş geldiniz"
+
+msgctxt "WelcomeScreen"
+msgid "Work"
+msgstr "İş"
+
+msgctxt "WelcomeScreen"
+msgid "You can change it later or create your own."
+msgstr "Daha sonra değiştirebilir veya kendi rutininizi oluşturabilirsiniz."
+
+msgctxt "Words"
+msgid "1 of {0}"
+msgstr "1/{0}"
+
+msgctxt "Words"
+msgid "< 1 min"
+msgstr "< 1 dk"
+
+msgctxt "Words"
+msgid "Access wasn't granted in your browser"
+msgstr "Tarayıcınızda erişim izni verilmedi"
+
+msgctxt "Words"
+msgid "Add note"
+msgstr "Not ekle"
+
+msgctxt "Words"
+msgid "Added manually"
+msgstr "Elle eklendi"
+
+msgctxt "Words"
+msgid "Added to your history"
+msgstr "Geçmişe eklendi"
+
+msgctxt "Words"
+msgid "Added {0}"
+msgstr "{0} eklendi"
+
+msgctxt "Words"
+msgid "Added {0} at {1}"
+msgstr "{0} eklendi. Saat: {1}"
+
+msgctxt "Words"
+msgid "Allow it in your system settings."
+msgstr "Sistem ayarlarınızdan izin verin."
+
+msgctxt "Words"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "Words"
+msgid "Another app is blocking Slack sign-in"
+msgstr "Başka bir uygulama Slack’te oturum açmanızı engelliyor"
+
+msgctxt "Words"
+msgid "Another app is using it. Close your treadmill's app on your phone."
+msgstr "Koşu bandını başka bir uygulama kullanıyor. Telefonunuzdaki koşu bandı uygulamasını kapatın."
+
+msgctxt "Words"
+msgid "Another app is using the treadmill"
+msgstr "Koşu bandını başka bir uygulama kullanıyor"
+
+msgctxt "Words"
+msgid "Another app uses this shortcut. Choose another one."
+msgstr "Bu kısayolu başka bir uygulama kullanıyor. Başka bir kısayol seçin."
+
+msgctxt "Words"
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgctxt "Words"
+msgid "Autumn forest"
+msgstr "Sonbahar ormanı"
+
+msgctxt "Words"
+msgid "Bell"
+msgstr "Zil"
+
+msgctxt "Words"
+msgid "Blocked in your system settings"
+msgstr "Sistem ayarlarınızda engellenmiş"
+
+msgctxt "Words"
+msgid "Bluetooth is off"
+msgstr "Bluetooth kapalı"
+
+msgctxt "Words"
+msgid "Bluetooth is off. Press Stop on the treadmill"
+msgstr "Bluetooth kapalı. Koşu bandındaki Durdur düğmesine basın"
+
+msgctxt "Words"
+msgid "Bluetooth isn't working"
+msgstr "Bluetooth çalışmıyor"
+
+msgctxt "Words"
+msgid "Bluetooth isn't working. Try again."
+msgstr "Bluetooth çalışmıyor. Yeniden deneyin."
+
+msgctxt "Words"
+msgid "Browser sign-in timed out"
+msgstr "Tarayıcıda oturum açma süresi doldu"
+
+msgctxt "Words"
+msgid "Bubbles and fish"
+msgstr "Baloncuklar ve balıklar"
+
+msgctxt "Words"
+msgid "Category"
+msgstr "Kategori"
+
+msgctxt "Words"
+msgid "Change to {0}"
+msgstr "Şununla değiştir: {0}"
+
+msgctxt "Words"
+msgid "Changed"
+msgstr "Değiştirildi"
+
+msgctxt "Words"
+msgid "Choose 1 to 99 rounds."
+msgstr "Tur sayısını 1 ile 99 arasında seçin."
+
+msgctxt "Words"
+msgid "Choose a picture"
+msgstr "Resim seç"
+
+msgctxt "Words"
+msgid "Choose a sound"
+msgstr "Ses seç"
+
+msgctxt "Words"
+msgid "Choose an exported file"
+msgstr "Dışa aktarılan bir dosya seç"
+
+msgctxt "Words"
+msgid "Close your treadmill's app on your phone, then try again."
+msgstr "Telefonunuzdaki koşu bandı uygulamasını kapatıp yeniden deneyin."
+
+msgctxt "Words"
+msgid "Connect"
+msgstr "Bağlan"
+
+msgctxt "Words"
+msgid "Connect Slack in Settings first"
+msgstr "Önce Ayarlar’dan Slack’e bağlanın"
+
+msgctxt "Words"
+msgid "Connect your calendar to see your meetings here and plan around them."
+msgstr "Toplantılarınızı burada görmek ve gününüzü buna göre planlamak için takviminizi bağlayın."
+
+msgctxt "Words"
+msgid "Connected"
+msgstr "Bağlı"
+
+msgctxt "Words"
+msgid "Connected to Slack"
+msgstr "Slack’e bağlanıldı"
+
+msgctxt "Words"
+msgid "Connected. Start when you're ready."
+msgstr "Bağlandı. Hazır olduğunuzda başlayın."
+
+msgctxt "Words"
+msgid "Connecting"
+msgstr "Bağlanıyor"
+
+msgctxt "Words"
+msgid "Connecting takes a few seconds if your treadmill is on."
+msgstr "Koşu bandınız açıksa bağlantı birkaç saniye sürer."
+
+msgctxt "Words"
+msgid "Connecting to {0}"
+msgstr "Bağlanıyor: {0}"
+
+msgctxt "Words"
+msgid "Connection lost"
+msgstr "Bağlantı koptu"
+
+msgctxt "Words"
+msgid "Connects when a session starts"
+msgstr "Oturum başlayınca bağlanır"
+
+msgctxt "Words"
+msgid "Continue"
+msgstr "Devam"
+
+msgctxt "Words"
+msgid "Continue without it"
+msgstr "Onsuz devam et"
+
+msgctxt "Words"
+msgid "Control, Alt, and Super"
+msgstr "Control, Alt ve Super"
+
+msgctxt "Words"
+msgid "Control, Alt, and Windows"
+msgstr "Control, Alt ve Windows"
+
+msgctxt "Words"
+msgid "Control, Option, and Command"
+msgstr "Control, Option ve Command"
+
+msgctxt "Words"
+msgid "Couldn't find a folder to save the file in"
+msgstr "Dosyanın kaydedileceği klasör bulunamadı"
+
+msgctxt "Words"
+msgid "Couldn't import the picture"
+msgstr "Resim içe aktarılamadı"
+
+msgctxt "Words"
+msgid "Couldn't import the sound"
+msgstr "Ses içe aktarılamadı"
+
+msgctxt "Words"
+msgid "Couldn't load the calendar from {0}."
+msgstr "Takvim şu adresten yüklenemedi: {0}."
+
+msgctxt "Words"
+msgid "Couldn't load your history. The timer still works."
+msgstr "Geçmişiniz yüklenemedi. Zamanlayıcı yine de çalışıyor."
+
+msgctxt "Words"
+msgid "Couldn't reach the calendar"
+msgstr "Takvime ulaşılamadı"
+
+msgctxt "Words"
+msgid "Couldn't retrieve the saved calendar link"
+msgstr "Kayıtlı takvim bağlantısı alınamadı"
+
+msgctxt "Words"
+msgid "Couldn't save the file"
+msgstr "Dosya kaydedilemedi"
+
+msgctxt "Words"
+msgid "Couldn't save the last change"
+msgstr "Son değişiklik kaydedilemedi"
+
+msgctxt "Words"
+msgid "Couldn't save your sign-in securely"
+msgstr "Oturum açma bilgileriniz güvenli bir şekilde kaydedilemedi"
+
+msgctxt "Words"
+msgid "Couldn't securely save the calendar link"
+msgstr "Takvim bağlantısı güvenli bir şekilde kaydedilemedi"
+
+msgctxt "Words"
+msgid "Couldn't set the treadmill speed"
+msgstr "Koşu bandının hızı ayarlanamadı"
+
+msgctxt "Words"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgctxt "Words"
+msgid "Custom"
+msgstr "Özel"
+
+msgctxt "Words"
+msgid "Custom routines"
+msgstr "Özel rutinler"
+
+msgctxt "Words"
+msgid "Date"
+msgstr "Tarih"
+
+msgctxt "Words"
+msgid "Default, connected"
+msgstr "Varsayılan, bağlı"
+
+msgctxt "Words"
+msgid "Default, connecting"
+msgstr "Varsayılan, bağlanıyor"
+
+msgctxt "Words"
+msgid "Default, nearby"
+msgstr "Varsayılan, yakınlarda"
+
+msgctxt "Words"
+msgid "Default, not connected"
+msgstr "Varsayılan, bağlı değil"
+
+msgctxt "Words"
+msgid "Default. {0}"
+msgstr "Varsayılan. {0}"
+
+msgctxt "Words"
+msgid "Deleted {0}"
+msgstr "{0} silindi"
+
+msgctxt "Words"
+msgid "Deleted {0} from your history"
+msgstr "{0} geçmişinizden silindi"
+
+msgctxt "Words"
+msgid "Deleted {n} task"
+msgid_plural "Deleted {n} tasks"
+msgstr[0] "{n} görev silindi"
+msgstr[1] "{n} görev silindi"
+
+msgctxt "Words"
+msgid "Desert stars"
+msgstr "Çöl yıldızları"
+
+msgctxt "Words"
+msgid "Distance (m)"
+msgstr "Mesafe (m)"
+
+msgctxt "Words"
+msgid "Doesn't repeat"
+msgstr "Tekrarlanmaz"
+
+msgctxt "Words"
+msgid "Down"
+msgstr "Aşağı"
+
+msgctxt "Words"
+msgid "Drifting sand"
+msgstr "Savrulan kum"
+
+msgctxt "Words"
+msgid "Due today"
+msgstr "Son tarih: bugün"
+
+msgctxt "Words"
+msgid "Due tomorrow"
+msgstr "Son tarih: yarın"
+
+msgctxt "Words"
+msgid "Due {0}"
+msgstr "Son tarih: {0}"
+
+msgctxt "Words"
+msgid "Ends {0}"
+msgstr "Bitiş: {0}"
+
+msgctxt "Words"
+msgid "Enter minutes and seconds, such as 2:00. A step can be 5 seconds to 180 minutes long."
+msgstr "Süreyi dakika:saniye biçiminde girin. Örnek: 2:00. Adım süresi 5 saniye ile 180 dakika arasında olmalıdır."
+
+msgctxt "Words"
+msgid "Evening hills"
+msgstr "Tepelerde akşam"
+
+msgctxt "Words"
+msgid "Every Friday"
+msgstr "Her cuma"
+
+msgctxt "Words"
+msgid "Every Monday"
+msgstr "Her pazartesi"
+
+msgctxt "Words"
+msgid "Every Saturday"
+msgstr "Her cumartesi"
+
+msgctxt "Words"
+msgid "Every Sunday"
+msgstr "Her pazar"
+
+msgctxt "Words"
+msgid "Every Thursday"
+msgstr "Her perşembe"
+
+msgctxt "Words"
+msgid "Every Tuesday"
+msgstr "Her salı"
+
+msgctxt "Words"
+msgid "Every Wednesday"
+msgstr "Her çarşamba"
+
+msgctxt "Words"
+msgid "Every day"
+msgstr "Her gün"
+
+msgctxt "Words"
+msgid "Every weekday"
+msgstr "Hafta içi her gün"
+
+msgctxt "Words"
+msgid "Fast"
+msgstr "Hızlı"
+
+msgctxt "Words"
+msgid "Fireflies"
+msgstr "Ateş böcekleri"
+
+msgctxt "Words"
+msgid "Focus"
+msgstr "Odak"
+
+msgctxt "Words"
+msgid "Focus time (min)"
+msgstr "Odak süresi (dk)"
+
+msgctxt "Words"
+msgid "Focusing"
+msgstr "Odaklanıyorum"
+
+msgctxt "Words"
+msgid "For {0}"
+msgstr "{0} için"
+
+msgctxt "Words"
+msgid "Free time"
+msgstr "Boş zaman"
+
+msgctxt "Words"
+msgid "Fri"
+msgstr "Cum"
+
+msgctxt "Words"
+msgid "Friday"
+msgstr "Cuma"
+
+msgctxt "Words"
+msgid "Same as routine"
+msgstr "Rutinle aynı"
+
+msgctxt "Words"
+msgid "Get ready"
+msgstr "Hazırlanın"
+
+msgctxt "Words"
+msgid "Goal deleted"
+msgstr "Hedef silindi"
+
+msgctxt "Words"
+msgid "Goal reached, {0} this week"
+msgstr "Hedefe ulaşıldı, bu hafta {0}"
+
+msgctxt "Words"
+msgid "Goal reached, {0} today"
+msgstr "Hedefe ulaşıldı, bugün {0}"
+
+msgctxt "Words"
+msgid "Goal: {0} a day"
+msgstr "Hedef: günde {0}"
+
+msgctxt "Words"
+msgid "Goal: {0} on weekdays"
+msgstr "Hedef: hafta içi {0}"
+
+msgctxt "Words"
+msgid "Hold"
+msgstr "Tut"
+
+msgctxt "Words"
+msgid "Hold two of these keys: {0}"
+msgstr "{0} tuşlarından ikisini basılı tutun"
+
+msgctxt "Words"
+msgid "If you stop now, {0} will be saved."
+msgstr "Şimdi durdurursanız şu ana kadarki süreniz ({0}) kaydedilir."
+
+msgctxt "Words"
+msgid "Interval walk"
+msgstr "Aralıklı yürüyüş"
+
+msgctxt "Words"
+msgid "Keep it"
+msgstr "Böyle kalsın"
+
+msgctxt "Words"
+msgid "Lantern night"
+msgstr "Fener ışığında gece"
+
+msgctxt "Words"
+msgid "Lanterns"
+msgstr "Fenerler"
+
+msgctxt "Words"
+msgid "Lap {0}"
+msgstr "Pist turu {0}"
+
+msgctxt "Words"
+msgid "Last step"
+msgstr "Son adım"
+
+msgctxt "Words"
+msgid "Last {0} days"
+msgstr "Son {0} gün"
+
+msgctxt "Words"
+msgid "Lasts {0}."
+msgstr "Süre: {0}."
+
+msgctxt "Words"
+msgid "Leaves"
+msgstr "Yapraklar"
+
+msgctxt "Words"
+msgid "Left"
+msgstr "Sol"
+
+msgctxt "Words"
+msgid "Left leg"
+msgstr "Sol bacak"
+
+msgctxt "Words"
+msgid "Loading"
+msgstr "Yükleniyor"
+
+msgctxt "Words"
+msgid "Long rest"
+msgstr "Uzun mola"
+
+msgctxt "Words"
+msgid "Lunges"
+msgstr "Lunge"
+
+msgctxt "Words"
+msgid "Meeting"
+msgstr "Toplantı"
+
+msgctxt "Words"
+msgid "Meetings last updated at {0}."
+msgstr "Toplantıların son güncellenme saati: {0}."
+
+msgctxt "Words"
+msgid "Midmari can see your calendar and add your planned routines"
+msgstr "Midmari takviminizi görüntüleyebilir ve planladığınız rutinleri ekleyebilir"
+
+msgctxt "Words"
+msgid "Midmari can see your calendar but can't change it"
+msgstr "Midmari takviminizi görüntüleyebilir ancak değiştiremez"
+
+msgctxt "Words"
+msgid "Midmari can't access your calendar. You can still plan routines and add meetings manually."
+msgstr "Midmari takviminize erişemiyor. Yine de rutinleri planlayabilir ve toplantıları elle ekleyebilirsiniz."
+
+msgctxt "Words"
+msgid "Midmari can't use Bluetooth"
+msgstr "Midmari Bluetooth’u kullanamıyor"
+
+msgctxt "Words"
+msgid "Midmari closed during a walk. It will stop the treadmill when it reconnects."
+msgstr "Midmari bir yürüyüş sırasında kapandı. Yeniden bağlanınca koşu bandını durduracak."
+
+msgctxt "Words"
+msgid "Midmari couldn't keep running in the background, so the treadmill is stopping."
+msgstr "Midmari arka planda çalışmaya devam edemediği için koşu bandı durduruluyor."
+
+msgctxt "Words"
+msgid "Midmari files"
+msgstr "Midmari dosyaları"
+
+msgctxt "Words"
+msgid "Midmari keeps sending stop commands until the treadmill stops."
+msgstr "Midmari, koşu bandı durana kadar durdurma komutu göndermeye devam eder."
+
+msgctxt "Words"
+msgid "Midmari needs Bluetooth to find your treadmill"
+msgstr "Midmari koşu bandınızı bulmak için Bluetooth’a ihtiyaç duyar"
+
+msgctxt "Words"
+msgid "Midmari sent a stop command. Check the safety key, then try again."
+msgstr "Midmari durdurma komutu gönderdi. Güvenlik anahtarını kontrol edip yeniden deneyin."
+
+msgctxt "Words"
+msgid "Mon"
+msgstr "Pzt"
+
+msgctxt "Words"
+msgid "Monday"
+msgstr "Pazartesi"
+
+msgctxt "Words"
+msgid "Move it to {0}"
+msgstr "Taşı: {0}"
+
+msgctxt "Words"
+msgid "Moved {0} to {1}"
+msgstr "{0} için yeni saat: {1}"
+
+msgctxt "Words"
+msgid "My scene"
+msgstr "Sahnem"
+
+msgctxt "Words"
+msgid "My sound"
+msgstr "Özel sesim"
+
+msgctxt "Words"
+msgid "My {0}"
+msgstr "Kişisel {0}"
+
+msgctxt "Words"
+msgid "Nearby"
+msgstr "Yakınlarda"
+
+msgctxt "Words"
+msgid "New routine"
+msgstr "Yeni rutin"
+
+msgctxt "Words"
+msgid "Next: {0}, {1}"
+msgstr "Sıradaki: {0}, {1}"
+
+msgctxt "Words"
+msgid "Next: {0}, {1} at {2} km/h"
+msgstr "Sıradaki: {0}, {1}, {2} km/sa"
+
+msgctxt "Words"
+msgid "Night train"
+msgstr "Gece treni"
+
+msgctxt "Words"
+msgid "No date"
+msgstr "Tarih yok"
+
+msgctxt "Words"
+msgid "No new treadmills found nearby. Turn yours on and close any other apps using it."
+msgstr "Yakınlarda yeni bir koşu bandı bulunamadı. Koşu bandınızı açın ve bandı kullanan diğer uygulamaları kapatın."
+
+msgctxt "Words"
+msgid "No scene"
+msgstr "Sahne yok"
+
+msgctxt "Words"
+msgid "No streak yet"
+msgstr "Henüz seri yok"
+
+msgctxt "Words"
+msgid "None"
+msgstr "Yok"
+
+msgctxt "Words"
+msgid "Northern lights"
+msgstr "Kuzey ışıkları"
+
+msgctxt "Words"
+msgid "Not available on this system"
+msgstr "Bu sistemde kullanılamıyor"
+
+msgctxt "Words"
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+msgctxt "Words"
+msgid "Not found. Turn it on, stay close to it, and close Midmari on any other phone."
+msgstr "Bulunamadı. Koşu bandını açın, yakınında durun ve diğer telefonlarda Midmari’yi kapatın."
+
+msgctxt "Words"
+msgid "Not now"
+msgstr "Şimdi değil"
+
+msgctxt "Words"
+msgid "Not responding"
+msgstr "Yanıt vermiyor"
+
+msgctxt "Words"
+msgid "Not responding. Last updated at {0}."
+msgstr "Yanıt vermiyor. Son güncelleme: {0}."
+
+msgctxt "Words"
+msgid "Not responding. Sessions continue without it."
+msgstr "Yanıt vermiyor. Oturumlar bağlantı olmadan devam eder."
+
+msgctxt "Words"
+msgid "Note"
+msgstr "Not"
+
+msgctxt "Words"
+msgid "Nothing here."
+msgstr "Burada bir şey yok."
+
+msgctxt "Words"
+msgid "Nothing new in this file"
+msgstr "Bu dosyada yeni bir şey yok"
+
+msgctxt "Words"
+msgid "Nothing planned"
+msgstr "Planlanan bir şey yok"
+
+msgctxt "Words"
+msgid "OK"
+msgstr "Tamam"
+
+msgctxt "Words"
+msgid "Open"
+msgstr "Aç"
+
+msgctxt "Words"
+msgid "Open Midmari to keep receiving alerts."
+msgstr "Uyarı almaya devam etmek için Midmari’yi açın."
+
+msgctxt "Words"
+msgid "Open Midmari to see the step"
+msgstr "Adımı görmek için Midmari’yi açın"
+
+msgctxt "Words"
+msgid "Open System Settings"
+msgstr "Sistem Ayarları’nı aç"
+
+msgctxt "Words"
+msgid "Open settings"
+msgstr "Ayarları aç"
+
+msgctxt "Words"
+msgid "Open the timer"
+msgstr "Zamanlayıcıyı aç"
+
+msgctxt "Words"
+msgid "Original"
+msgstr "Orijinal"
+
+msgctxt "Words"
+msgid "Others see you as busy during today's planned routines"
+msgstr "Bugün için planlanan rutinler sırasında başkalarına meşgul görünürsünüz"
+
+msgctxt "Words"
+msgid "Overdue"
+msgstr "Gecikti"
+
+msgctxt "Words"
+msgid "Overlaps with {0}"
+msgstr "{0} ile çakışıyor"
+
+msgctxt "Words"
+msgid "Paste a calendar link starting with https:// or webcal://"
+msgstr "https:// veya webcal:// ile başlayan bir takvim bağlantısı yapıştırın"
+
+msgctxt "Words"
+msgid "Pause"
+msgstr "Duraklat"
+
+msgctxt "Words"
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+msgctxt "Words"
+msgid "Paused, {0} left"
+msgstr "Duraklatıldı, {0} kaldı"
+
+msgctxt "Words"
+msgid "Paused: {0}, {1}"
+msgstr "Duraklatıldı: {0}, {1}"
+
+msgctxt "Words"
+msgid "Paused: {0}."
+msgstr "Duraklatıldı: {0}."
+
+msgctxt "Words"
+msgid "Pauses the session"
+msgstr "Oturumu duraklatır"
+
+msgctxt "Words"
+msgid "Petals"
+msgstr "Taç yapraklar"
+
+msgctxt "Words"
+msgid "Pictures"
+msgstr "Resimler"
+
+msgctxt "Words"
+msgid "Planned in Midmari"
+msgstr "Midmari’de planlandı"
+
+msgctxt "Words"
+msgid "Planned routine"
+msgstr "Planlanan rutin"
+
+msgctxt "Words"
+msgid "Planned {n} routine"
+msgid_plural "Planned {n} routines"
+msgstr[0] "{n} rutin planlandı"
+msgstr[1] "{n} rutin planlandı"
+
+msgctxt "Words"
+msgid "Pomodoro"
+msgstr "Pomodoro"
+
+msgctxt "Words"
+msgid "Press Start to begin this step."
+msgstr "Bu adımı başlatmak için Başlat’a basın."
+
+msgctxt "Words"
+msgid "Press Start when you're standing beside the belt."
+msgstr "Bandın yanına geçince Başlat’a basın."
+
+msgctxt "Words"
+msgid "Press Stop on the treadmill"
+msgstr "Koşu bandındaki Durdur düğmesine basın"
+
+msgctxt "Words"
+msgid "Quiet beach"
+msgstr "Sakin sahil"
+
+msgctxt "Words"
+msgid "Rain"
+msgstr "Yağmur"
+
+msgctxt "Words"
+msgid "Rainy room"
+msgstr "Yağmur manzaralı oda"
+
+msgctxt "Words"
+msgid "Ramadan lanterns"
+msgstr "Ramazan fenerleri"
+
+msgctxt "Words"
+msgid "Ramadan night"
+msgstr "Ramazan gecesi"
+
+msgctxt "Words"
+msgid "Read"
+msgstr "Okuma"
+
+msgctxt "Words"
+msgid "Recall"
+msgstr "Hatırlama"
+
+msgctxt "Words"
+msgid "Reconnected"
+msgstr "Yeniden bağlandı"
+
+msgctxt "Words"
+msgid "Reconnected. Stay off the belt until it stops."
+msgstr "Yeniden bağlandı. Bant durana kadar üzerine çıkmayın."
+
+msgctxt "Words"
+msgid "Reconnecting"
+msgstr "Yeniden bağlanıyor"
+
+msgctxt "Words"
+msgid "Remove it"
+msgstr "Kaldır"
+
+msgctxt "Words"
+msgid "Removed {0}"
+msgstr "{0} kaldırıldı"
+
+msgctxt "Words"
+msgid "Removed {0} for today"
+msgstr "{0} bugün için kaldırıldı"
+
+msgctxt "Words"
+msgid "Rest"
+msgstr "Mola"
+
+msgctxt "Words"
+msgid "Restored {0}"
+msgstr "{0} geri yüklendi"
+
+msgctxt "Words"
+msgid "Resume"
+msgstr "Devam et"
+
+msgctxt "Words"
+msgid "Right"
+msgstr "Sağ"
+
+msgctxt "Words"
+msgid "Right leg"
+msgstr "Sağ bacak"
+
+msgctxt "Words"
+msgid "Round {0} of {1}"
+msgstr "Tur {0}/{1}"
+
+msgctxt "Words"
+msgid "Round {0} of {1}. {2}"
+msgstr "Tur {0}/{1}. {2}"
+
+msgctxt "Words"
+msgid "Routine"
+msgstr "Rutin"
+
+msgctxt "Words"
+msgid "Running until {0}"
+msgstr "Sürüyor, bitiş saati: {0}"
+
+msgctxt "Words"
+msgid "Sat"
+msgstr "Cmt"
+
+msgctxt "Words"
+msgid "Saturday"
+msgstr "Cumartesi"
+
+msgctxt "Words"
+msgid "Saved"
+msgstr "Kaydedildi"
+
+msgctxt "Words"
+msgid "Saved as {0}"
+msgstr "{0} olarak kaydedildi"
+
+msgctxt "Words"
+msgid "Saved {0}"
+msgstr "{0} kaydedildi"
+
+msgctxt "Words"
+msgid "Session finished"
+msgstr "Oturum bitti"
+
+msgctxt "Words"
+msgid "Session in progress"
+msgstr "Oturum sürüyor"
+
+msgctxt "Words"
+msgid "Session in progress, app open"
+msgstr "Oturum sürüyor, uygulama açık"
+
+msgctxt "Words"
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgctxt "Words"
+msgid "Shift"
+msgstr "Shift"
+
+msgctxt "Words"
+msgid "Show all {0} days"
+msgstr "{0} günün tümünü göster"
+
+msgctxt "Words"
+msgid "Shows every step change when Midmari is in the background"
+msgstr "Midmari arka plandayken her adım değişimini gösterir"
+
+msgctxt "Words"
+msgid "Shows that you're focusing"
+msgstr "Odaklandığınızı gösterir"
+
+msgctxt "Words"
+msgid "Shows that you're focusing and pauses Slack notifications"
+msgstr "Odaklandığınızı gösterir ve Slack bildirimlerini duraklatır"
+
+msgctxt "Words"
+msgid "Shows your meetings in My day and plans around them"
+msgstr "Toplantılarınızı Günüm bölümünde gösterir ve gününüzü buna göre planlar"
+
+msgctxt "Words"
+msgid "Skip"
+msgstr "Atla"
+
+msgctxt "Words"
+msgid "Slack denied access"
+msgstr "Slack erişim izni vermedi"
+
+msgctxt "Words"
+msgid "Slack isn't connected yet"
+msgstr "Slack henüz bağlı değil"
+
+msgctxt "Words"
+msgid "Slack isn't connected. You can close this page."
+msgstr "Slack bağlı değil. Bu sayfayı kapatabilirsiniz."
+
+msgctxt "Words"
+msgid "Slack isn't responding. The session continues."
+msgstr "Slack yanıt vermiyor. Oturum sürüyor."
+
+msgctxt "Words"
+msgid "Slack needs you to reconnect"
+msgstr "Slack yeniden bağlanmanızı istiyor"
+
+msgctxt "Words"
+msgid "Slow"
+msgstr "Yavaş"
+
+msgctxt "Words"
+msgid "Snow"
+msgstr "Kar"
+
+msgctxt "Words"
+msgid "Snow and petals"
+msgstr "Kar ve taç yapraklar"
+
+msgctxt "Words"
+msgid "Snowy blossoms"
+msgstr "Karlı çiçekler"
+
+msgctxt "Words"
+msgid "Soft chime"
+msgstr "Hafif çan sesi"
+
+msgctxt "Words"
+msgid "Sounds"
+msgstr "Sesler"
+
+msgctxt "Words"
+msgid "Space"
+msgstr "Boşluk"
+
+msgctxt "Words"
+msgid "Stars"
+msgstr "Yıldızlar"
+
+msgctxt "Words"
+msgid "Start"
+msgstr "Başlat"
+
+msgctxt "Words"
+msgid "Start again"
+msgstr "Yeniden başlat"
+
+msgctxt "Words"
+msgid "Start without a treadmill"
+msgstr "Koşu bandı olmadan başlat"
+
+msgctxt "Words"
+msgid "Start {0}"
+msgstr "Başlat: {0}"
+
+msgctxt "Words"
+msgid "Started at {0}"
+msgstr "Başlangıç: {0}"
+
+msgctxt "Words"
+msgid "Starts"
+msgstr "Başlangıç"
+
+msgctxt "Words"
+msgid "Starts in {0}, at {1}"
+msgstr "{0} sonra başlayacak. Başlangıç saati: {1}"
+
+msgctxt "Words"
+msgid "Starts with {0} for {1}"
+msgstr "İlk adım: {0}, süre: {1}"
+
+msgctxt "Words"
+msgid "Stay beside the belt. It starts when the app connects."
+msgstr "Bandın yanında durun. Uygulama bağlanınca bant hareket etmeye başlar."
+
+msgctxt "Words"
+msgid "Step changes"
+msgstr "Adım değişimleri"
+
+msgctxt "Words"
+msgid "Step changes without sound"
+msgstr "Sessiz adım değişimleri"
+
+msgctxt "Words"
+msgid "Step onto the belt within 10 seconds or press Pause."
+msgstr "10 saniye içinde banda çıkın veya Duraklat’a basın."
+
+msgctxt "Words"
+msgid "Stop"
+msgstr "Durdur"
+
+msgctxt "Words"
+msgid "Stopped after {0}"
+msgstr "{0} sonra durduruldu"
+
+msgctxt "Words"
+msgid "Stopped after {0} of focus"
+msgstr "{0} odak süresinin ardından durduruldu"
+
+msgctxt "Words"
+msgid "Stopped early"
+msgstr "Erken durduruldu"
+
+msgctxt "Words"
+msgid "Stopping the treadmill"
+msgstr "Koşu bandı durduruluyor"
+
+msgctxt "Words"
+msgid "Streak: {0}"
+msgstr "Seri: {0}"
+
+msgctxt "Words"
+msgid "Streak: {0}, best: {1}"
+msgstr "Seri: {0}, en iyi: {1}"
+
+msgctxt "Words"
+msgid "Stretching"
+msgstr "Esneme"
+
+msgctxt "Words"
+msgid "Study"
+msgstr "Ders"
+
+msgctxt "Words"
+msgid "Study and recall"
+msgstr "Ders çalışma ve hatırlama"
+
+msgctxt "Words"
+msgid "Study presets"
+msgstr "Hazır ders rutinleri"
+
+msgctxt "Words"
+msgid "Suggestion"
+msgstr "Öneri"
+
+msgctxt "Words"
+msgid "Sun"
+msgstr "Paz"
+
+msgctxt "Words"
+msgid "Sunday"
+msgstr "Pazar"
+
+msgctxt "Words"
+msgid "Super"
+msgstr "Super"
+
+msgctxt "Words"
+msgid "Switch"
+msgstr "Değiştir"
+
+msgctxt "Words"
+msgid "Tap + or enter the day of the month"
+msgstr "+ işaretine dokunun veya ayın kaçıncı günü olduğunu girin"
+
+msgctxt "Words"
+msgid "Task"
+msgstr "Görev"
+
+msgctxt "Words"
+msgid "The app stopped the treadmill."
+msgstr "Uygulama koşu bandını durdurdu."
+
+msgctxt "Words"
+msgid "The app stopped the treadmill. Resume when you're ready."
+msgstr "Uygulama koşu bandını durdurdu. Hazır olduğunuzda devam edin."
+
+msgctxt "Words"
+msgid "The belt isn't stopping. Press Stop on the treadmill"
+msgstr "Bant durmuyor. Koşu bandındaki Durdur düğmesine basın"
+
+msgctxt "Words"
+msgid "The belt may still be moving. Press Stop on the treadmill"
+msgstr "Bant hâlâ hareket ediyor olabilir. Koşu bandındaki Durdur düğmesine basın"
+
+msgctxt "Words"
+msgid "The session is paused, but the app can't stop the treadmill right now."
+msgstr "Oturum duraklatıldı, ancak uygulama şu anda koşu bandını durduramıyor."
+
+msgctxt "Words"
+msgid "The session is paused, but the app can't stop the treadmill until Bluetooth is on."
+msgstr "Oturum duraklatıldı, ancak Bluetooth açılana kadar uygulama koşu bandını durduramaz."
+
+msgctxt "Words"
+msgid "The treadmill"
+msgstr "Koşu bandı"
+
+msgctxt "Words"
+msgid "The treadmill couldn't switch to {0} km/h. It stays at {1} km/h until the next step."
+msgstr "Koşu bandının hızı {0} km/sa olarak ayarlanamadı. Sonraki adıma kadar {1} km/sa hızla çalışacak."
+
+msgctxt "Words"
+msgid "The treadmill didn't start"
+msgstr "Koşu bandı çalışmaya başlamadı"
+
+msgctxt "Words"
+msgid "The treadmill has stopped"
+msgstr "Koşu bandı durdu"
+
+msgctxt "Words"
+msgid "The treadmill is still moving. You can switch to another one when it stops."
+msgstr "Koşu bandı hâlâ hareket ediyor. Durunca başka bir koşu bandına geçebilirsiniz."
+
+msgctxt "Words"
+msgid "The treadmill starts, pauses, and stops with your session"
+msgstr "Koşu bandı oturumunuzla birlikte başlar, duraklar ve durur"
+
+msgctxt "Words"
+msgid "The treadmill went over your maximum speed"
+msgstr "Koşu bandı belirlediğiniz hız sınırını aştı"
+
+msgctxt "Words"
+msgid "The treadmill went over your maximum speed of {0} km/h. Midmari is stopping it."
+msgstr "Koşu bandı belirlediğiniz {0} km/sa hız sınırını aştı. Midmari koşu bandını durduruyor."
+
+msgctxt "Words"
+msgid "The treadmill won't start on its own. Press Start when you're ready to walk."
+msgstr "Koşu bandı kendiliğinden çalışmaz. Yürümeye hazır olduğunuzda Başlat’a basın."
+
+msgctxt "Words"
+msgid "This calendar doesn't accept new events. Choose another one."
+msgstr "Bu takvim yeni etkinlik kabul etmiyor. Başka bir takvim seçin."
+
+msgctxt "Words"
+msgid "This file can't be opened. Choose a file exported from Midmari."
+msgstr "Bu dosya açılamıyor. Midmari’den dışa aktarılan bir dosya seçin."
+
+msgctxt "Words"
+msgid "This isn't a valid calendar link"
+msgstr "Bu, geçerli bir takvim bağlantısı değil"
+
+msgctxt "Words"
+msgid "This key can't be used in a shortcut. Choose another one."
+msgstr "Bu tuş kısayolda kullanılamaz. Başka bir tuş seçin."
+
+msgctxt "Words"
+msgid "This overlaps with {0} at {1}."
+msgstr "{0} ({1}) ile çakışıyor."
+
+msgctxt "Words"
+msgid "This picture can't be opened. Use a JPG or PNG file."
+msgstr "Bu resim açılamıyor. JPG veya PNG dosyası kullanın."
+
+msgctxt "Words"
+msgid "This sound can't be played. Use an MP3, WAV, FLAC, OGG, or M4A file without copy protection."
+msgstr "Bu ses çalınamıyor. Kopya koruması olmayan bir MP3, WAV, FLAC, OGG veya M4A dosyası kullanın."
+
+msgctxt "Words"
+msgid "Thu"
+msgstr "Per"
+
+msgctxt "Words"
+msgid "Thursday"
+msgstr "Perşembe"
+
+msgctxt "Words"
+msgid "Today"
+msgstr "Bugün"
+
+msgctxt "Words"
+msgid "Total time (min)"
+msgstr "Toplam süre (dk)"
+
+msgctxt "Words"
+msgid "Train"
+msgstr "Antrenman"
+
+msgctxt "Words"
+msgid "Training"
+msgstr "Antrenman"
+
+msgctxt "Words"
+msgid "Training presets"
+msgstr "Hazır antrenman rutinleri"
+
+msgctxt "Words"
+msgid "Treadmill"
+msgstr "Koşu bandı"
+
+msgctxt "Words"
+msgid "Treadmill disconnected. Press Stop on the treadmill"
+msgstr "Koşu bandının bağlantısı kesildi. Koşu bandındaki Durdur düğmesine basın"
+
+msgctxt "Words"
+msgid "Treadmill not found"
+msgstr "Koşu bandı bulunamadı"
+
+msgctxt "Words"
+msgid "Treadmill starting"
+msgstr "Koşu bandı çalışmaya başlıyor"
+
+msgctxt "Words"
+msgid "Treadmill starting soon"
+msgstr "Koşu bandı birazdan çalışmaya başlayacak"
+
+msgctxt "Words"
+msgid "Try again"
+msgstr "Yeniden dene"
+
+msgctxt "Words"
+msgid "Tue"
+msgstr "Sal"
+
+msgctxt "Words"
+msgid "Tuesday"
+msgstr "Salı"
+
+msgctxt "Words"
+msgid "Turn it off and on, then try again."
+msgstr "Kapatıp açın, sonra yeniden deneyin."
+
+msgctxt "Words"
+msgid "Turn on"
+msgstr "Aç"
+
+msgctxt "Words"
+msgid "Turn on your treadmill and stay close to it."
+msgstr "Koşu bandınızı açın ve yakınında durun."
+
+msgctxt "Words"
+msgid "Turn on your treadmill and stay nearby. Close the treadmill's own app, and Midmari on any other phone."
+msgstr "Koşu bandınızı açın ve yakınında durun. Koşu bandının kendi uygulamasını ve diğer telefonlardaki Midmari’yi kapatın."
+
+msgctxt "Words"
+msgid "Turn on your treadmill. Midmari then connects automatically."
+msgstr "Koşu bandınızı açın. Midmari otomatik olarak bağlanır."
+
+msgctxt "Words"
+msgid "Under the sea"
+msgstr "Denizin altında"
+
+msgctxt "Words"
+msgid "Undo"
+msgstr "Geri al"
+
+msgctxt "Words"
+msgid "Up"
+msgstr "Yukarı"
+
+msgctxt "Words"
+msgid "Updated at {0}"
+msgstr "Güncellendi: {0}"
+
+msgctxt "Words"
+msgid "Use minutes and seconds, such as 16:00."
+msgstr "Süreyi dakika:saniye biçiminde girin. Örnek: 16:00."
+
+msgctxt "Words"
+msgid "Wait until it stops"
+msgstr "Durana kadar bekleyin"
+
+msgctxt "Words"
+msgid "Waiting for the treadmill"
+msgstr "Koşu bandı bekleniyor"
+
+msgctxt "Words"
+msgid "Waiting for you"
+msgstr "Sizi bekliyor"
+
+msgctxt "Words"
+msgid "Waiting for your permission"
+msgstr "İzniniz bekleniyor"
+
+msgctxt "Words"
+msgid "Walk"
+msgstr "Yürüyüş"
+
+msgctxt "Words"
+msgid "Wall sit"
+msgstr "Duvarda oturuş"
+
+msgctxt "Words"
+msgid "Waves"
+msgstr "Dalgalar"
+
+msgctxt "Words"
+msgid "Wed"
+msgstr "Çar"
+
+msgctxt "Words"
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+msgctxt "Words"
+msgid "When a new step starts and Midmari is in the background"
+msgstr "Midmari arka plandayken yeni bir adım başladığında"
+
+msgctxt "Words"
+msgid "Whistle"
+msgstr "Düdük"
+
+msgctxt "Words"
+msgid "Win"
+msgstr "Win"
+
+msgctxt "Words"
+msgid "Work"
+msgstr "İş"
+
+msgctxt "Words"
+msgid "Work and walk"
+msgstr "İş ve yürüyüş"
+
+msgctxt "Words"
+msgid "Work presets"
+msgstr "Hazır iş rutinleri"
+
+msgctxt "Words"
+msgid "Yes"
+msgstr "Evet"
+
+msgctxt "Words"
+msgid "Yesterday"
+msgstr "Dün"
+
+msgctxt "Words"
+msgid "You can also pull the safety key."
+msgstr "Güvenlik anahtarını da çekebilirsiniz."
+
+msgctxt "Words"
+msgid "You can close this page and go back to Midmari."
+msgstr "Bu sayfayı kapatıp Midmari’ye dönebilirsiniz."
+
+msgctxt "Words"
+msgid "You can edit this copy"
+msgstr "Bu kopyayı düzenleyebilirsiniz"
+
+msgctxt "Words"
+msgid "You can't remove {0} while the treadmill is moving."
+msgstr "Koşu bandı hareket hâlindeyken {0} kaldırılamaz."
+
+msgctxt "Words"
+msgid "Your computer was asleep for {0}"
+msgstr "Bilgisayarınız {0} boyunca uyku modundaydı"
+
+msgctxt "Words"
+msgid "Your rest is over"
+msgstr "Molanız bitti"
+
+msgctxt "Words"
+msgid "Your session continues"
+msgstr "Oturumunuz sürüyor"
+
+msgctxt "Words"
+msgid "Your system uses this shortcut. Choose another one."
+msgstr "Bu kısayolu sisteminiz kullanıyor. Başka bir kısayol seçin."
+
+msgctxt "Words"
+msgid "Your system will ask for permission"
+msgstr "Sisteminiz izin isteyecek"
+
+msgctxt "Words"
+msgid "Your system will ask for permission next."
+msgstr "Sisteminiz birazdan izin isteyecek."
+
+msgctxt "Words"
+msgid "added manually"
+msgstr "elle eklendi"
+
+msgctxt "Words"
+msgid "best day"
+msgstr "en iyi gün"
+
+msgctxt "Words"
+msgid "ends {0}"
+msgstr "bitiş {0}"
+
+msgctxt "Words"
+msgid "for {0}"
+msgstr "{0} için"
+
+msgctxt "Words"
+msgid "less than 1 min left"
+msgstr "1 dakikadan az kaldı"
+
+msgctxt "Words"
+msgid "loading your calendar"
+msgstr "takviminiz yükleniyor"
+
+msgctxt "Words"
+msgid "no calendar access"
+msgstr "takvim erişimi yok"
+
+msgctxt "Words"
+msgid "no calendar yet"
+msgstr "henüz takvim yok"
+
+msgctxt "Words"
+msgid "no meetings"
+msgstr "toplantı yok"
+
+msgctxt "Words"
+msgid "of focus"
+msgstr "odak süresi"
+
+msgctxt "Words"
+msgid "of focus, the same as before"
+msgstr "odak süresi, öncekiyle aynı"
+
+msgctxt "Words"
+msgid "of focus, {0} in total"
+msgstr "odak süresi, toplam {0}"
+
+msgctxt "Words"
+msgid "of focus, {0} less than the previous {1} days"
+msgstr "odak süresi, önceki {1} güne göre {0} az"
+
+msgctxt "Words"
+msgid "of focus, {0} more than the previous {1} days"
+msgstr "odak süresi, önceki {1} güne göre {0} fazla"
+
+msgctxt "Words"
+msgid "of {0}"
+msgstr "hedef {0}"
+
+msgctxt "Words"
+msgid "per active day"
+msgstr "aktif gün başına"
+
+msgctxt "Words"
+msgid "round {0} of {1}"
+msgstr "tur {0}/{1}"
+
+msgctxt "Words"
+msgid "session"
+msgid_plural "sessions"
+msgstr[0] "oturum"
+msgstr[1] "oturum"
+
+msgctxt "Words"
+msgid "starts automatically"
+msgstr "otomatik başlar"
+
+msgctxt "Words"
+msgid "starts manually"
+msgstr "elle başlatılır"
+
+msgctxt "Words"
+msgid "stopped early"
+msgstr "erken durduruldu"
+
+msgctxt "Words"
+msgid "study"
+msgstr "ders"
+
+msgctxt "Words"
+msgid "training"
+msgstr "antrenman"
+
+msgctxt "Words"
+msgid "treadmill"
+msgstr "koşu bandı"
+
+msgctxt "Words"
+msgid "walked"
+msgstr "yürüdünüz"
+
+msgctxt "Words"
+msgid "work"
+msgstr "iş"
+
+msgctxt "Words"
+msgid "your treadmill"
+msgstr "koşu bandınız"
+
+msgctxt "Words"
+msgid "{0} Apr"
+msgstr "{0} Nis"
+
+msgctxt "Words"
+msgid "{0} April"
+msgstr "{0} Nisan"
+
+msgctxt "Words"
+msgid "{0} Aug"
+msgstr "{0} Ağu"
+
+msgctxt "Words"
+msgid "{0} August"
+msgstr "{0} Ağustos"
+
+msgctxt "Words"
+msgid "{0} Dec"
+msgstr "{0} Ara"
+
+msgctxt "Words"
+msgid "{0} December"
+msgstr "{0} Aralık"
+
+msgctxt "Words"
+msgid "{0} Feb"
+msgstr "{0} Şub"
+
+msgctxt "Words"
+msgid "{0} February"
+msgstr "{0} Şubat"
+
+msgctxt "Words"
+msgid "{0} Jan"
+msgstr "{0} Oca"
+
+msgctxt "Words"
+msgid "{0} January"
+msgstr "{0} Ocak"
+
+msgctxt "Words"
+msgid "{0} Jul"
+msgstr "{0} Tem"
+
+msgctxt "Words"
+msgid "{0} July"
+msgstr "{0} Temmuz"
+
+msgctxt "Words"
+msgid "{0} Jun"
+msgstr "{0} Haz"
+
+msgctxt "Words"
+msgid "{0} June"
+msgstr "{0} Haziran"
+
+msgctxt "Words"
+msgid "{0} Mar"
+msgstr "{0} Mar"
+
+msgctxt "Words"
+msgid "{0} March"
+msgstr "{0} Mart"
+
+msgctxt "Words"
+msgid "{0} May"
+msgstr "{0} Mayıs"
+
+msgctxt "Words"
+msgid "{0} Nov"
+msgstr "{0} Kas"
+
+msgctxt "Words"
+msgid "{0} November"
+msgstr "{0} Kasım"
+
+msgctxt "Words"
+msgid "{0} Oct"
+msgstr "{0} Eki"
+
+msgctxt "Words"
+msgid "{0} October"
+msgstr "{0} Ekim"
+
+msgctxt "Words"
+msgid "{0} Sep"
+msgstr "{0} Eyl"
+
+msgctxt "Words"
+msgid "{0} September"
+msgstr "{0} Eylül"
+
+msgctxt "Words"
+msgid "{0} a day"
+msgstr "günde {0}"
+
+msgctxt "Words"
+msgid "{0} a week"
+msgstr "haftada {0}"
+
+msgctxt "Words"
+msgid "{0} at {1} is in the past."
+msgstr "{0} için belirlenen saat ({1}) geçti."
+
+msgctxt "Words"
+msgid "{0} at {1} km/h"
+msgstr "{0}, {1} km/sa"
+
+msgctxt "Words"
+msgid "{0} at {1} km/h for this session"
+msgstr "Bu oturum için {0}, {1} km/sa"
+
+msgctxt "Words"
+msgid "{0} at {1} overlaps with {2} at {3}."
+msgstr "{0} ({1}) ile {2} ({3}) çakışıyor."
+
+msgctxt "Words"
+msgid "{0} can control a treadmill. Add yours or walk without one."
+msgstr "{0} bir koşu bandını kontrol edebilir. Koşu bandınızı ekleyin veya koşu bandı olmadan yürüyün."
+
+msgctxt "Words"
+msgid "{0} controls the treadmill during each step."
+msgstr "{0} her adımda koşu bandını kontrol eder."
+
+msgctxt "Words"
+msgid "{0} doesn't fit a whole number of rounds. The closest is {1}, {2}."
+msgstr "{0} süresine tam sayıda tur sığmıyor. En yakın seçenek: {1}, {2}."
+
+msgctxt "Words"
+msgid "{0} fits here"
+msgstr "{0} bu zaman aralığına sığıyor"
+
+msgctxt "Words"
+msgid "{0} focus"
+msgstr "{0} odak"
+
+msgctxt "Words"
+msgid "{0} h"
+msgstr "{0} sa"
+
+msgctxt "Words"
+msgid "{0} h {1} min"
+msgstr "{0} sa {1} dk"
+
+msgctxt "Words"
+msgid "{0} has its own scene. Change it in Routines."
+msgstr "{0} kendi sahnesini kullanıyor. Rutinler bölümünden değiştirin."
+
+msgctxt "Words"
+msgid "{0} is at {1}."
+msgstr "{0}, saat {1}."
+
+msgctxt "Words"
+msgid "{0} is paused"
+msgstr "{0} duraklatıldı"
+
+msgctxt "Words"
+msgid "{0} is paused, with {1}."
+msgstr "{0} duraklatıldı: {1}."
+
+msgctxt "Words"
+msgid "{0} is ready."
+msgstr "{0} hazır."
+
+msgctxt "Words"
+msgid "{0} is ready. Speed: {1} to {2} km/h"
+msgstr "{0} hazır. Hız: {1}–{2} km/sa"
+
+msgctxt "Words"
+msgid "{0} km"
+msgstr "{0} km"
+
+msgctxt "Words"
+msgid "{0} km/h"
+msgstr "{0} km/sa"
+
+msgctxt "Words"
+msgid "{0} left in {1}"
+msgstr "{1} için {0} kaldı"
+
+msgctxt "Words"
+msgid "{0} left in {1}, round {2} of {3}"
+msgstr "{1} için {0} kaldı, tur {2}/{3}"
+
+msgctxt "Words"
+msgid "{0} m"
+msgstr "{0} m"
+
+msgctxt "Words"
+msgid "{0} min"
+msgstr "{0} dk"
+
+msgctxt "Words"
+msgid "{0} min left"
+msgstr "{0} dk kaldı"
+
+msgctxt "Words"
+msgid "{0} min. Did you finish it?"
+msgstr "{0} dk. Tamamladınız mı?"
+
+msgctxt "Words"
+msgid "{0} moved from {1} to {2}."
+msgstr "{0} için saat değişti. Önceki saat: {1}. Yeni saat: {2}."
+
+msgctxt "Words"
+msgid "{0} now has {1}"
+msgstr "{0} için yeni değer: {1}"
+
+msgctxt "Words"
+msgid "{0} of focus"
+msgstr "{0} odak süresi"
+
+msgctxt "Words"
+msgid "{0} of study"
+msgstr "{0} ders"
+
+msgctxt "Words"
+msgid "{0} of training"
+msgstr "{0} antrenman"
+
+msgctxt "Words"
+msgid "{0} of work"
+msgstr "{0} iş"
+
+msgctxt "Words"
+msgid "{0} of {1} min"
+msgstr "{0}/{1} dk"
+
+msgctxt "Words"
+msgid "{0} of {1} min. Did you finish it?"
+msgstr "{0}/{1} dk. Tamamladınız mı?"
+
+msgctxt "Words"
+msgid "{0} on the treadmill"
+msgstr "Koşu bandında {0}"
+
+msgctxt "Words"
+msgid "{0} s"
+msgstr "{0} sn"
+
+msgctxt "Words"
+msgid "{0} spent"
+msgstr "Geçen süre: {0}"
+
+msgctxt "Words"
+msgid "{0} stopped after {1}"
+msgstr "{0}, {1} sonra durduruldu"
+
+msgctxt "Words"
+msgid "{0} stopped after {1} of focus"
+msgstr "{0}, {1} odak süresinin ardından durduruldu"
+
+msgctxt "Words"
+msgid "{0} this week"
+msgstr "Bu hafta {0}"
+
+msgctxt "Words"
+msgid "{0} to {1}"
+msgstr "{0} – {1}"
+
+msgctxt "Words"
+msgid "{0} to {1} km/h"
+msgstr "{0} – {1} km/sa"
+
+msgctxt "Words"
+msgid "{0} today"
+msgstr "Bugün {0}"
+
+msgctxt "Words"
+msgid "{0} until {1}"
+msgstr "{0}, bitiş saati: {1}"
+
+msgctxt "Words"
+msgid "{0} was interrupted"
+msgstr "{0} yarıda kaldı"
+
+msgctxt "Words"
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+msgctxt "Words"
+msgid "{0}, {1} km/h"
+msgstr "{0}, {1} km/sa"
+
+msgctxt "Words"
+msgid "{0}. Not added: {1}. Exported files don't include pictures and sounds."
+msgstr "{0}. Eklenmeyenler: {1}. Dışa aktarılan dosyalar resim ve ses içermez."
+
+msgctxt "Words"
+msgid "{0}: {1} of focus."
+msgstr "{0}: {1} odak süresi."
+
+msgctxt "Words"
+msgid "{0}h"
+msgstr "{0}sa"
+
+msgctxt "Words"
+msgid "{0}m"
+msgstr "{0}dk"
+
+msgctxt "Words"
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "{n} takvim"
+msgstr[1] "{n} takvim"
+
+msgctxt "Words"
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} gün"
+msgstr[1] "{n} gün"
+
+msgctxt "Words"
+msgid "{n} goal"
+msgid_plural "{n} goals"
+msgstr[0] "{n} hedef"
+msgstr[1] "{n} hedef"
+
+msgctxt "Words"
+msgid "{n} meeting"
+msgid_plural "{n} meetings"
+msgstr[0] "{n} toplantı"
+msgstr[1] "{n} toplantı"
+
+msgctxt "Words"
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} dakika"
+msgstr[1] "{n} dakika"
+
+msgctxt "Words"
+msgid "{n} planned routine"
+msgid_plural "{n} planned routines"
+msgstr[0] "{n} planlı rutin"
+msgstr[1] "{n} planlı rutin"
+
+msgctxt "Words"
+msgid "{n} round"
+msgid_plural "{n} rounds"
+msgstr[0] "{n} tur"
+msgstr[1] "{n} tur"
+
+msgctxt "Words"
+msgid "{n} routine"
+msgid_plural "{n} routines"
+msgstr[0] "{n} rutin"
+msgstr[1] "{n} rutin"
+
+msgctxt "Words"
+msgid "{n} scene"
+msgid_plural "{n} scenes"
+msgstr[0] "{n} sahne"
+msgstr[1] "{n} sahne"
+
+msgctxt "Words"
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} saniye"
+msgstr[1] "{n} saniye"
+
+msgctxt "Words"
+msgid "{n} session"
+msgid_plural "{n} sessions"
+msgstr[0] "{n} oturum"
+msgstr[1] "{n} oturum"
+
+msgctxt "Words"
+msgid "{n} sound"
+msgid_plural "{n} sounds"
+msgstr[0] "{n} ses"
+msgstr[1] "{n} ses"
+
+msgctxt "Words"
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} görev"
+msgstr[1] "{n} görev"
+
+msgctxt "Words"
+msgid "{n} treadmill"
+msgid_plural "{n} treadmills"
+msgstr[0] "{n} koşu bandı"
+msgstr[1] "{n} koşu bandı"
+
+msgctxt "Words"
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} hafta"
+msgstr[1] "{n} hafta"
+
+msgctxt "Words"
+msgid "{n} {0} session"
+msgid_plural "{n} {0} sessions"
+msgstr[0] "{n} {0} oturumu"
+msgstr[1] "{n} {0} oturumu"

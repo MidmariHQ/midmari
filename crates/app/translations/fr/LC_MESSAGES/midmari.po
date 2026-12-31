@@ -1,0 +1,3773 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "AboutPage"
+msgid "About"
+msgstr "À propos"
+
+msgctxt "AboutPage"
+msgid "Midmari means “my track” in Arabic. It times your work, study, and training sessions and helps you plan your day around them."
+msgstr "Midmari signifie « ma piste » en arabe. L’app chronomètre vos séances de travail, d’étude et d’entraînement et vous aide à organiser votre journée en fonction de ces séances."
+
+msgctxt "AboutPage"
+msgid "Settings"
+msgstr "Réglages"
+
+msgctxt "AboutPage"
+msgid "Version {}"
+msgstr "Version {}"
+
+msgctxt "AboutRow"
+msgid "About Midmari {}"
+msgstr "À propos de Midmari {}"
+
+msgctxt "AboutRow"
+msgid "What Midmari does"
+msgstr "À quoi sert Midmari"
+
+msgctxt "AppField"
+msgid "Copy"
+msgstr "Copier"
+
+msgctxt "AppField"
+msgid "Cut"
+msgstr "Couper"
+
+msgctxt "AppField"
+msgid "Paste"
+msgstr "Coller"
+
+msgctxt "AppField"
+msgid "Redo"
+msgstr "Rétablir"
+
+msgctxt "AppField"
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+msgctxt "AppField"
+msgid "Undo"
+msgstr "Annuler"
+
+msgctxt "DayScreen"
+msgid "Add to my day"
+msgstr "Ajouter à ma journée"
+
+msgctxt "DayScreen"
+msgid "My day"
+msgstr "Ma journée"
+
+msgctxt "DayScreen"
+msgid "Plan"
+msgstr "Planifier"
+
+msgctxt "DayScreen"
+msgid "Plan my day"
+msgstr "Planifier ma journée"
+
+msgctxt "DayScreen"
+msgid "Tasks"
+msgstr "Tâches"
+
+msgctxt "DayScreen"
+msgid "Timeline"
+msgstr "Chronologie"
+
+msgctxt "Editor"
+msgid "10 seconds before the first step"
+msgstr "10 secondes avant la première étape"
+
+msgctxt "Editor"
+msgid "15 minutes"
+msgstr "15 minutes"
+
+msgctxt "Editor"
+msgid "Add step"
+msgstr "Ajouter une étape"
+
+msgctxt "Editor"
+msgid "Category"
+msgstr "Catégorie"
+
+msgctxt "Editor"
+msgid "Changes the number of rounds"
+msgstr "Modifie le nombre de cycles"
+
+msgctxt "Editor"
+msgid "Delete routine"
+msgstr "Supprimer cette routine"
+
+msgctxt "Editor"
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+msgctxt "Editor"
+msgid "Duration"
+msgstr "Durée"
+
+msgctxt "Editor"
+msgid "During the session"
+msgstr "Pendant la séance"
+
+msgctxt "Editor"
+msgid "End with a long rest"
+msgstr "Terminer par un repos long"
+
+msgctxt "Editor"
+msgid "Export"
+msgstr "Exporter"
+
+msgctxt "Editor"
+msgid "Export routine"
+msgstr "Exporter la routine"
+
+msgctxt "Editor"
+msgid "Get-ready countdown"
+msgstr "Compte à rebours de préparation"
+
+msgctxt "Editor"
+msgid "Name"
+msgstr "Nom"
+
+msgctxt "Editor"
+msgid "Restore original"
+msgstr "Rétablir l’original"
+
+msgctxt "Editor"
+msgid "Rounds"
+msgstr "Cycles"
+
+msgctxt "Editor"
+msgid "Routine name"
+msgstr "Nom de la routine"
+
+msgctxt "Editor"
+msgid "Routines"
+msgstr "Routines"
+
+msgctxt "Editor"
+msgid "Save"
+msgstr "Enregistrer"
+
+msgctxt "Editor"
+msgid "Save and start"
+msgstr "Enregistrer et démarrer"
+
+msgctxt "Editor"
+msgid "Saved"
+msgstr "Enregistré"
+
+msgctxt "Editor"
+msgid "Background"
+msgstr "Arrière-plan"
+
+msgctxt "Editor"
+msgid "Picture and sound for the whole routine"
+msgstr "Image et son pour toute la routine"
+
+msgctxt "Editor"
+msgid "Set a treadmill speed for each step"
+msgstr "Régler la vitesse du tapis à chaque étape"
+
+msgctxt "Editor"
+msgid "Set my Slack status"
+msgstr "Définir mon statut Slack"
+
+msgctxt "Editor"
+msgid "Skip last rest"
+msgstr "Passer le dernier repos"
+
+msgctxt "Editor"
+msgid "Sound"
+msgstr "Son"
+
+msgctxt "Editor"
+msgid "Start"
+msgstr "Démarrer"
+
+msgctxt "Editor"
+msgid "Steps per round"
+msgstr "Étapes par cycle"
+
+msgctxt "Editor"
+msgid "Study"
+msgstr "Étude"
+
+msgctxt "Editor"
+msgid "Total time"
+msgstr "Durée totale"
+
+msgctxt "Editor"
+msgid "Training"
+msgstr "Entraînement"
+
+msgctxt "Editor"
+msgid "Use the treadmill"
+msgstr "Utiliser le tapis de course"
+
+msgctxt "Editor"
+msgid "Work"
+msgstr "Travail"
+
+msgctxt "Editor"
+msgid "all routines"
+msgstr "toutes les routines"
+
+msgctxt "Editor"
+msgid "rounds"
+msgstr "cycles"
+
+msgctxt "Editor"
+msgid "total time"
+msgstr "durée totale"
+
+msgctxt "Entry"
+msgid "Add"
+msgstr "Ajouter"
+
+msgctxt "Entry"
+msgid "Add this"
+msgstr "Ajouter ceci"
+
+msgctxt "Entry"
+msgid "Add to my day"
+msgstr "Ajouter à ma journée"
+
+msgctxt "Entry"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "Entry"
+msgid "Category"
+msgstr "Catégorie"
+
+msgctxt "Entry"
+msgid "Delete"
+msgstr "Supprimer"
+
+msgctxt "Entry"
+msgid "Done"
+msgstr "Terminé"
+
+msgctxt "Entry"
+msgid "Due"
+msgstr "Échéance"
+
+msgctxt "Entry"
+msgid "Estimated time (min)"
+msgstr "Durée estimée (min)"
+
+msgctxt "Entry"
+msgid "Link a routine to get suggestions for when to do this task"
+msgstr "Associez une routine à cette tâche pour obtenir des suggestions de créneaux"
+
+msgctxt "Entry"
+msgid "Meeting"
+msgstr "Réunion"
+
+msgctxt "Entry"
+msgid "Meeting name"
+msgstr "Nom de la réunion"
+
+msgctxt "Entry"
+msgid "Minutes"
+msgstr "Minutes"
+
+msgctxt "Entry"
+msgid "My day"
+msgstr "Ma journée"
+
+msgctxt "Entry"
+msgid "Planned routine"
+msgstr "Routine planifiée"
+
+msgctxt "Entry"
+msgid "Remove"
+msgstr "Retirer"
+
+msgctxt "Entry"
+msgid "Removes the routine for today only"
+msgstr "Retire uniquement l’occurrence d’aujourd’hui"
+
+msgctxt "Entry"
+msgid "Repeat"
+msgstr "Répétition"
+
+msgctxt "Entry"
+msgid "Rounds"
+msgstr "Cycles"
+
+msgctxt "Entry"
+msgid "Routine"
+msgstr "Routine"
+
+msgctxt "Entry"
+msgid "Start now"
+msgstr "Démarrer maintenant"
+
+msgctxt "Entry"
+msgid "Starts"
+msgstr "Début"
+
+msgctxt "Entry"
+msgid "Study"
+msgstr "Étude"
+
+msgctxt "Entry"
+msgid "Task"
+msgstr "Tâche"
+
+msgctxt "Entry"
+msgid "Task name"
+msgstr "Nom de la tâche"
+
+msgctxt "Entry"
+msgid "Training"
+msgstr "Entraînement"
+
+msgctxt "Entry"
+msgid "Work"
+msgstr "Travail"
+
+msgctxt "Entry"
+msgid "due date"
+msgstr "échéance"
+
+msgctxt "Entry"
+msgid "estimated time in minutes"
+msgstr "durée estimée en minutes"
+
+msgctxt "Entry"
+msgid "minutes"
+msgstr "minutes"
+
+msgctxt "Entry"
+msgid "rounds"
+msgstr "cycles"
+
+msgctxt "Entry"
+msgid "start"
+msgstr "début"
+
+msgctxt "GoalForm"
+msgid "Add"
+msgstr "Ajouter"
+
+msgctxt "GoalForm"
+msgid "All"
+msgstr "Tout"
+
+msgctxt "GoalForm"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "GoalForm"
+msgid "Days off on weekends don't break your streak"
+msgstr "Les jours de repos le week-end n’interrompent pas votre série"
+
+msgctxt "GoalForm"
+msgid "Delete"
+msgstr "Supprimer"
+
+msgctxt "GoalForm"
+msgid "Done"
+msgstr "Terminé"
+
+msgctxt "GoalForm"
+msgid "Every day"
+msgstr "Tous les jours"
+
+msgctxt "GoalForm"
+msgid "Every week"
+msgstr "Toutes les semaines"
+
+msgctxt "GoalForm"
+msgid "Focus time"
+msgstr "Temps de concentration"
+
+msgctxt "GoalForm"
+msgid "Goal"
+msgstr "Objectif"
+
+msgctxt "GoalForm"
+msgid "Minutes"
+msgstr "Minutes"
+
+msgctxt "GoalForm"
+msgid "New goal"
+msgstr "Nouvel objectif"
+
+msgctxt "GoalForm"
+msgid "Only on weekdays"
+msgstr "Uniquement en semaine"
+
+msgctxt "GoalForm"
+msgid "Sessions"
+msgstr "Séances"
+
+msgctxt "GoalForm"
+msgid "Stats"
+msgstr "Statistiques"
+
+msgctxt "GoalForm"
+msgid "Study"
+msgstr "Étude"
+
+msgctxt "GoalForm"
+msgid "Training"
+msgstr "Entraînement"
+
+msgctxt "GoalForm"
+msgid "Work"
+msgstr "Travail"
+
+msgctxt "GoalForm"
+msgid "goal"
+msgstr "objectif"
+
+msgctxt "List"
+msgid "New routine"
+msgstr "Nouvelle routine"
+
+msgctxt "List"
+msgid "Routines"
+msgstr "Routines"
+
+msgctxt "Lists"
+msgid "Add a past session"
+msgstr "Ajouter une séance passée"
+
+msgctxt "Lists"
+msgid "Add goal"
+msgstr "Ajouter un objectif"
+
+msgctxt "Lists"
+msgid "Export"
+msgstr "Exporter"
+
+msgctxt "Lists"
+msgid "Export history"
+msgstr "Exporter l’historique"
+
+msgctxt "Lists"
+msgid "Goals"
+msgstr "Objectifs"
+
+msgctxt "Lists"
+msgid "History"
+msgstr "Historique"
+
+msgctxt "Lists"
+msgid "No goals yet. Set a goal for focus time or number of sessions."
+msgstr "Pas encore d’objectif. Fixez-vous un objectif de temps de concentration ou de nombre de séances."
+
+msgctxt "Lists"
+msgid "No sessions yet."
+msgstr "Pas encore de séance."
+
+msgctxt "Lists"
+msgid "Show more"
+msgstr "Afficher plus"
+
+msgctxt "MillChooser"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "MillChooser"
+msgid "Choose a treadmill"
+msgstr "Choisir un tapis de course"
+
+msgctxt "MillChooser"
+msgid "Use this treadmill"
+msgstr "Utiliser ce tapis de course"
+
+msgctxt "MillChooser"
+msgid "Walk without a treadmill"
+msgstr "Marcher sans tapis de course"
+
+msgctxt "MillPage"
+msgid "Before you walk"
+msgstr "Avant de marcher"
+
+msgctxt "MillPage"
+msgid "Clip the safety key to your clothing. Stand beside the belt until it starts moving. The treadmill's controls always take priority."
+msgstr "Fixez la pince de la clé de sécurité à vos vêtements. Restez à côté de la bande jusqu’à ce qu’elle se mette en mouvement. Les commandes du tapis sont toujours prioritaires."
+
+msgctxt "MillPage"
+msgid "Connection"
+msgstr "Connexion"
+
+msgctxt "MillPage"
+msgid "Default"
+msgstr "Par défaut"
+
+msgctxt "MillPage"
+msgid "Keep"
+msgstr "Garder"
+
+msgctxt "MillPage"
+msgid "Keep treadmill"
+msgstr "Garder le tapis"
+
+msgctxt "MillPage"
+msgid "Maximum speed"
+msgstr "Vitesse maximale"
+
+msgctxt "MillPage"
+msgid "Midmari never sets a higher speed, and stops the treadmill if it goes over this one"
+msgstr "Midmari ne règle jamais la vitesse au-delà de cette limite et arrête le tapis s’il la dépasse"
+
+msgctxt "MillPage"
+msgid "Midmari uses this treadmill unless you choose another one"
+msgstr "Midmari utilise ce tapis par défaut, sauf si vous en choisissez un autre"
+
+msgctxt "MillPage"
+msgid "My treadmill"
+msgstr "Mon tapis de course"
+
+msgctxt "MillPage"
+msgid "Name"
+msgstr "Nom"
+
+msgctxt "MillPage"
+msgid "Remove"
+msgstr "Retirer"
+
+msgctxt "MillPage"
+msgid "Remove this treadmill"
+msgstr "Retirer ce tapis de course"
+
+msgctxt "MillPage"
+msgid "Remove this treadmill?"
+msgstr "Retirer ce tapis de course ?"
+
+msgctxt "MillPage"
+msgid "Remove treadmill"
+msgstr "Retirer le tapis de course"
+
+msgctxt "MillPage"
+msgid "Set as default"
+msgstr "Définir par défaut"
+
+msgctxt "MillPage"
+msgid "Set {} as default"
+msgstr "Définir {} par défaut"
+
+msgctxt "MillPage"
+msgid "Stays connected while the belt is moving"
+msgstr "Reste connecté tant que la bande tourne"
+
+msgctxt "MillPage"
+msgid "Test"
+msgstr "Tester"
+
+msgctxt "MillPage"
+msgid "To use this treadmill, choose it when you start a session"
+msgstr "Pour utiliser ce tapis, sélectionnez-le au début de la séance"
+
+msgctxt "MillPage"
+msgid "Treadmills"
+msgstr "Tapis de course"
+
+msgctxt "MillPage"
+msgid "Try again"
+msgstr "Réessayer"
+
+msgctxt "MillPage"
+msgid "Yes, remove treadmill"
+msgstr "Oui, retirer le tapis de course"
+
+msgctxt "MillPage"
+msgid "You'll keep your session history. You can add this treadmill again later."
+msgstr "Vous conserverez votre historique de séances. Vous pourrez ajouter à nouveau ce tapis plus tard."
+
+msgctxt "MillPage"
+msgid "{} km/h"
+msgstr "{} km/h"
+
+msgctxt "MillSearch"
+msgid "Add {}"
+msgstr "Ajouter {}"
+
+msgctxt "MillSearch"
+msgid "Nearby treadmills"
+msgstr "Tapis de course à proximité"
+
+msgctxt "MillSearch"
+msgid "Search again"
+msgstr "Rechercher à nouveau"
+
+msgctxt "MillSearch"
+msgid "Searching for treadmills"
+msgstr "Recherche de tapis de course"
+
+msgctxt "MillsPage"
+msgid "Midmari works with treadmills that support the Bluetooth Fitness Machine Service (FTMS)."
+msgstr "Midmari fonctionne avec les tapis compatibles avec le service Bluetooth Fitness Machine Service (FTMS)."
+
+msgctxt "MillsPage"
+msgid "My treadmills"
+msgstr "Mes tapis de course"
+
+msgctxt "MillsPage"
+msgid "Settings"
+msgstr "Réglages"
+
+msgctxt "MillsPage"
+msgid "Treadmills"
+msgstr "Tapis de course"
+
+msgctxt "NavBar"
+msgid "My day"
+msgstr "Ma journée"
+
+msgctxt "NavBar"
+msgid "Routines"
+msgstr "Routines"
+
+msgctxt "NavBar"
+msgid "Stats"
+msgstr "Statistiques"
+
+msgctxt "NavBar"
+msgid "Timer"
+msgstr "Minuteur"
+
+msgctxt "Nothing"
+msgid "Add a past session"
+msgstr "Ajouter une séance passée"
+
+msgctxt "Nothing"
+msgid "Couldn't load your history. The timer still works."
+msgstr "Impossible de charger votre historique. Le minuteur fonctionne toujours."
+
+msgctxt "Nothing"
+msgid "Nothing here yet. Finish a session to see your focus time."
+msgstr "Rien ici pour l’instant. Terminez une séance pour voir votre temps de concentration."
+
+msgctxt "NoticeCard"
+msgid "Connecting"
+msgstr "Connexion en cours"
+
+msgctxt "NoticeCard"
+msgid "Not yet"
+msgstr "Pas encore"
+
+msgctxt "NoticeCard"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "Numbers"
+msgid "By category"
+msgstr "Par catégorie"
+
+msgctxt "Numbers"
+msgid "Earlier"
+msgstr "Plus tôt"
+
+msgctxt "Numbers"
+msgid "Focus time today"
+msgstr "Temps de concentration aujourd’hui"
+
+msgctxt "Numbers"
+msgid "Later"
+msgstr "Plus tard"
+
+msgctxt "Numbers"
+msgid "Next"
+msgstr "Ensuite"
+
+msgctxt "Numbers"
+msgid "Planned"
+msgstr "Prévu"
+
+msgctxt "PastForm"
+msgid "Add"
+msgstr "Ajouter"
+
+msgctxt "PastForm"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "PastForm"
+msgid "Date"
+msgstr "Date"
+
+msgctxt "PastForm"
+msgid "Minutes"
+msgstr "Minutes"
+
+msgctxt "PastForm"
+msgid "Past session"
+msgstr "Séance passée"
+
+msgctxt "PastForm"
+msgid "Routine"
+msgstr "Routine"
+
+msgctxt "PastForm"
+msgid "Starts"
+msgstr "Début"
+
+msgctxt "PastForm"
+msgid "Stats"
+msgstr "Statistiques"
+
+msgctxt "PastForm"
+msgid "date"
+msgstr "date"
+
+msgctxt "PastForm"
+msgid "minutes"
+msgstr "minutes"
+
+msgctxt "PastForm"
+msgid "start"
+msgstr "début"
+
+msgctxt "Proposal"
+msgid "Not now"
+msgstr "Pas maintenant"
+
+msgctxt "Proposal"
+msgid "Use this plan"
+msgstr "Appliquer ce planning"
+
+msgctxt "Range"
+msgid "30 days"
+msgstr "30 jours"
+
+msgctxt "Range"
+msgid "7 days"
+msgstr "7 jours"
+
+msgctxt "Row"
+msgid "Add: {}"
+msgstr "Ajouter : {}"
+
+msgctxt "Row"
+msgid "Dismiss: {}"
+msgstr "Ignorer : {}"
+
+msgctxt "Row"
+msgid "Start {}"
+msgstr "Démarrer : {}"
+
+msgctxt "Row"
+msgid "Start {} now"
+msgstr "Démarrer maintenant : {}"
+
+msgctxt "Row"
+msgid "Suggest"
+msgstr "Proposer"
+
+msgctxt "Row"
+msgid "Suggest a routine for {}"
+msgstr "Proposer une routine pour {}"
+
+msgctxt "Row"
+msgid "Suggest another routine for {}"
+msgstr "Proposer une autre routine pour {}"
+
+msgctxt "ScenePage"
+msgid "Animation"
+msgstr "Animation"
+
+msgctxt "ScenePage"
+msgid "Appearance"
+msgstr "Apparence"
+
+msgctxt "ScenePage"
+msgid "Choose"
+msgstr "Choisir"
+
+msgctxt "ScenePage"
+msgid "Choose a light mode picture"
+msgstr "Choisir une image pour le mode clair"
+
+msgctxt "ScenePage"
+msgid "Choose a picture"
+msgstr "Choisir une image"
+
+msgctxt "ScenePage"
+msgid "Choose a sound for this scene"
+msgstr "Choisir un son pour cette scène"
+
+msgctxt "ScenePage"
+msgid "Custom"
+msgstr "Personnalisée"
+
+msgctxt "ScenePage"
+msgid "Delete"
+msgstr "Supprimer"
+
+msgctxt "ScenePage"
+msgid "Delete scene"
+msgstr "Supprimer cette scène"
+
+msgctxt "ScenePage"
+msgid "Delete this scene?"
+msgstr "Supprimer cette scène ?"
+
+msgctxt "ScenePage"
+msgid "Its original picture, animation, and sound will be restored"
+msgstr "L’image, l’animation et le son d’origine seront rétablis"
+
+msgctxt "ScenePage"
+msgid "JPG or PNG. Midmari keeps its own copy."
+msgstr "JPG ou PNG. Midmari garde sa propre copie."
+
+msgctxt "ScenePage"
+msgid "Keep"
+msgstr "Garder"
+
+msgctxt "ScenePage"
+msgid "Keep scene"
+msgstr "Garder la scène"
+
+msgctxt "ScenePage"
+msgid "Light mode picture"
+msgstr "Image du mode clair"
+
+msgctxt "ScenePage"
+msgid "Loading picture"
+msgstr "Chargement de l’image"
+
+msgctxt "ScenePage"
+msgid "Loading sound"
+msgstr "Chargement du son"
+
+msgctxt "ScenePage"
+msgid "My scene"
+msgstr "Ma scène"
+
+msgctxt "ScenePage"
+msgid "Name"
+msgstr "Nom"
+
+msgctxt "ScenePage"
+msgid "Picture"
+msgstr "Image"
+
+msgctxt "ScenePage"
+msgid "Play scene sound"
+msgstr "Lire le son de la scène"
+
+msgctxt "ScenePage"
+msgid "Plays during a session"
+msgstr "Lecture pendant les séances"
+
+msgctxt "ScenePage"
+msgid "Plays on repeat"
+msgstr "Lecture en boucle"
+
+msgctxt "ScenePage"
+msgid "Preview"
+msgstr "Écouter"
+
+msgctxt "ScenePage"
+msgid "Remove"
+msgstr "Retirer"
+
+msgctxt "ScenePage"
+msgid "Remove light mode picture"
+msgstr "Retirer l’image du mode clair"
+
+msgctxt "ScenePage"
+msgid "Restore"
+msgstr "Rétablir"
+
+msgctxt "ScenePage"
+msgid "Restore original"
+msgstr "Rétablir l’original"
+
+msgctxt "ScenePage"
+msgid "Restore scene"
+msgstr "Rétablir la scène"
+
+msgctxt "ScenePage"
+msgid "Restore the original?"
+msgstr "Rétablir l’original ?"
+
+msgctxt "ScenePage"
+msgid "Routines that use this scene will have no scene"
+msgstr "Les routines qui utilisent cette scène n’auront plus de scène"
+
+msgctxt "ScenePage"
+msgid "Same as dark mode"
+msgstr "Identique au mode sombre"
+
+msgctxt "ScenePage"
+msgid "Scenes"
+msgstr "Scènes"
+
+msgctxt "ScenePage"
+msgid "Sound"
+msgstr "Son"
+
+msgctxt "ScenePage"
+msgid "Stop scene sound"
+msgstr "Arrêter le son de la scène"
+
+msgctxt "ScenePage"
+msgid "Volume"
+msgstr "Volume"
+
+msgctxt "ScenePage"
+msgid "Yes, delete scene"
+msgstr "Oui, supprimer la scène"
+
+msgctxt "ScenePage"
+msgid "Yes, restore scene"
+msgstr "Oui, rétablir la scène"
+
+msgctxt "ScenePage"
+msgid "Your picture"
+msgstr "Votre image"
+
+msgctxt "ScenePage"
+msgid "Your sound"
+msgstr "Votre son"
+
+msgctxt "SceneStrip"
+msgid "More scenes"
+msgstr "Plus de scènes"
+
+msgctxt "SceneStrip"
+msgid "New scene"
+msgstr "Nouvelle scène"
+
+msgctxt "SceneStrip"
+msgid "Previous scenes"
+msgstr "Scènes précédentes"
+
+msgctxt "ScenesPage"
+msgid "A scene is a picture, an animation, and a sound. Choose each one separately."
+msgstr "Une scène réunit une image, une animation et un son. Choisissez chaque élément séparément."
+
+msgctxt "ScenesPage"
+msgid "New scene"
+msgstr "Nouvelle scène"
+
+msgctxt "ScenesPage"
+msgid "Scenes"
+msgstr "Scènes"
+
+msgctxt "ScenesPage"
+msgid "Settings"
+msgstr "Réglages"
+
+msgctxt "SessionForm"
+msgid "Delete"
+msgstr "Supprimer"
+
+msgctxt "SessionForm"
+msgid "Done"
+msgstr "Terminé"
+
+msgctxt "SessionForm"
+msgid "How did it go?"
+msgstr "Comment ça s’est passé ?"
+
+msgctxt "SessionForm"
+msgid "Note"
+msgstr "Note"
+
+msgctxt "SessionForm"
+msgid "Start again"
+msgstr "Recommencer"
+
+msgctxt "SessionForm"
+msgid "Stats"
+msgstr "Statistiques"
+
+msgctxt "SettingsPanel"
+msgid "Control, Option, and Command"
+msgstr "Contrôle, Option et Commande"
+
+msgctxt "SettingsPanel"
+msgid "Focusing"
+msgstr "En pleine concentration"
+
+msgctxt "SettingsScreen"
+msgid "10 min"
+msgstr "10 min"
+
+msgctxt "SettingsScreen"
+msgid "15 min"
+msgstr "15 min"
+
+msgctxt "SettingsScreen"
+msgid "5 min"
+msgstr "5 min"
+
+msgctxt "SettingsScreen"
+msgid "About"
+msgstr "À propos"
+
+msgctxt "SettingsScreen"
+msgid "Add"
+msgstr "Ajouter"
+
+msgctxt "SettingsScreen"
+msgid "Add calendar link"
+msgstr "Ajouter le lien du calendrier"
+
+msgctxt "SettingsScreen"
+msgid "Add routines to a calendar"
+msgstr "Ajouter les routines à un calendrier"
+
+msgctxt "SettingsScreen"
+msgid "Add sound"
+msgstr "Ajouter un son"
+
+msgctxt "SettingsScreen"
+msgid "Add treadmill"
+msgstr "Ajouter un tapis de course"
+
+msgctxt "SettingsScreen"
+msgid "Adds only what isn't on this device yet"
+msgstr "Ajoute uniquement les éléments qui ne sont pas encore sur cet appareil"
+
+msgctxt "SettingsScreen"
+msgid "Alert sound"
+msgstr "Son des alertes"
+
+msgctxt "SettingsScreen"
+msgid "Alerts"
+msgstr "Alertes"
+
+msgctxt "SettingsScreen"
+msgid "Alerts that use this sound will play the bell. Scenes that use it will be silent."
+msgstr "Les alertes qui utilisent ce son feront retentir la cloche. Les scènes qui l’utilisent seront silencieuses."
+
+msgctxt "SettingsScreen"
+msgid "All scenes"
+msgstr "Toutes les scènes"
+
+msgctxt "SettingsScreen"
+msgid "All treadmills"
+msgstr "Tous les tapis de course"
+
+msgctxt "SettingsScreen"
+msgid "All your data in one file, in Downloads. Pictures and sounds aren't included."
+msgstr "Toutes vos données dans un seul fichier, dans le dossier Téléchargements. Les images et les sons ne sont pas inclus."
+
+msgctxt "SettingsScreen"
+msgid "All your data in one file, in the Files app under Midmari. Pictures and sounds aren't included."
+msgstr "Toutes vos données dans un seul fichier, dans le dossier Midmari de l’app Fichiers. Les images et les sons ne sont pas inclus."
+
+msgctxt "SettingsScreen"
+msgid "Allow"
+msgstr "Autoriser"
+
+msgctxt "SettingsScreen"
+msgid "Allow calendar access"
+msgstr "Autoriser l’accès au calendrier"
+
+msgctxt "SettingsScreen"
+msgid "Appearance"
+msgstr "Apparence"
+
+msgctxt "SettingsScreen"
+msgid "Authorize Midmari in your browser"
+msgstr "Autorisez Midmari dans votre navigateur"
+
+msgctxt "SettingsScreen"
+msgid "Buffer around meetings"
+msgstr "Marge avant et après les réunions"
+
+msgctxt "SettingsScreen"
+msgid "Calendar app"
+msgstr "App Calendrier"
+
+msgctxt "SettingsScreen"
+msgid "Calendar link"
+msgstr "Lien du calendrier"
+
+msgctxt "SettingsScreen"
+msgid "Calendars"
+msgstr "Calendriers"
+
+msgctxt "SettingsScreen"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "SettingsScreen"
+msgid "Cancel Slack connection"
+msgstr "Annuler la connexion à Slack"
+
+msgctxt "SettingsScreen"
+msgid "Change the shortcut {}"
+msgstr "Changer le raccourci {}"
+
+msgctxt "SettingsScreen"
+msgid "Choose"
+msgstr "Choisir"
+
+msgctxt "SettingsScreen"
+msgid "Choose a sound"
+msgstr "Choisir un son"
+
+msgctxt "SettingsScreen"
+msgid "Connect"
+msgstr "Connecter"
+
+msgctxt "SettingsScreen"
+msgid "Connect Slack"
+msgstr "Connecter Slack"
+
+msgctxt "SettingsScreen"
+msgid "Connect calendar"
+msgstr "Connecter le calendrier"
+
+msgctxt "SettingsScreen"
+msgid "Connected"
+msgstr "Connecté"
+
+msgctxt "SettingsScreen"
+msgid "Continue without calendar access"
+msgstr "Continuer sans accès au calendrier"
+
+msgctxt "SettingsScreen"
+msgid "Dark"
+msgstr "Sombre"
+
+msgctxt "SettingsScreen"
+msgid "Data"
+msgstr "Données"
+
+msgctxt "SettingsScreen"
+msgid "Delete"
+msgstr "Supprimer"
+
+msgctxt "SettingsScreen"
+msgid "Delete everything"
+msgstr "Tout supprimer"
+
+msgctxt "SettingsScreen"
+msgid "Delete everything?"
+msgstr "Tout supprimer ?"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect"
+msgstr "Déconnecter"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect Slack"
+msgstr "Déconnecter Slack"
+
+msgctxt "SettingsScreen"
+msgid "Disconnect calendar"
+msgstr "Déconnecter le calendrier"
+
+msgctxt "SettingsScreen"
+msgid "During focus steps"
+msgstr "Pendant les étapes de concentration"
+
+msgctxt "SettingsScreen"
+msgid "Export"
+msgstr "Exporter"
+
+msgctxt "SettingsScreen"
+msgid "Finish"
+msgstr "Fin"
+
+msgctxt "SettingsScreen"
+msgid "Focus"
+msgstr "Concentration"
+
+msgctxt "SettingsScreen"
+msgid "Focusing"
+msgstr "En pleine concentration"
+
+msgctxt "SettingsScreen"
+msgid "For alerts and scenes: MP3, WAV, FLAC, OGG, or M4A. Midmari keeps its own copy."
+msgstr "Pour les alertes et les scènes : MP3, WAV, FLAC, OGG ou M4A. Midmari garde sa propre copie."
+
+msgctxt "SettingsScreen"
+msgid "For presets and new routines"
+msgstr "Pour les routines prédéfinies et les nouvelles routines"
+
+msgctxt "SettingsScreen"
+msgid "General"
+msgstr "Général"
+
+msgctxt "SettingsScreen"
+msgid "Hold two of these keys: {}. Then press another key"
+msgstr "Maintenez deux des touches suivantes enfoncées : {}. Appuyez ensuite sur une autre touche"
+
+msgctxt "SettingsScreen"
+msgid "Import"
+msgstr "Importer"
+
+msgctxt "SettingsScreen"
+msgid "Keep"
+msgstr "Garder"
+
+msgctxt "SettingsScreen"
+msgid "Keep current shortcut"
+msgstr "Garder le raccourci actuel"
+
+msgctxt "SettingsScreen"
+msgid "Keep everything"
+msgstr "Tout garder"
+
+msgctxt "SettingsScreen"
+msgid "Keep the screen awake"
+msgstr "Garder l’écran allumé"
+
+msgctxt "SettingsScreen"
+msgid "Keep {}"
+msgstr "Garder {}"
+
+msgctxt "SettingsScreen"
+msgid "Language"
+msgstr "Langue"
+
+msgctxt "SettingsScreen"
+msgid "Light"
+msgstr "Clair"
+
+msgctxt "SettingsScreen"
+msgid "Loading calendar"
+msgstr "Chargement du calendrier"
+
+msgctxt "SettingsScreen"
+msgid "Loading sound"
+msgstr "Chargement du son"
+
+msgctxt "SettingsScreen"
+msgid "Mute when other apps play"
+msgstr "Couper le son si une autre app en diffuse"
+
+msgctxt "SettingsScreen"
+msgid "Mutes scenes while another app plays audio"
+msgstr "Coupe le son des scènes lorsqu’une autre app diffuse du son"
+
+msgctxt "SettingsScreen"
+msgid "None"
+msgstr "Sans"
+
+msgctxt "SettingsScreen"
+msgid "Not available on this system"
+msgstr "Non disponible sur ce système"
+
+msgctxt "SettingsScreen"
+msgid "Not available on this system. Add Midmari to your startup apps manually."
+msgstr "Non disponible sur ce système. Ajoutez Midmari manuellement aux apps de démarrage."
+
+msgctxt "SettingsScreen"
+msgid "Notifications"
+msgstr "Notifications"
+
+msgctxt "SettingsScreen"
+msgid "Open System Settings"
+msgstr "Ouvrir les réglages système"
+
+msgctxt "SettingsScreen"
+msgid "Open at login"
+msgstr "Ouvrir à l’ouverture de session"
+
+msgctxt "SettingsScreen"
+msgid "Paste"
+msgstr "Coller"
+
+msgctxt "SettingsScreen"
+msgid "Paste a calendar link"
+msgstr "Collez un lien de calendrier"
+
+msgctxt "SettingsScreen"
+msgid "Paste a calendar link (ICS). It's kept in your system's secure storage."
+msgstr "Collez un lien de calendrier (ICS). Il sera conservé dans le stockage sécurisé de votre appareil."
+
+msgctxt "SettingsScreen"
+msgid "Pause Slack notifications"
+msgstr "Suspendre les notifications Slack"
+
+msgctxt "SettingsScreen"
+msgid "Play {}"
+msgstr "Lire {}"
+
+msgctxt "SettingsScreen"
+msgid "Preview"
+msgstr "Écouter"
+
+msgctxt "SettingsScreen"
+msgid "Preview {}"
+msgstr "Écouter : {}"
+
+msgctxt "SettingsScreen"
+msgid "Rain and other background sounds"
+msgstr "Pluie et autres sons d’ambiance"
+
+msgctxt "SettingsScreen"
+msgid "Reconnect Slack"
+msgstr "Reconnecter Slack"
+
+msgctxt "SettingsScreen"
+msgid "Reduce motion"
+msgstr "Réduire les animations"
+
+msgctxt "SettingsScreen"
+msgid "Reload {}"
+msgstr "Recharger {}"
+
+msgctxt "SettingsScreen"
+msgid "Remove"
+msgstr "Retirer"
+
+msgctxt "SettingsScreen"
+msgid "Remove shortcut"
+msgstr "Retirer le raccourci"
+
+msgctxt "SettingsScreen"
+msgid "Remove the calendar {}"
+msgstr "Retirer le calendrier {}"
+
+msgctxt "SettingsScreen"
+msgid "Remove {}"
+msgstr "Retirer {}"
+
+msgctxt "SettingsScreen"
+msgid "Remove {}?"
+msgstr "Retirer {} ?"
+
+msgctxt "SettingsScreen"
+msgid "Rest"
+msgstr "Repos"
+
+msgctxt "SettingsScreen"
+msgid "Save battery"
+msgstr "Économiser la batterie"
+
+msgctxt "SettingsScreen"
+msgid "Scene"
+msgstr "Scène"
+
+msgctxt "SettingsScreen"
+msgid "Scene sound"
+msgstr "Son des scènes"
+
+msgctxt "SettingsScreen"
+msgid "Scene volume"
+msgstr "Volume des scènes"
+
+msgctxt "SettingsScreen"
+msgid "Scenes"
+msgstr "Scènes"
+
+msgctxt "SettingsScreen"
+msgid "Set"
+msgstr "Définir"
+
+msgctxt "SettingsScreen"
+msgid "Set a shortcut"
+msgstr "Définir un raccourci"
+
+msgctxt "SettingsScreen"
+msgid "Settings"
+msgstr "Réglages"
+
+msgctxt "SettingsScreen"
+msgid "Short fades instead of animations"
+msgstr "Remplace les animations par de brefs fondus"
+
+msgctxt "SettingsScreen"
+msgid "Shortcut"
+msgstr "Raccourci"
+
+msgctxt "SettingsScreen"
+msgid "Shows that you're focusing and pauses Slack notifications"
+msgstr "Indique que vous êtes en pleine concentration et suspend les notifications Slack"
+
+msgctxt "SettingsScreen"
+msgid "Slack"
+msgstr "Slack"
+
+msgctxt "SettingsScreen"
+msgid "Slack isn't available in this version of Midmari"
+msgstr "Slack n’est pas disponible dans cette version de Midmari"
+
+msgctxt "SettingsScreen"
+msgid "Sound"
+msgstr "Son"
+
+msgctxt "SettingsScreen"
+msgid "Start and pause from any app"
+msgstr "Démarrer et mettre en pause depuis n’importe quelle app"
+
+msgctxt "SettingsScreen"
+msgid "Status during focus"
+msgstr "Statut pendant la concentration"
+
+msgctxt "SettingsScreen"
+msgid "System"
+msgstr "Système"
+
+msgctxt "SettingsScreen"
+msgid "System permission"
+msgstr "Autorisation du système"
+
+msgctxt "SettingsScreen"
+msgid "The end time is added after your text"
+msgstr "L’heure de fin s’affiche à la suite"
+
+msgctxt "SettingsScreen"
+msgid "Theme"
+msgstr "Thème"
+
+msgctxt "SettingsScreen"
+msgid "Treadmills"
+msgstr "Tapis de course"
+
+msgctxt "SettingsScreen"
+msgid "Try again"
+msgstr "Réessayer"
+
+msgctxt "SettingsScreen"
+msgid "Turn on Midmari in your system's login items"
+msgstr "Activez Midmari dans les éléments d’ouverture de session de votre système"
+
+msgctxt "SettingsScreen"
+msgid "Turn this on for each routine separately."
+msgstr "Activez cette option séparément pour chaque routine."
+
+msgctxt "SettingsScreen"
+msgid "Turned on in your system settings"
+msgstr "Activé dans les réglages système"
+
+msgctxt "SettingsScreen"
+msgid "Turns off scene animations on battery power"
+msgstr "Désactive les animations des scènes sur batterie"
+
+msgctxt "SettingsScreen"
+msgid "Use Midmari without Slack"
+msgstr "Utiliser Midmari sans Slack"
+
+msgctxt "SettingsScreen"
+msgid "View all treadmills or add one"
+msgstr "Voir tous les tapis de course ou en ajouter un"
+
+msgctxt "SettingsScreen"
+msgid "View and edit all scenes"
+msgstr "Voir toutes les scènes et les modifier"
+
+msgctxt "SettingsScreen"
+msgid "Volume"
+msgstr "Volume"
+
+msgctxt "SettingsScreen"
+msgid "Waiting for your permission"
+msgstr "En attente de votre autorisation"
+
+msgctxt "SettingsScreen"
+msgid "While Midmari is on screen"
+msgstr "Tant que Midmari est à l’écran"
+
+msgctxt "SettingsScreen"
+msgid "While the window is open or a session is running"
+msgstr "Tant que la fenêtre est ouverte ou qu’une séance est en cours"
+
+msgctxt "SettingsScreen"
+msgid "Workday ends"
+msgstr "Fin de journée de travail"
+
+msgctxt "SettingsScreen"
+msgid "Workday starts"
+msgstr "Début de journée de travail"
+
+msgctxt "SettingsScreen"
+msgid "Yes, delete everything"
+msgstr "Oui, tout supprimer"
+
+msgctxt "SettingsScreen"
+msgid "Yes, remove {}"
+msgstr "Oui, retirer {}"
+
+msgctxt "SettingsScreen"
+msgid "Your day"
+msgstr "Votre journée"
+
+msgctxt "SettingsScreen"
+msgid "Your sounds"
+msgstr "Vos sons"
+
+msgctxt "SettingsScreen"
+msgid "Your system doesn't support shortcuts for all apps. The mini window has the same controls."
+msgstr "Votre système ne prend pas en charge les raccourcis utilisables dans toutes les apps. La mini-fenêtre propose les mêmes commandes."
+
+msgctxt "SettingsScreen"
+msgid "Your system doesn't tell Midmari when other apps play audio"
+msgstr "Votre système n’indique pas à Midmari quand d’autres apps diffusent du son"
+
+msgctxt "SettingsScreen"
+msgid "end of workday"
+msgstr "fin de la journée de travail"
+
+msgctxt "SettingsScreen"
+msgid "start of workday"
+msgstr "début de la journée de travail"
+
+msgctxt "SettingsScreen"
+msgid "{}. This can't be undone."
+msgstr "{}. Cette action est irréversible."
+
+msgctxt "Sounds"
+msgid "Bell"
+msgstr "Cloche"
+
+msgctxt "Sounds"
+msgid "Soft chime"
+msgstr "Carillon doux"
+
+msgctxt "Sounds"
+msgid "Whistle"
+msgstr "Sifflet"
+
+msgctxt "StatsScreen"
+msgid "Loading your history"
+msgstr "Chargement de votre historique"
+
+msgctxt "StepCard"
+msgid "Delete {}"
+msgstr "Supprimer {}"
+
+msgctxt "StepCard"
+msgid "Faster, {}"
+msgstr "Plus vite, {}"
+
+msgctxt "StepCard"
+msgid "Focus"
+msgstr "Concentration"
+
+msgctxt "StepCard"
+msgid "Move {} down"
+msgstr "Descendre {}"
+
+msgctxt "StepCard"
+msgid "Move {} up"
+msgstr "Monter {}"
+
+msgctxt "StepCard"
+msgid "Rest"
+msgstr "Repos"
+
+msgctxt "StepCard"
+msgid "Scene"
+msgstr "Scène"
+
+msgctxt "StepCard"
+msgid "Slower, {}"
+msgstr "Moins vite, {}"
+
+msgctxt "StepCard"
+msgid "Speed"
+msgstr "Vitesse"
+
+msgctxt "StepCard"
+msgid "Start this step manually"
+msgstr "Démarrer cette étape manuellement"
+
+msgctxt "StepCard"
+msgid "Step {} name"
+msgstr "Nom de l’étape {}"
+
+msgctxt "StepCard"
+msgid "Use the treadmill for this step"
+msgstr "Utiliser le tapis pour cette étape"
+
+msgctxt "StepCard"
+msgid "time for {}"
+msgstr "durée de {}"
+
+msgctxt "StepCard"
+msgid "{} km/h"
+msgstr "{} km/h"
+
+msgctxt "Stepper"
+msgid "Less, {}"
+msgstr "Moins, {}"
+
+msgctxt "Stepper"
+msgid "More, {}"
+msgstr "Plus, {}"
+
+msgctxt "Summary"
+msgid "How did it go?"
+msgstr "Comment ça s’est passé ?"
+
+msgctxt "Summary"
+msgid "Note"
+msgstr "Note"
+
+msgctxt "Summary"
+msgid "{} is done"
+msgstr "{} : séance terminée"
+
+msgctxt "TaskCard"
+msgid "Start {}"
+msgstr "Démarrer : {}"
+
+msgctxt "TaskCard"
+msgid "{} is done"
+msgstr "{} : séance terminée"
+
+msgctxt "Tasks"
+msgid "Add task"
+msgstr "Ajouter une tâche"
+
+msgctxt "Tasks"
+msgid "Delete completed tasks"
+msgstr "Supprimer les tâches terminées"
+
+msgctxt "Tasks"
+msgid "New task"
+msgstr "Nouvelle tâche"
+
+msgctxt "Tasks"
+msgid "No tasks yet. Link a task to a routine, and Midmari suggests when to do it."
+msgstr "Pas encore de tâche. Associez une tâche à une routine pour que Midmari vous propose un créneau pour la réaliser."
+
+msgctxt "Tasks"
+msgid "Tasks"
+msgstr "Tâches"
+
+msgctxt "TimerWindow"
+msgid "1 minute"
+msgstr "1 minute"
+
+msgctxt "TimerWindow"
+msgid "About Midmari"
+msgstr "À propos de Midmari"
+
+msgctxt "TimerWindow"
+msgid "Add 1 minute"
+msgstr "Ajouter 1 minute"
+
+msgctxt "TimerWindow"
+msgid "Appearance"
+msgstr "Apparence"
+
+msgctxt "TimerWindow"
+msgid "Back"
+msgstr "Retour"
+
+msgctxt "TimerWindow"
+msgid "Done"
+msgstr "Terminé"
+
+msgctxt "TimerWindow"
+msgid "Faster, {}"
+msgstr "Plus vite, {}"
+
+msgctxt "TimerWindow"
+msgid "Full screen"
+msgstr "Plein écran"
+
+msgctxt "TimerWindow"
+msgid "Hide Midmari"
+msgstr "Masquer Midmari"
+
+msgctxt "TimerWindow"
+msgid "Hide others"
+msgstr "Masquer les autres"
+
+msgctxt "TimerWindow"
+msgid "Hide today"
+msgstr "Masquer la vue Aujourd’hui"
+
+msgctxt "TimerWindow"
+msgid "Hold to unlock"
+msgstr "Maintenir pour déverrouiller"
+
+msgctxt "TimerWindow"
+msgid "Keep the screen awake"
+msgstr "Garder l’écran allumé"
+
+msgctxt "TimerWindow"
+msgid "Landscape, compact"
+msgstr "Paysage, compact"
+
+msgctxt "TimerWindow"
+msgid "Landscape, large"
+msgstr "Paysage, grand format"
+
+msgctxt "TimerWindow"
+msgid "Light mode"
+msgstr "Mode clair"
+
+msgctxt "TimerWindow"
+msgid "Lock screen"
+msgstr "Verrouiller l’écran"
+
+msgctxt "TimerWindow"
+msgid "Mini window"
+msgstr "Mini-fenêtre"
+
+msgctxt "TimerWindow"
+msgid "Portrait, small"
+msgstr "Portrait, petit format"
+
+msgctxt "TimerWindow"
+msgid "Portrait, tall"
+msgstr "Portrait, allongé"
+
+msgctxt "TimerWindow"
+msgid "Previous step"
+msgstr "Étape précédente"
+
+msgctxt "TimerWindow"
+msgid "Quit Midmari"
+msgstr "Quitter Midmari"
+
+msgctxt "TimerWindow"
+msgid "Reduce motion"
+msgstr "Réduire les animations"
+
+msgctxt "TimerWindow"
+msgid "Rest 5 min"
+msgstr "Repos 5 min"
+
+msgctxt "TimerWindow"
+msgid "Routine"
+msgstr "Routine"
+
+msgctxt "TimerWindow"
+msgid "Scene"
+msgstr "Scène"
+
+msgctxt "TimerWindow"
+msgid "Services"
+msgstr "Services"
+
+msgctxt "TimerWindow"
+msgid "Settings"
+msgstr "Réglages"
+
+msgctxt "TimerWindow"
+msgid "Show all"
+msgstr "Tout afficher"
+
+msgctxt "TimerWindow"
+msgid "Show today"
+msgstr "Afficher la vue Aujourd’hui"
+
+msgctxt "TimerWindow"
+msgid "Size"
+msgstr "Taille"
+
+msgctxt "TimerWindow"
+msgid "Skip"
+msgstr "Passer"
+
+msgctxt "TimerWindow"
+msgid "Skip step"
+msgstr "Passer l’étape"
+
+msgctxt "TimerWindow"
+msgid "Slower, {}"
+msgstr "Moins vite, {}"
+
+msgctxt "TimerWindow"
+msgid "Stop"
+msgstr "Arrêter"
+
+msgctxt "TimerWindow"
+msgid "Switch to dark mode"
+msgstr "Passer en mode sombre"
+
+msgctxt "TimerWindow"
+msgid "Switch to light mode"
+msgstr "Passer en mode clair"
+
+msgctxt "TimerWindow"
+msgid "Today"
+msgstr "Aujourd’hui"
+
+msgctxt "Title"
+msgid "Stats"
+msgstr "Statistiques"
+
+msgctxt "TitleBar"
+msgid "Back to {}"
+msgstr "Retour à {}"
+
+msgctxt "Tray"
+msgid "Add 1 minute"
+msgstr "Ajouter 1 minute"
+
+msgctxt "Tray"
+msgid "Keep the screen awake"
+msgstr "Garder l’écran allumé"
+
+msgctxt "Tray"
+msgid "Mini window"
+msgstr "Mini-fenêtre"
+
+msgctxt "Tray"
+msgid "Open Midmari"
+msgstr "Ouvrir Midmari"
+
+msgctxt "Tray"
+msgid "Quit"
+msgstr "Quitter"
+
+msgctxt "Tray"
+msgid "Settings"
+msgstr "Réglages"
+
+msgctxt "Tray"
+msgid "Skip step"
+msgstr "Passer l’étape"
+
+msgctxt "Tray"
+msgid "Start {}"
+msgstr "Démarrer : {}"
+
+msgctxt "Tray"
+msgid "Stop"
+msgstr "Arrêter"
+
+msgctxt "WelcomeScreen"
+msgid "Choose your first routine"
+msgstr "Choisissez votre première routine"
+
+msgctxt "WelcomeScreen"
+msgid "Explore first"
+msgstr "Découvrir l’app d’abord"
+
+msgctxt "WelcomeScreen"
+msgid "Start"
+msgstr "Démarrer"
+
+msgctxt "WelcomeScreen"
+msgid "Start {}"
+msgstr "Démarrer : {}"
+
+msgctxt "WelcomeScreen"
+msgid "Study"
+msgstr "Étude"
+
+msgctxt "WelcomeScreen"
+msgid "Training"
+msgstr "Entraînement"
+
+msgctxt "WelcomeScreen"
+msgid "Welcome"
+msgstr "Bienvenue"
+
+msgctxt "WelcomeScreen"
+msgid "Work"
+msgstr "Travail"
+
+msgctxt "WelcomeScreen"
+msgid "You can change it later or create your own."
+msgstr "Vous pourrez la modifier plus tard ou créer la vôtre."
+
+msgctxt "Words"
+msgid "1 of {0}"
+msgstr "1 sur {0}"
+
+msgctxt "Words"
+msgid "< 1 min"
+msgstr "< 1 min"
+
+msgctxt "Words"
+msgid "Access wasn't granted in your browser"
+msgstr "L’accès n’a pas été autorisé dans votre navigateur"
+
+msgctxt "Words"
+msgid "Add note"
+msgstr "Ajouter une note"
+
+msgctxt "Words"
+msgid "Added manually"
+msgstr "Ajoutée manuellement"
+
+msgctxt "Words"
+msgid "Added to your history"
+msgstr "Séance ajoutée à l’historique"
+
+msgctxt "Words"
+msgid "Added {0}"
+msgstr "Ajouté : {0}"
+
+msgctxt "Words"
+msgid "Added {0} at {1}"
+msgstr "Ajouté : {0} à {1}"
+
+msgctxt "Words"
+msgid "Allow it in your system settings."
+msgstr "Autorisez-le dans les réglages de votre système."
+
+msgctxt "Words"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "Words"
+msgid "Another app is blocking Slack sign-in"
+msgstr "Une autre app bloque la connexion à Slack"
+
+msgctxt "Words"
+msgid "Another app is using it. Close your treadmill's app on your phone."
+msgstr "Une autre app l’utilise. Fermez l’app de votre tapis de course sur votre téléphone."
+
+msgctxt "Words"
+msgid "Another app is using the treadmill"
+msgstr "Une autre app utilise le tapis de course"
+
+msgctxt "Words"
+msgid "Another app uses this shortcut. Choose another one."
+msgstr "Une autre app utilise ce raccourci. Choisissez-en un autre."
+
+msgctxt "Words"
+msgid "Automatic"
+msgstr "Automatique"
+
+msgctxt "Words"
+msgid "Autumn forest"
+msgstr "Forêt d’automne"
+
+msgctxt "Words"
+msgid "Bell"
+msgstr "Cloche"
+
+msgctxt "Words"
+msgid "Blocked in your system settings"
+msgstr "Blocage dans les réglages système"
+
+msgctxt "Words"
+msgid "Bluetooth is off"
+msgstr "Le Bluetooth est désactivé"
+
+msgctxt "Words"
+msgid "Bluetooth is off. Press Stop on the treadmill"
+msgstr "Le Bluetooth est désactivé. Appuyez sur le bouton Stop du tapis"
+
+msgctxt "Words"
+msgid "Bluetooth isn't working"
+msgstr "Le Bluetooth ne fonctionne pas"
+
+msgctxt "Words"
+msgid "Bluetooth isn't working. Try again."
+msgstr "Le Bluetooth ne fonctionne pas. Réessayez."
+
+msgctxt "Words"
+msgid "Browser sign-in timed out"
+msgstr "Le délai de connexion dans le navigateur a expiré"
+
+msgctxt "Words"
+msgid "Bubbles and fish"
+msgstr "Bulles et poissons"
+
+msgctxt "Words"
+msgid "Category"
+msgstr "Catégorie"
+
+msgctxt "Words"
+msgid "Change to {0}"
+msgstr "Passer à {0}"
+
+msgctxt "Words"
+msgid "Changed"
+msgstr "Modifiée"
+
+msgctxt "Words"
+msgid "Choose 1 to 99 rounds."
+msgstr "Choisissez de 1 à 99 cycles."
+
+msgctxt "Words"
+msgid "Choose a picture"
+msgstr "Choisir une image"
+
+msgctxt "Words"
+msgid "Choose a sound"
+msgstr "Choisir un son"
+
+msgctxt "Words"
+msgid "Choose an exported file"
+msgstr "Choisir un fichier exporté"
+
+msgctxt "Words"
+msgid "Close your treadmill's app on your phone, then try again."
+msgstr "Fermez l’app de votre tapis de course sur votre téléphone, puis réessayez."
+
+msgctxt "Words"
+msgid "Connect"
+msgstr "Connecter"
+
+msgctxt "Words"
+msgid "Connect Slack in Settings first"
+msgstr "Connectez d’abord Slack dans les réglages"
+
+msgctxt "Words"
+msgid "Connect your calendar to see your meetings here and plan around them."
+msgstr "Connectez votre calendrier pour voir vos réunions ici et organiser votre journée en conséquence."
+
+msgctxt "Words"
+msgid "Connected"
+msgstr "Connecté"
+
+msgctxt "Words"
+msgid "Connected to Slack"
+msgstr "Connexion à Slack établie"
+
+msgctxt "Words"
+msgid "Connected. Start when you're ready."
+msgstr "Connecté. Démarrez quand vous le souhaitez."
+
+msgctxt "Words"
+msgid "Connecting"
+msgstr "Connexion en cours"
+
+msgctxt "Words"
+msgid "Connecting takes a few seconds if your treadmill is on."
+msgstr "La connexion prend quelques secondes si votre tapis est allumé."
+
+msgctxt "Words"
+msgid "Connecting to {0}"
+msgstr "Connexion à {0}"
+
+msgctxt "Words"
+msgid "Connection lost"
+msgstr "Connexion perdue"
+
+msgctxt "Words"
+msgid "Connects when a session starts"
+msgstr "Se connecte au début d’une séance"
+
+msgctxt "Words"
+msgid "Continue"
+msgstr "Continuer"
+
+msgctxt "Words"
+msgid "Continue without it"
+msgstr "Continuer sans cette option"
+
+msgctxt "Words"
+msgid "Control, Alt, and Super"
+msgstr "Ctrl, Alt et Super"
+
+msgctxt "Words"
+msgid "Control, Alt, and Windows"
+msgstr "Ctrl, Alt et Windows"
+
+msgctxt "Words"
+msgid "Control, Option, and Command"
+msgstr "Contrôle, Option et Commande"
+
+msgctxt "Words"
+msgid "Couldn't find a folder to save the file in"
+msgstr "Aucun dossier trouvé pour enregistrer le fichier"
+
+msgctxt "Words"
+msgid "Couldn't import the picture"
+msgstr "Impossible d’importer l’image"
+
+msgctxt "Words"
+msgid "Couldn't import the sound"
+msgstr "Impossible d’importer le son"
+
+msgctxt "Words"
+msgid "Couldn't load the calendar from {0}."
+msgstr "Impossible de charger le calendrier à partir de {0}."
+
+msgctxt "Words"
+msgid "Couldn't load your history. The timer still works."
+msgstr "Impossible de charger votre historique. Le minuteur fonctionne toujours."
+
+msgctxt "Words"
+msgid "Couldn't reach the calendar"
+msgstr "Impossible d’accéder au calendrier"
+
+msgctxt "Words"
+msgid "Couldn't retrieve the saved calendar link"
+msgstr "Impossible de récupérer le lien de calendrier enregistré"
+
+msgctxt "Words"
+msgid "Couldn't save the file"
+msgstr "Impossible d’enregistrer le fichier"
+
+msgctxt "Words"
+msgid "Couldn't save the last change"
+msgstr "Impossible d’enregistrer la dernière modification"
+
+msgctxt "Words"
+msgid "Couldn't save your sign-in securely"
+msgstr "Impossible d’enregistrer vos données de connexion de manière sécurisée"
+
+msgctxt "Words"
+msgid "Couldn't securely save the calendar link"
+msgstr "Impossible d’enregistrer le lien du calendrier de manière sécurisée"
+
+msgctxt "Words"
+msgid "Couldn't set the treadmill speed"
+msgstr "Impossible de régler la vitesse du tapis"
+
+msgctxt "Words"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgctxt "Words"
+msgid "Custom"
+msgstr "Personnalisée"
+
+msgctxt "Words"
+msgid "Custom routines"
+msgstr "Routines personnalisées"
+
+msgctxt "Words"
+msgid "Date"
+msgstr "Date"
+
+msgctxt "Words"
+msgid "Default, connected"
+msgstr "Par défaut, connecté"
+
+msgctxt "Words"
+msgid "Default, connecting"
+msgstr "Par défaut, connexion en cours"
+
+msgctxt "Words"
+msgid "Default, nearby"
+msgstr "Par défaut, à proximité"
+
+msgctxt "Words"
+msgid "Default, not connected"
+msgstr "Par défaut, non connecté"
+
+msgctxt "Words"
+msgid "Default. {0}"
+msgstr "Par défaut. {0}"
+
+msgctxt "Words"
+msgid "Deleted {0}"
+msgstr "Supprimé : {0}"
+
+msgctxt "Words"
+msgid "Deleted {0} from your history"
+msgstr "Supprimé de l’historique : {0}"
+
+msgctxt "Words"
+msgid "Deleted {n} task"
+msgid_plural "Deleted {n} tasks"
+msgstr[0] "{n} tâche supprimée"
+msgstr[1] "{n} tâches supprimées"
+
+msgctxt "Words"
+msgid "Desert stars"
+msgstr "Étoiles du désert"
+
+msgctxt "Words"
+msgid "Distance (m)"
+msgstr "Distance (m)"
+
+msgctxt "Words"
+msgid "Doesn't repeat"
+msgstr "Ne se répète pas"
+
+msgctxt "Words"
+msgid "Down"
+msgstr "Bas"
+
+msgctxt "Words"
+msgid "Drifting sand"
+msgstr "Sable au vent"
+
+msgctxt "Words"
+msgid "Due today"
+msgstr "Pour aujourd’hui"
+
+msgctxt "Words"
+msgid "Due tomorrow"
+msgstr "Pour demain"
+
+msgctxt "Words"
+msgid "Due {0}"
+msgstr "Pour le {0}"
+
+msgctxt "Words"
+msgid "Ends {0}"
+msgstr "Se termine à {0}"
+
+msgctxt "Words"
+msgid "Enter minutes and seconds, such as 2:00. A step can be 5 seconds to 180 minutes long."
+msgstr "Saisissez les minutes et les secondes, par exemple 2:00. Une étape peut durer de 5 secondes à 180 minutes."
+
+msgctxt "Words"
+msgid "Evening hills"
+msgstr "Collines du soir"
+
+msgctxt "Words"
+msgid "Every Friday"
+msgstr "Tous les vendredis"
+
+msgctxt "Words"
+msgid "Every Monday"
+msgstr "Tous les lundis"
+
+msgctxt "Words"
+msgid "Every Saturday"
+msgstr "Tous les samedis"
+
+msgctxt "Words"
+msgid "Every Sunday"
+msgstr "Tous les dimanches"
+
+msgctxt "Words"
+msgid "Every Thursday"
+msgstr "Tous les jeudis"
+
+msgctxt "Words"
+msgid "Every Tuesday"
+msgstr "Tous les mardis"
+
+msgctxt "Words"
+msgid "Every Wednesday"
+msgstr "Tous les mercredis"
+
+msgctxt "Words"
+msgid "Every day"
+msgstr "Tous les jours"
+
+msgctxt "Words"
+msgid "Every weekday"
+msgstr "Du lundi au vendredi"
+
+msgctxt "Words"
+msgid "Fast"
+msgstr "Rapide"
+
+msgctxt "Words"
+msgid "Fireflies"
+msgstr "Lucioles"
+
+msgctxt "Words"
+msgid "Focus"
+msgstr "Concentration"
+
+msgctxt "Words"
+msgid "Focus time (min)"
+msgstr "Temps de concentration (min)"
+
+msgctxt "Words"
+msgid "Focusing"
+msgstr "En pleine concentration"
+
+msgctxt "Words"
+msgid "For {0}"
+msgstr "Pour {0}"
+
+msgctxt "Words"
+msgid "Free time"
+msgstr "Créneau libre"
+
+msgctxt "Words"
+msgid "Fri"
+msgstr "ven."
+
+msgctxt "Words"
+msgid "Friday"
+msgstr "vendredi"
+
+msgctxt "Words"
+msgid "Same as routine"
+msgstr "Comme la routine"
+
+msgctxt "Words"
+msgid "Get ready"
+msgstr "Préparation"
+
+msgctxt "Words"
+msgid "Goal deleted"
+msgstr "Objectif supprimé"
+
+msgctxt "Words"
+msgid "Goal reached, {0} this week"
+msgstr "Objectif atteint, {0} cette semaine"
+
+msgctxt "Words"
+msgid "Goal reached, {0} today"
+msgstr "Objectif atteint, {0} aujourd’hui"
+
+msgctxt "Words"
+msgid "Goal: {0} a day"
+msgstr "Objectif : {0} par jour"
+
+msgctxt "Words"
+msgid "Goal: {0} on weekdays"
+msgstr "Objectif : {0} du lundi au vendredi"
+
+msgctxt "Words"
+msgid "Hold"
+msgstr "Tenir"
+
+msgctxt "Words"
+msgid "Hold two of these keys: {0}"
+msgstr "Maintenez deux des touches suivantes enfoncées : {0}"
+
+msgctxt "Words"
+msgid "If you stop now, {0} will be saved."
+msgstr "Si vous arrêtez maintenant, la durée enregistrée sera de {0}."
+
+msgctxt "Words"
+msgid "Interval walk"
+msgstr "Marche fractionnée"
+
+msgctxt "Words"
+msgid "Keep it"
+msgstr "Garder"
+
+msgctxt "Words"
+msgid "Lantern night"
+msgstr "Nuit des lanternes"
+
+msgctxt "Words"
+msgid "Lanterns"
+msgstr "Lanternes"
+
+msgctxt "Words"
+msgid "Lap {0}"
+msgstr "Tour {0}"
+
+msgctxt "Words"
+msgid "Last step"
+msgstr "Dernière étape"
+
+msgctxt "Words"
+msgid "Last {0} days"
+msgstr "{0} derniers jours"
+
+msgctxt "Words"
+msgid "Lasts {0}."
+msgstr "Dure {0}."
+
+msgctxt "Words"
+msgid "Leaves"
+msgstr "Feuilles"
+
+msgctxt "Words"
+msgid "Left"
+msgstr "Gauche"
+
+msgctxt "Words"
+msgid "Left leg"
+msgstr "Jambe gauche"
+
+msgctxt "Words"
+msgid "Loading"
+msgstr "Chargement"
+
+msgctxt "Words"
+msgid "Long rest"
+msgstr "Repos long"
+
+msgctxt "Words"
+msgid "Lunges"
+msgstr "Fentes"
+
+msgctxt "Words"
+msgid "Meeting"
+msgstr "Réunion"
+
+msgctxt "Words"
+msgid "Meetings last updated at {0}."
+msgstr "Réunions mises à jour à {0}."
+
+msgctxt "Words"
+msgid "Midmari can see your calendar and add your planned routines"
+msgstr "Midmari peut consulter votre calendrier et y ajouter vos routines planifiées"
+
+msgctxt "Words"
+msgid "Midmari can see your calendar but can't change it"
+msgstr "Midmari peut consulter votre calendrier, mais pas le modifier"
+
+msgctxt "Words"
+msgid "Midmari can't access your calendar. You can still plan routines and add meetings manually."
+msgstr "Midmari n’a pas accès à votre calendrier. Vous pouvez toujours planifier des routines et ajouter des réunions manuellement."
+
+msgctxt "Words"
+msgid "Midmari can't use Bluetooth"
+msgstr "Midmari ne peut pas utiliser le Bluetooth"
+
+msgctxt "Words"
+msgid "Midmari closed during a walk. It will stop the treadmill when it reconnects."
+msgstr "L’app Midmari s’est fermée pendant votre marche. Elle arrêtera le tapis dès qu’elle s’y reconnectera."
+
+msgctxt "Words"
+msgid "Midmari couldn't keep running in the background, so the treadmill is stopping."
+msgstr "Midmari n’a pas pu continuer à fonctionner en arrière-plan. Le tapis est en cours d’arrêt."
+
+msgctxt "Words"
+msgid "Midmari files"
+msgstr "Fichiers Midmari"
+
+msgctxt "Words"
+msgid "Midmari keeps sending stop commands until the treadmill stops."
+msgstr "Midmari envoie des commandes d’arrêt jusqu’à ce que le tapis s’arrête."
+
+msgctxt "Words"
+msgid "Midmari needs Bluetooth to find your treadmill"
+msgstr "Midmari a besoin du Bluetooth pour trouver votre tapis de course"
+
+msgctxt "Words"
+msgid "Midmari sent a stop command. Check the safety key, then try again."
+msgstr "Midmari a envoyé une commande d’arrêt. Vérifiez la clé de sécurité, puis réessayez."
+
+msgctxt "Words"
+msgid "Mon"
+msgstr "lun."
+
+msgctxt "Words"
+msgid "Monday"
+msgstr "lundi"
+
+msgctxt "Words"
+msgid "Move it to {0}"
+msgstr "Déplacer à {0}"
+
+msgctxt "Words"
+msgid "Moved {0} to {1}"
+msgstr "Nouvel horaire pour {0} : {1}"
+
+msgctxt "Words"
+msgid "My scene"
+msgstr "Ma scène"
+
+msgctxt "Words"
+msgid "My sound"
+msgstr "Mon son"
+
+msgctxt "Words"
+msgid "My {0}"
+msgstr "{0} (ma version)"
+
+msgctxt "Words"
+msgid "Nearby"
+msgstr "À proximité"
+
+msgctxt "Words"
+msgid "New routine"
+msgstr "Nouvelle routine"
+
+msgctxt "Words"
+msgid "Next: {0}, {1}"
+msgstr "Ensuite : {0}, {1}"
+
+msgctxt "Words"
+msgid "Next: {0}, {1} at {2} km/h"
+msgstr "Ensuite : {0}, {1} à {2} km/h"
+
+msgctxt "Words"
+msgid "Night train"
+msgstr "Train de nuit"
+
+msgctxt "Words"
+msgid "No date"
+msgstr "Sans date"
+
+msgctxt "Words"
+msgid "No new treadmills found nearby. Turn yours on and close any other apps using it."
+msgstr "Aucun nouveau tapis détecté à proximité. Allumez le vôtre et fermez les autres apps qui l’utilisent."
+
+msgctxt "Words"
+msgid "No scene"
+msgstr "Aucune scène"
+
+msgctxt "Words"
+msgid "No streak yet"
+msgstr "Pas encore de série"
+
+msgctxt "Words"
+msgid "None"
+msgstr "Sans"
+
+msgctxt "Words"
+msgid "Northern lights"
+msgstr "Aurores boréales"
+
+msgctxt "Words"
+msgid "Not available on this system"
+msgstr "Non disponible sur ce système"
+
+msgctxt "Words"
+msgid "Not connected"
+msgstr "Non connecté"
+
+msgctxt "Words"
+msgid "Not found. Turn it on, stay close to it, and close Midmari on any other phone."
+msgstr "Introuvable. Allumez-le, restez à proximité et fermez Midmari sur tout autre téléphone."
+
+msgctxt "Words"
+msgid "Not now"
+msgstr "Pas maintenant"
+
+msgctxt "Words"
+msgid "Not responding"
+msgstr "Ne répond pas"
+
+msgctxt "Words"
+msgid "Not responding. Last updated at {0}."
+msgstr "Ne répond pas. Dernière mise à jour à {0}."
+
+msgctxt "Words"
+msgid "Not responding. Sessions continue without it."
+msgstr "Ne répond pas. Les séances continuent sans cette connexion."
+
+msgctxt "Words"
+msgid "Note"
+msgstr "Note"
+
+msgctxt "Words"
+msgid "Nothing here."
+msgstr "Il n’y a rien ici."
+
+msgctxt "Words"
+msgid "Nothing new in this file"
+msgstr "Rien de nouveau dans ce fichier"
+
+msgctxt "Words"
+msgid "Nothing planned"
+msgstr "Rien de prévu"
+
+msgctxt "Words"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "Words"
+msgid "Open"
+msgstr "Ouvrir"
+
+msgctxt "Words"
+msgid "Open Midmari to keep receiving alerts."
+msgstr "Ouvrez Midmari pour continuer à recevoir les alertes."
+
+msgctxt "Words"
+msgid "Open Midmari to see the step"
+msgstr "Ouvrez Midmari pour voir l’étape"
+
+msgctxt "Words"
+msgid "Open System Settings"
+msgstr "Ouvrir les réglages système"
+
+msgctxt "Words"
+msgid "Open settings"
+msgstr "Ouvrir les réglages"
+
+msgctxt "Words"
+msgid "Open the timer"
+msgstr "Ouvrir le minuteur"
+
+msgctxt "Words"
+msgid "Original"
+msgstr "D’origine"
+
+msgctxt "Words"
+msgid "Others see you as busy during today's planned routines"
+msgstr "Les autres voient que vous êtes indisponible pendant les routines prévues aujourd’hui"
+
+msgctxt "Words"
+msgid "Overdue"
+msgstr "En retard"
+
+msgctxt "Words"
+msgid "Overlaps with {0}"
+msgstr "Chevauche {0}"
+
+msgctxt "Words"
+msgid "Paste a calendar link starting with https:// or webcal://"
+msgstr "Collez un lien de calendrier commençant par https:// ou webcal://"
+
+msgctxt "Words"
+msgid "Pause"
+msgstr "Pause"
+
+msgctxt "Words"
+msgid "Paused"
+msgstr "En pause"
+
+msgctxt "Words"
+msgid "Paused, {0} left"
+msgstr "En pause, il reste {0}"
+
+msgctxt "Words"
+msgid "Paused: {0}, {1}"
+msgstr "En pause : {0}, {1}"
+
+msgctxt "Words"
+msgid "Paused: {0}."
+msgstr "En pause : {0}."
+
+msgctxt "Words"
+msgid "Pauses the session"
+msgstr "Met la séance en pause"
+
+msgctxt "Words"
+msgid "Petals"
+msgstr "Pétales"
+
+msgctxt "Words"
+msgid "Pictures"
+msgstr "Images"
+
+msgctxt "Words"
+msgid "Planned in Midmari"
+msgstr "Planifiée dans Midmari"
+
+msgctxt "Words"
+msgid "Planned routine"
+msgstr "Routine planifiée"
+
+msgctxt "Words"
+msgid "Planned {n} routine"
+msgid_plural "Planned {n} routines"
+msgstr[0] "{n} routine planifiée"
+msgstr[1] "{n} routines planifiées"
+
+msgctxt "Words"
+msgid "Pomodoro"
+msgstr "Pomodoro"
+
+msgctxt "Words"
+msgid "Press Start to begin this step."
+msgstr "Appuyez sur Démarrer pour commencer cette étape."
+
+msgctxt "Words"
+msgid "Press Start when you're standing beside the belt."
+msgstr "Appuyez sur Démarrer quand vous êtes à côté de la bande."
+
+msgctxt "Words"
+msgid "Press Stop on the treadmill"
+msgstr "Appuyez sur le bouton Stop du tapis"
+
+msgctxt "Words"
+msgid "Quiet beach"
+msgstr "Plage tranquille"
+
+msgctxt "Words"
+msgid "Rain"
+msgstr "Pluie"
+
+msgctxt "Words"
+msgid "Rainy room"
+msgstr "Pluie à la fenêtre"
+
+msgctxt "Words"
+msgid "Ramadan lanterns"
+msgstr "Lanternes du ramadan"
+
+msgctxt "Words"
+msgid "Ramadan night"
+msgstr "Nuit de ramadan"
+
+msgctxt "Words"
+msgid "Read"
+msgstr "Lecture"
+
+msgctxt "Words"
+msgid "Recall"
+msgstr "Rappel actif"
+
+msgctxt "Words"
+msgid "Reconnected"
+msgstr "Connexion rétablie"
+
+msgctxt "Words"
+msgid "Reconnected. Stay off the belt until it stops."
+msgstr "Connexion rétablie. Ne montez pas sur la bande avant qu’elle s’arrête."
+
+msgctxt "Words"
+msgid "Reconnecting"
+msgstr "Reconnexion en cours"
+
+msgctxt "Words"
+msgid "Remove it"
+msgstr "Retirer"
+
+msgctxt "Words"
+msgid "Removed {0}"
+msgstr "Retiré : {0}"
+
+msgctxt "Words"
+msgid "Removed {0} for today"
+msgstr "Retiré pour aujourd’hui : {0}"
+
+msgctxt "Words"
+msgid "Rest"
+msgstr "Repos"
+
+msgctxt "Words"
+msgid "Restored {0}"
+msgstr "Rétabli : {0}"
+
+msgctxt "Words"
+msgid "Resume"
+msgstr "Reprendre"
+
+msgctxt "Words"
+msgid "Right"
+msgstr "Droite"
+
+msgctxt "Words"
+msgid "Right leg"
+msgstr "Jambe droite"
+
+msgctxt "Words"
+msgid "Round {0} of {1}"
+msgstr "Cycle {0} sur {1}"
+
+msgctxt "Words"
+msgid "Round {0} of {1}. {2}"
+msgstr "Cycle {0} sur {1}. {2}"
+
+msgctxt "Words"
+msgid "Routine"
+msgstr "Routine"
+
+msgctxt "Words"
+msgid "Running until {0}"
+msgstr "En cours jusqu’à {0}"
+
+msgctxt "Words"
+msgid "Sat"
+msgstr "sam."
+
+msgctxt "Words"
+msgid "Saturday"
+msgstr "samedi"
+
+msgctxt "Words"
+msgid "Saved"
+msgstr "Enregistré"
+
+msgctxt "Words"
+msgid "Saved as {0}"
+msgstr "Enregistré sous {0}"
+
+msgctxt "Words"
+msgid "Saved {0}"
+msgstr "Enregistré : {0}"
+
+msgctxt "Words"
+msgid "Session finished"
+msgstr "Séance terminée"
+
+msgctxt "Words"
+msgid "Session in progress"
+msgstr "Séance en cours"
+
+msgctxt "Words"
+msgid "Session in progress, app open"
+msgstr "Séance en cours, app ouverte"
+
+msgctxt "Words"
+msgid "Settings"
+msgstr "Réglages"
+
+msgctxt "Words"
+msgid "Shift"
+msgstr "Maj"
+
+msgctxt "Words"
+msgid "Show all {0} days"
+msgstr "Afficher les {0} jours"
+
+msgctxt "Words"
+msgid "Shows every step change when Midmari is in the background"
+msgstr "Affiche chaque changement d’étape quand Midmari est en arrière-plan"
+
+msgctxt "Words"
+msgid "Shows that you're focusing"
+msgstr "Indique que vous êtes en pleine concentration"
+
+msgctxt "Words"
+msgid "Shows that you're focusing and pauses Slack notifications"
+msgstr "Indique que vous êtes en pleine concentration et suspend les notifications Slack"
+
+msgctxt "Words"
+msgid "Shows your meetings in My day and plans around them"
+msgstr "Affiche vos réunions dans Ma journée et en tient compte pour planifier vos activités"
+
+msgctxt "Words"
+msgid "Skip"
+msgstr "Passer"
+
+msgctxt "Words"
+msgid "Slack denied access"
+msgstr "Slack a refusé l’accès"
+
+msgctxt "Words"
+msgid "Slack isn't connected yet"
+msgstr "Slack n’est pas encore connecté"
+
+msgctxt "Words"
+msgid "Slack isn't connected. You can close this page."
+msgstr "Slack n’est pas connecté. Vous pouvez fermer cette page."
+
+msgctxt "Words"
+msgid "Slack isn't responding. The session continues."
+msgstr "Slack ne répond pas. La séance continue."
+
+msgctxt "Words"
+msgid "Slack needs you to reconnect"
+msgstr "Slack vous demande de vous reconnecter"
+
+msgctxt "Words"
+msgid "Slow"
+msgstr "Lent"
+
+msgctxt "Words"
+msgid "Snow"
+msgstr "Neige"
+
+msgctxt "Words"
+msgid "Snow and petals"
+msgstr "Neige et pétales"
+
+msgctxt "Words"
+msgid "Snowy blossoms"
+msgstr "Fleurs sous la neige"
+
+msgctxt "Words"
+msgid "Soft chime"
+msgstr "Carillon doux"
+
+msgctxt "Words"
+msgid "Sounds"
+msgstr "Sons"
+
+msgctxt "Words"
+msgid "Space"
+msgstr "Espace"
+
+msgctxt "Words"
+msgid "Stars"
+msgstr "Étoiles"
+
+msgctxt "Words"
+msgid "Start"
+msgstr "Démarrer"
+
+msgctxt "Words"
+msgid "Start again"
+msgstr "Recommencer"
+
+msgctxt "Words"
+msgid "Start without a treadmill"
+msgstr "Démarrer sans tapis"
+
+msgctxt "Words"
+msgid "Start {0}"
+msgstr "Démarrer : {0}"
+
+msgctxt "Words"
+msgid "Started at {0}"
+msgstr "Commencé à {0}"
+
+msgctxt "Words"
+msgid "Starts"
+msgstr "Début"
+
+msgctxt "Words"
+msgid "Starts in {0}, at {1}"
+msgstr "Commence dans {0}, à {1}"
+
+msgctxt "Words"
+msgid "Starts with {0} for {1}"
+msgstr "Commence par {0} pendant {1}"
+
+msgctxt "Words"
+msgid "Stay beside the belt. It starts when the app connects."
+msgstr "Restez à côté de la bande. Elle démarre quand l’app est connectée."
+
+msgctxt "Words"
+msgid "Step changes"
+msgstr "Changements d’étape"
+
+msgctxt "Words"
+msgid "Step changes without sound"
+msgstr "Changements d’étape sans son"
+
+msgctxt "Words"
+msgid "Step onto the belt within 10 seconds or press Pause."
+msgstr "Montez sur la bande dans les 10 secondes ou appuyez sur Pause."
+
+msgctxt "Words"
+msgid "Stop"
+msgstr "Arrêter"
+
+msgctxt "Words"
+msgid "Stopped after {0}"
+msgstr "Arrêt après {0}"
+
+msgctxt "Words"
+msgid "Stopped after {0} of focus"
+msgstr "Arrêt après {0} de concentration"
+
+msgctxt "Words"
+msgid "Stopped early"
+msgstr "Arrêt anticipé"
+
+msgctxt "Words"
+msgid "Stopping the treadmill"
+msgstr "Arrêt du tapis en cours"
+
+msgctxt "Words"
+msgid "Streak: {0}"
+msgstr "Série : {0}"
+
+msgctxt "Words"
+msgid "Streak: {0}, best: {1}"
+msgstr "Série : {0}, record : {1}"
+
+msgctxt "Words"
+msgid "Stretching"
+msgstr "Étirements"
+
+msgctxt "Words"
+msgid "Study"
+msgstr "Étude"
+
+msgctxt "Words"
+msgid "Study and recall"
+msgstr "Étude et rappel actif"
+
+msgctxt "Words"
+msgid "Study presets"
+msgstr "Routines d’étude prédéfinies"
+
+msgctxt "Words"
+msgid "Suggestion"
+msgstr "Suggestion"
+
+msgctxt "Words"
+msgid "Sun"
+msgstr "dim."
+
+msgctxt "Words"
+msgid "Sunday"
+msgstr "dimanche"
+
+msgctxt "Words"
+msgid "Super"
+msgstr "Super"
+
+msgctxt "Words"
+msgid "Switch"
+msgstr "Changer de côté"
+
+msgctxt "Words"
+msgid "Tap + or enter the day of the month"
+msgstr "Appuyez sur + ou saisissez le numéro du jour dans le mois"
+
+msgctxt "Words"
+msgid "Task"
+msgstr "Tâche"
+
+msgctxt "Words"
+msgid "The app stopped the treadmill."
+msgstr "L’app a arrêté le tapis."
+
+msgctxt "Words"
+msgid "The app stopped the treadmill. Resume when you're ready."
+msgstr "L’app a arrêté le tapis. Reprenez quand vous le souhaitez."
+
+msgctxt "Words"
+msgid "The belt isn't stopping. Press Stop on the treadmill"
+msgstr "La bande ne s’arrête pas. Appuyez sur le bouton Stop du tapis"
+
+msgctxt "Words"
+msgid "The belt may still be moving. Press Stop on the treadmill"
+msgstr "La bande tourne peut-être encore. Appuyez sur le bouton Stop du tapis"
+
+msgctxt "Words"
+msgid "The session is paused, but the app can't stop the treadmill right now."
+msgstr "La séance est en pause, mais l’app ne peut pas arrêter le tapis pour le moment."
+
+msgctxt "Words"
+msgid "The session is paused, but the app can't stop the treadmill until Bluetooth is on."
+msgstr "La séance est en pause, mais l’app ne peut pas arrêter le tapis tant que le Bluetooth est désactivé."
+
+msgctxt "Words"
+msgid "The treadmill"
+msgstr "Le tapis de course"
+
+msgctxt "Words"
+msgid "The treadmill couldn't switch to {0} km/h. It stays at {1} km/h until the next step."
+msgstr "Le tapis n’a pas pu passer à {0} km/h. Il reste à {1} km/h jusqu’à l’étape suivante."
+
+msgctxt "Words"
+msgid "The treadmill didn't start"
+msgstr "Le tapis n’a pas démarré"
+
+msgctxt "Words"
+msgid "The treadmill has stopped"
+msgstr "Le tapis s’est arrêté"
+
+msgctxt "Words"
+msgid "The treadmill is still moving. You can switch to another one when it stops."
+msgstr "Le tapis est encore en marche. Vous pourrez en choisir un autre dès qu’il sera à l’arrêt."
+
+msgctxt "Words"
+msgid "The treadmill starts, pauses, and stops with your session"
+msgstr "Le tapis démarre, se met en pause et s’arrête avec votre séance"
+
+msgctxt "Words"
+msgid "The treadmill went over your maximum speed"
+msgstr "Le tapis a dépassé votre vitesse maximale"
+
+msgctxt "Words"
+msgid "The treadmill went over your maximum speed of {0} km/h. Midmari is stopping it."
+msgstr "Le tapis a dépassé votre vitesse maximale de {0} km/h. Midmari est en train de l’arrêter."
+
+msgctxt "Words"
+msgid "The treadmill won't start on its own. Press Start when you're ready to walk."
+msgstr "Le tapis ne démarrera pas tout seul. Appuyez sur Démarrer quand vous voulez marcher."
+
+msgctxt "Words"
+msgid "This calendar doesn't accept new events. Choose another one."
+msgstr "Ce calendrier n’accepte pas de nouveaux événements. Choisissez-en un autre."
+
+msgctxt "Words"
+msgid "This file can't be opened. Choose a file exported from Midmari."
+msgstr "Impossible d’ouvrir ce fichier. Choisissez un fichier exporté depuis Midmari."
+
+msgctxt "Words"
+msgid "This isn't a valid calendar link"
+msgstr "Ce lien de calendrier n’est pas valide"
+
+msgctxt "Words"
+msgid "This key can't be used in a shortcut. Choose another one."
+msgstr "Cette touche ne peut pas servir dans un raccourci. Choisissez-en une autre."
+
+msgctxt "Words"
+msgid "This overlaps with {0} at {1}."
+msgstr "Conflit d’horaire avec {0} à {1}."
+
+msgctxt "Words"
+msgid "This picture can't be opened. Use a JPG or PNG file."
+msgstr "Impossible d’ouvrir cette image. Utilisez un fichier JPG ou PNG."
+
+msgctxt "Words"
+msgid "This sound can't be played. Use an MP3, WAV, FLAC, OGG, or M4A file without copy protection."
+msgstr "Impossible de lire ce son. Utilisez un fichier MP3, WAV, FLAC, OGG ou M4A sans protection contre la copie."
+
+msgctxt "Words"
+msgid "Thu"
+msgstr "jeu."
+
+msgctxt "Words"
+msgid "Thursday"
+msgstr "jeudi"
+
+msgctxt "Words"
+msgid "Today"
+msgstr "Aujourd’hui"
+
+msgctxt "Words"
+msgid "Total time (min)"
+msgstr "Durée totale (min)"
+
+msgctxt "Words"
+msgid "Train"
+msgstr "Entraînement"
+
+msgctxt "Words"
+msgid "Training"
+msgstr "Entraînement"
+
+msgctxt "Words"
+msgid "Training presets"
+msgstr "Routines d’entraînement prédéfinies"
+
+msgctxt "Words"
+msgid "Treadmill"
+msgstr "Tapis de course"
+
+msgctxt "Words"
+msgid "Treadmill disconnected. Press Stop on the treadmill"
+msgstr "Tapis déconnecté. Appuyez sur le bouton Stop du tapis"
+
+msgctxt "Words"
+msgid "Treadmill not found"
+msgstr "Tapis de course introuvable"
+
+msgctxt "Words"
+msgid "Treadmill starting"
+msgstr "Le tapis démarre"
+
+msgctxt "Words"
+msgid "Treadmill starting soon"
+msgstr "Le tapis démarre bientôt"
+
+msgctxt "Words"
+msgid "Try again"
+msgstr "Réessayer"
+
+msgctxt "Words"
+msgid "Tue"
+msgstr "mar."
+
+msgctxt "Words"
+msgid "Tuesday"
+msgstr "mardi"
+
+msgctxt "Words"
+msgid "Turn it off and on, then try again."
+msgstr "Éteignez-le, rallumez-le, puis réessayez."
+
+msgctxt "Words"
+msgid "Turn on"
+msgstr "Activer"
+
+msgctxt "Words"
+msgid "Turn on your treadmill and stay close to it."
+msgstr "Allumez votre tapis de course et restez à proximité."
+
+msgctxt "Words"
+msgid "Turn on your treadmill and stay nearby. Close the treadmill's own app, and Midmari on any other phone."
+msgstr "Allumez votre tapis et restez à proximité. Fermez l’app du tapis ainsi que Midmari sur les autres téléphones."
+
+msgctxt "Words"
+msgid "Turn on your treadmill. Midmari then connects automatically."
+msgstr "Allumez votre tapis. Midmari s’y connectera automatiquement."
+
+msgctxt "Words"
+msgid "Under the sea"
+msgstr "Sous la mer"
+
+msgctxt "Words"
+msgid "Undo"
+msgstr "Annuler"
+
+msgctxt "Words"
+msgid "Up"
+msgstr "Haut"
+
+msgctxt "Words"
+msgid "Updated at {0}"
+msgstr "Mis à jour à {0}"
+
+msgctxt "Words"
+msgid "Use minutes and seconds, such as 16:00."
+msgstr "Utilisez des minutes et des secondes, par exemple 16:00."
+
+msgctxt "Words"
+msgid "Wait until it stops"
+msgstr "Attendez qu’il s’arrête"
+
+msgctxt "Words"
+msgid "Waiting for the treadmill"
+msgstr "En attente du tapis"
+
+msgctxt "Words"
+msgid "Waiting for you"
+msgstr "À vous de démarrer"
+
+msgctxt "Words"
+msgid "Waiting for your permission"
+msgstr "En attente de votre autorisation"
+
+msgctxt "Words"
+msgid "Walk"
+msgstr "Marche"
+
+msgctxt "Words"
+msgid "Wall sit"
+msgstr "Chaise contre le mur"
+
+msgctxt "Words"
+msgid "Waves"
+msgstr "Vagues"
+
+msgctxt "Words"
+msgid "Wed"
+msgstr "mer."
+
+msgctxt "Words"
+msgid "Wednesday"
+msgstr "mercredi"
+
+msgctxt "Words"
+msgid "When a new step starts and Midmari is in the background"
+msgstr "Au début de chaque étape lorsque Midmari est en arrière-plan"
+
+msgctxt "Words"
+msgid "Whistle"
+msgstr "Sifflet"
+
+msgctxt "Words"
+msgid "Win"
+msgstr "Win"
+
+msgctxt "Words"
+msgid "Work"
+msgstr "Travail"
+
+msgctxt "Words"
+msgid "Work and walk"
+msgstr "Travail et marche"
+
+msgctxt "Words"
+msgid "Work presets"
+msgstr "Routines de travail prédéfinies"
+
+msgctxt "Words"
+msgid "Yes"
+msgstr "Oui"
+
+msgctxt "Words"
+msgid "Yesterday"
+msgstr "Hier"
+
+msgctxt "Words"
+msgid "You can also pull the safety key."
+msgstr "Vous pouvez aussi retirer la clé de sécurité."
+
+msgctxt "Words"
+msgid "You can close this page and go back to Midmari."
+msgstr "Vous pouvez fermer cette page et revenir à Midmari."
+
+msgctxt "Words"
+msgid "You can edit this copy"
+msgstr "Vous pouvez modifier cette copie"
+
+msgctxt "Words"
+msgid "You can't remove {0} while the treadmill is moving."
+msgstr "Impossible de retirer {0} tant que le tapis est en marche."
+
+msgctxt "Words"
+msgid "Your computer was asleep for {0}"
+msgstr "Votre ordinateur a été en veille pendant {0}"
+
+msgctxt "Words"
+msgid "Your rest is over"
+msgstr "Votre repos est terminé"
+
+msgctxt "Words"
+msgid "Your session continues"
+msgstr "Votre séance continue"
+
+msgctxt "Words"
+msgid "Your system uses this shortcut. Choose another one."
+msgstr "Votre système utilise ce raccourci. Choisissez-en un autre."
+
+msgctxt "Words"
+msgid "Your system will ask for permission"
+msgstr "Votre système va demander votre autorisation"
+
+msgctxt "Words"
+msgid "Your system will ask for permission next."
+msgstr "Votre système vous demandera ensuite votre autorisation."
+
+msgctxt "Words"
+msgid "added manually"
+msgstr "ajoutée manuellement"
+
+msgctxt "Words"
+msgid "best day"
+msgstr "meilleur jour"
+
+msgctxt "Words"
+msgid "ends {0}"
+msgstr "se termine à {0}"
+
+msgctxt "Words"
+msgid "for {0}"
+msgstr "pour {0}"
+
+msgctxt "Words"
+msgid "less than 1 min left"
+msgstr "il reste moins d’une minute"
+
+msgctxt "Words"
+msgid "loading your calendar"
+msgstr "chargement de votre calendrier"
+
+msgctxt "Words"
+msgid "no calendar access"
+msgstr "pas d’accès au calendrier"
+
+msgctxt "Words"
+msgid "no calendar yet"
+msgstr "pas encore de calendrier"
+
+msgctxt "Words"
+msgid "no meetings"
+msgstr "aucune réunion"
+
+msgctxt "Words"
+msgid "of focus"
+msgstr "de concentration"
+
+msgctxt "Words"
+msgid "of focus, the same as before"
+msgstr "de concentration, autant que sur la période précédente"
+
+msgctxt "Words"
+msgid "of focus, {0} in total"
+msgstr "de concentration, {0} en tout"
+
+msgctxt "Words"
+msgid "of focus, {0} less than the previous {1} days"
+msgstr "de concentration, soit {0} de moins que pendant les {1} jours précédents"
+
+msgctxt "Words"
+msgid "of focus, {0} more than the previous {1} days"
+msgstr "de concentration, soit {0} de plus que pendant les {1} jours précédents"
+
+msgctxt "Words"
+msgid "of {0}"
+msgstr "sur {0}"
+
+msgctxt "Words"
+msgid "per active day"
+msgstr "par jour actif"
+
+msgctxt "Words"
+msgid "round {0} of {1}"
+msgstr "cycle {0} sur {1}"
+
+msgctxt "Words"
+msgid "session"
+msgid_plural "sessions"
+msgstr[0] "séance"
+msgstr[1] "séances"
+
+msgctxt "Words"
+msgid "starts automatically"
+msgstr "démarrage automatique"
+
+msgctxt "Words"
+msgid "starts manually"
+msgstr "démarrage manuel"
+
+msgctxt "Words"
+msgid "stopped early"
+msgstr "arrêt anticipé"
+
+msgctxt "Words"
+msgid "study"
+msgstr "d’étude"
+
+msgctxt "Words"
+msgid "training"
+msgstr "d’entraînement"
+
+msgctxt "Words"
+msgid "treadmill"
+msgstr "tapis de course"
+
+msgctxt "Words"
+msgid "walked"
+msgstr "de marche"
+
+msgctxt "Words"
+msgid "work"
+msgstr "de travail"
+
+msgctxt "Words"
+msgid "your treadmill"
+msgstr "votre tapis de course"
+
+msgctxt "Words"
+msgid "{0} Apr"
+msgstr "{0} avr."
+
+msgctxt "Words"
+msgid "{0} April"
+msgstr "{0} avril"
+
+msgctxt "Words"
+msgid "{0} Aug"
+msgstr "{0} août"
+
+msgctxt "Words"
+msgid "{0} August"
+msgstr "{0} août"
+
+msgctxt "Words"
+msgid "{0} Dec"
+msgstr "{0} déc."
+
+msgctxt "Words"
+msgid "{0} December"
+msgstr "{0} décembre"
+
+msgctxt "Words"
+msgid "{0} Feb"
+msgstr "{0} févr."
+
+msgctxt "Words"
+msgid "{0} February"
+msgstr "{0} février"
+
+msgctxt "Words"
+msgid "{0} Jan"
+msgstr "{0} janv."
+
+msgctxt "Words"
+msgid "{0} January"
+msgstr "{0} janvier"
+
+msgctxt "Words"
+msgid "{0} Jul"
+msgstr "{0} juil."
+
+msgctxt "Words"
+msgid "{0} July"
+msgstr "{0} juillet"
+
+msgctxt "Words"
+msgid "{0} Jun"
+msgstr "{0} juin"
+
+msgctxt "Words"
+msgid "{0} June"
+msgstr "{0} juin"
+
+msgctxt "Words"
+msgid "{0} Mar"
+msgstr "{0} mars"
+
+msgctxt "Words"
+msgid "{0} March"
+msgstr "{0} mars"
+
+msgctxt "Words"
+msgid "{0} May"
+msgstr "{0} mai"
+
+msgctxt "Words"
+msgid "{0} Nov"
+msgstr "{0} nov."
+
+msgctxt "Words"
+msgid "{0} November"
+msgstr "{0} novembre"
+
+msgctxt "Words"
+msgid "{0} Oct"
+msgstr "{0} oct."
+
+msgctxt "Words"
+msgid "{0} October"
+msgstr "{0} octobre"
+
+msgctxt "Words"
+msgid "{0} Sep"
+msgstr "{0} sept."
+
+msgctxt "Words"
+msgid "{0} September"
+msgstr "{0} septembre"
+
+msgctxt "Words"
+msgid "{0} a day"
+msgstr "{0} par jour"
+
+msgctxt "Words"
+msgid "{0} a week"
+msgstr "{0} par semaine"
+
+msgctxt "Words"
+msgid "{0} at {1} is in the past."
+msgstr "L’horaire de {0} ({1}) est déjà passé."
+
+msgctxt "Words"
+msgid "{0} at {1} km/h"
+msgstr "{0} à {1} km/h"
+
+msgctxt "Words"
+msgid "{0} at {1} km/h for this session"
+msgstr "{0} à {1} km/h pour cette séance"
+
+msgctxt "Words"
+msgid "{0} at {1} overlaps with {2} at {3}."
+msgstr "{0} à {1} chevauche {2} à {3}."
+
+msgctxt "Words"
+msgid "{0} can control a treadmill. Add yours or walk without one."
+msgstr "{0} peut contrôler un tapis. Ajoutez le vôtre ou marchez sans tapis."
+
+msgctxt "Words"
+msgid "{0} controls the treadmill during each step."
+msgstr "{0} contrôle le tapis pendant chaque étape."
+
+msgctxt "Words"
+msgid "{0} doesn't fit a whole number of rounds. The closest is {1}, {2}."
+msgstr "{0} ne correspond pas à un nombre entier de cycles. Durée la plus proche : {1} ({2})."
+
+msgctxt "Words"
+msgid "{0} fits here"
+msgstr "Créneau disponible pour {0}"
+
+msgctxt "Words"
+msgid "{0} focus"
+msgstr "{0} de concentration"
+
+msgctxt "Words"
+msgid "{0} h"
+msgstr "{0} h"
+
+msgctxt "Words"
+msgid "{0} h {1} min"
+msgstr "{0} h {1} min"
+
+msgctxt "Words"
+msgid "{0} has its own scene. Change it in Routines."
+msgstr "{0} a sa propre scène. Changez-la dans Routines."
+
+msgctxt "Words"
+msgid "{0} is at {1}."
+msgstr "{0} à {1}."
+
+msgctxt "Words"
+msgid "{0} is paused"
+msgstr "{0} est en pause"
+
+msgctxt "Words"
+msgid "{0} is paused, with {1}."
+msgstr "{0} est en pause : {1}."
+
+msgctxt "Words"
+msgid "{0} is ready."
+msgstr "{0} vous attend."
+
+msgctxt "Words"
+msgid "{0} is ready. Speed: {1} to {2} km/h"
+msgstr "{0} est prêt. Vitesse : de {1} à {2} km/h"
+
+msgctxt "Words"
+msgid "{0} km"
+msgstr "{0} km"
+
+msgctxt "Words"
+msgid "{0} km/h"
+msgstr "{0} km/h"
+
+msgctxt "Words"
+msgid "{0} left in {1}"
+msgstr "il reste {0} dans {1}"
+
+msgctxt "Words"
+msgid "{0} left in {1}, round {2} of {3}"
+msgstr "il reste {0} dans {1}, cycle {2} sur {3}"
+
+msgctxt "Words"
+msgid "{0} m"
+msgstr "{0} m"
+
+msgctxt "Words"
+msgid "{0} min"
+msgstr "{0} min"
+
+msgctxt "Words"
+msgid "{0} min left"
+msgstr "il reste {0} min"
+
+msgctxt "Words"
+msgid "{0} min. Did you finish it?"
+msgstr "{0} min. Avez-vous terminé ?"
+
+msgctxt "Words"
+msgid "{0} moved from {1} to {2}."
+msgstr "{0} passe de {1} à {2}."
+
+msgctxt "Words"
+msgid "{0} now has {1}"
+msgstr "{0} : désormais {1}"
+
+msgctxt "Words"
+msgid "{0} of focus"
+msgstr "{0} de concentration"
+
+msgctxt "Words"
+msgid "{0} of study"
+msgstr "{0} d’étude"
+
+msgctxt "Words"
+msgid "{0} of training"
+msgstr "{0} d’entraînement"
+
+msgctxt "Words"
+msgid "{0} of work"
+msgstr "{0} de travail"
+
+msgctxt "Words"
+msgid "{0} of {1} min"
+msgstr "{0} sur {1} min"
+
+msgctxt "Words"
+msgid "{0} of {1} min. Did you finish it?"
+msgstr "{0} sur {1} min. Avez-vous terminé ?"
+
+msgctxt "Words"
+msgid "{0} on the treadmill"
+msgstr "{0} sur le tapis de course"
+
+msgctxt "Words"
+msgid "{0} s"
+msgstr "{0} s"
+
+msgctxt "Words"
+msgid "{0} spent"
+msgstr "Temps passé : {0}"
+
+msgctxt "Words"
+msgid "{0} stopped after {1}"
+msgstr "{0} : arrêt après {1}"
+
+msgctxt "Words"
+msgid "{0} stopped after {1} of focus"
+msgstr "{0} : arrêt après {1} de concentration"
+
+msgctxt "Words"
+msgid "{0} this week"
+msgstr "{0} cette semaine"
+
+msgctxt "Words"
+msgid "{0} to {1}"
+msgstr "{0} à {1}"
+
+msgctxt "Words"
+msgid "{0} to {1} km/h"
+msgstr "{0} à {1} km/h"
+
+msgctxt "Words"
+msgid "{0} today"
+msgstr "{0} aujourd’hui"
+
+msgctxt "Words"
+msgid "{0} until {1}"
+msgstr "{0} jusqu’à {1}"
+
+msgctxt "Words"
+msgid "{0} was interrupted"
+msgstr "{0} : séance interrompue"
+
+msgctxt "Words"
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+msgctxt "Words"
+msgid "{0}, {1} km/h"
+msgstr "{0}, {1} km/h"
+
+msgctxt "Words"
+msgid "{0}. Not added: {1}. Exported files don't include pictures and sounds."
+msgstr "{0}. Éléments non ajoutés : {1}. Les fichiers exportés ne contiennent ni images ni sons."
+
+msgctxt "Words"
+msgid "{0}: {1} of focus."
+msgstr "{0} : {1} de concentration."
+
+msgctxt "Words"
+msgid "{0}h"
+msgstr "{0} h"
+
+msgctxt "Words"
+msgid "{0}m"
+msgstr "{0} min"
+
+msgctxt "Words"
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "{n} calendrier"
+msgstr[1] "{n} calendriers"
+
+msgctxt "Words"
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} jour"
+msgstr[1] "{n} jours"
+
+msgctxt "Words"
+msgid "{n} goal"
+msgid_plural "{n} goals"
+msgstr[0] "{n} objectif"
+msgstr[1] "{n} objectifs"
+
+msgctxt "Words"
+msgid "{n} meeting"
+msgid_plural "{n} meetings"
+msgstr[0] "{n} réunion"
+msgstr[1] "{n} réunions"
+
+msgctxt "Words"
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} minute"
+msgstr[1] "{n} minutes"
+
+msgctxt "Words"
+msgid "{n} planned routine"
+msgid_plural "{n} planned routines"
+msgstr[0] "{n} routine planifiée"
+msgstr[1] "{n} routines planifiées"
+
+msgctxt "Words"
+msgid "{n} round"
+msgid_plural "{n} rounds"
+msgstr[0] "{n} cycle"
+msgstr[1] "{n} cycles"
+
+msgctxt "Words"
+msgid "{n} routine"
+msgid_plural "{n} routines"
+msgstr[0] "{n} routine"
+msgstr[1] "{n} routines"
+
+msgctxt "Words"
+msgid "{n} scene"
+msgid_plural "{n} scenes"
+msgstr[0] "{n} scène"
+msgstr[1] "{n} scènes"
+
+msgctxt "Words"
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} seconde"
+msgstr[1] "{n} secondes"
+
+msgctxt "Words"
+msgid "{n} session"
+msgid_plural "{n} sessions"
+msgstr[0] "{n} séance"
+msgstr[1] "{n} séances"
+
+msgctxt "Words"
+msgid "{n} sound"
+msgid_plural "{n} sounds"
+msgstr[0] "{n} son"
+msgstr[1] "{n} sons"
+
+msgctxt "Words"
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} tâche"
+msgstr[1] "{n} tâches"
+
+msgctxt "Words"
+msgid "{n} treadmill"
+msgid_plural "{n} treadmills"
+msgstr[0] "{n} tapis"
+msgstr[1] "{n} tapis"
+
+msgctxt "Words"
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} semaine"
+msgstr[1] "{n} semaines"
+
+msgctxt "Words"
+msgid "{n} {0} session"
+msgid_plural "{n} {0} sessions"
+msgstr[0] "{n} séance {0}"
+msgstr[1] "{n} séances {0}"
