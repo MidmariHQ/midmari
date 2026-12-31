@@ -9,6 +9,7 @@ pub mod phrases;
 pub mod platform;
 pub mod secrets;
 pub mod settings;
+pub mod slack;
 pub mod storage;
 pub mod table;
 pub mod treadmill;
