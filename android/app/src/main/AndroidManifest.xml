@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- For the treadmill. The app does not work out where the person is, so Android 12 and newer do not ask for the location. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- An older Android counts a search for devices as the location. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
+    <!-- An alert at each change of a session. Android gives a timer the exact alarms without a question from version 13 on. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <!-- Android leaves the app alone while a session goes on, so the buttons work and the app can always stop a belt. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- A belt needs its commands on time, also with a dark screen. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- The app also runs on a phone without Bluetooth, as a timer. -->
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <!-- The history belongs to the person, so it does not go to a backup of Google. -->
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/icon"
+        android:label="Midmari"
+        android:supportsRtl="true"
+        android:theme="@style/Midmari">
+        <!-- Slint follows a change of the screen itself. Without this list, Android starts the activity again for each. -->
+        <activity
+            android:name="android.app.NativeActivity"
+            android:configChanges="colorMode|density|fontScale|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|touchscreen|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="midmari" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- It has no look of its own, because a page of Android opens over it. -->
+        <activity
+            android:name=".Pages"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <receiver
+            android:name=".Alerts"
+            android:exported="false" />
+        <service
+            android:name=".Running"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="An interval timer that a person started. Its notification counts down, pauses, and skips, and it drives the belt of a treadmill step by step." />
+        </service>
+    </application>
+</manifest>

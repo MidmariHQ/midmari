@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page">#2A2940</color>
+    <bool name="light">false</bool>
+    <color name="focus">#FF8A4C</color>
+    <color name="rest">#4BE3EE</color>
+    <color name="prepare">#EEF07C</color>
+    <color name="ink">#F4F3FB</color>
+    <color name="soft">#C9C7DC</color>
+    <color name="round">#24F4F3FB</color>
+    <color name="ahead">#33F4F3FB</color>
+</resources>

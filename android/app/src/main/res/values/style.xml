@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The color of the page until the first picture is there. -->
+    <color name="page">#F3F4FA</color>
+    <!-- The clock of the phone is dark on a light page. -->
+    <bool name="light">true</bool>
+    <style name="Midmari" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:windowLightStatusBar">@bool/light</item>
+    </style>
+</resources>
