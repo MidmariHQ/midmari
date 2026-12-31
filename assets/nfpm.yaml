@@ -1,0 +1,94 @@
+# The packages for Debian, Fedora, and Arch, for nfpm. scripts/package.sh sets the variables.
+name: midmari
+arch: ${ARCH}
+version: ${VERSION}
+section: utils
+maintainer: Midmari
+homepage: ${HOMEPAGE}
+license: LicenseRef-Proprietary
+description: |
+  Interval timer and focus timer for work, study, and training
+  Choose a routine and press Start. Midmari counts down each step and each round, and a sound tells you
+  when to focus and when to rest.
+  Create your own routines with the steps, rounds, and sounds you want, and a background such as rain or waves.
+  Plan your day: see your tasks and meetings together, and which routine fits in your free time.
+  Set goals, keep your streak, and follow your progress in the stats and the history.
+  Connect a Bluetooth treadmill, and it changes its speed with each step of your walk.
+
+contents:
+  - src: ${FILES}/bin/midmari
+    dst: /usr/bin/midmari
+    expand: true
+    file_info:
+      mode: 0755
+  - src: ${FILES}/lib/midmari
+    dst: /usr/lib/midmari
+    type: tree
+    expand: true
+  - src: ${FILES}/share/applications/midmari.desktop
+    dst: /usr/share/applications/midmari.desktop
+    expand: true
+  - src: ${FILES}/share/icons/hicolor/scalable/apps/midmari.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/midmari.svg
+    expand: true
+
+# Slint opens most of these libraries while it runs, so no tool can find them in the app.
+overrides:
+  deb:
+    depends:
+      - libc6 (>= 2.35)
+      - libgcc-s1
+      - libfontconfig1
+      - libxkbcommon0
+      - libxkbcommon-x11-0
+      - libx11-6
+      - libx11-xcb1
+      - libxcursor1
+      - libxi6
+      - libwayland-client0
+      - libwayland-egl1
+      - libegl1
+      - libgl1
+      - libasound2t64 | libasound2
+      - libdbus-1-3
+      - xdg-utils
+      - xdg-user-dirs
+  # The names of the libraries, and not of their packages, fit Fedora and openSUSE.
+  rpm:
+    depends:
+      - libc.so.6(GLIBC_2.35)(64bit)
+      - libgcc_s.so.1()(64bit)
+      - libfontconfig.so.1()(64bit)
+      - libxkbcommon.so.0()(64bit)
+      - libxkbcommon-x11.so.0()(64bit)
+      - libX11.so.6()(64bit)
+      - libX11-xcb.so.1()(64bit)
+      - libXcursor.so.1()(64bit)
+      - libXi.so.6()(64bit)
+      - libwayland-client.so.0()(64bit)
+      - libwayland-egl.so.1()(64bit)
+      - libEGL.so.1()(64bit)
+      - libGL.so.1()(64bit)
+      - libasound.so.2()(64bit)
+      - libdbus-1.so.3()(64bit)
+      - xdg-utils
+      - xdg-user-dirs
+  archlinux:
+    depends:
+      - glibc>=2.35
+      - libgcc
+      - fontconfig
+      - libxkbcommon
+      - libxkbcommon-x11
+      - libx11
+      - libxcursor
+      - libxi
+      - wayland
+      - libglvnd
+      - alsa-lib
+      - dbus
+      - xdg-utils
+      - xdg-user-dirs
+
+archlinux:
+  packager: Midmari
