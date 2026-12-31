@@ -1,0 +1,73 @@
+# The Xcode project of the iPhone app. scripts/ios.sh makes it in target/ios, after it built the Rust library.
+name: Midmari
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  SWIFT_VERSION: "6.0"
+  TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Midmari:
+    type: application
+    platform: iOS
+    # The permissions are the questions of iOS in each language.
+    sources: [Midmari, Shared, ../assets/permissions]
+    dependencies:
+      - target: Lasting
+    info:
+      path: ../target/ios/Info.plist
+      properties:
+        CFBundleDisplayName: Midmari
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        # The ring moves at the full rate of the screen.
+        CADisableMinimumFrameDurationOnPhone: true
+        ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
+        NSBluetoothAlwaysUsageDescription: Midmari starts and stops your treadmill and sets its speed during your sessions.
+        NSCalendarsFullAccessUsageDescription: Midmari shows your meetings in My day and plans your routines around them. It adds your planned routines to your calendar only if you turn that on.
+        # The app Files shows the folder with the exports.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        # The sound of a session goes on while the phone is locked, and a treadmill wakes the app during a walk.
+        UIBackgroundModes: [audio, bluetooth-central]
+        UILaunchScreen:
+          UIColorName: Page
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # iOS 27 ends an app without this at its start. The class is a part of Slint.
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Slint
+                UISceneDelegateClassName: SlintWindowSceneDelegate
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: ${MIDMARI_APP_ID}
+      # The project and its Info.plist are in target/ios.
+      INFOPLIST_FILE: Info.plist
+      SWIFT_OBJC_BRIDGING_HEADER: $(SRCROOT)/../../ios/Midmari/Midmari.h
+      LIBRARY_SEARCH_PATHS: $(SRCROOT)/../aarch64-apple-ios/release
+      # What the library needs from the system: `cargo rustc -- --print native-static-libs` lists it.
+      OTHER_LDFLAGS: >-
+        -lmidmari -lc++ -liconv -lobjc
+        -framework AudioToolbox -framework AVFAudio -framework CoreAudio -framework CoreBluetooth
+        -framework CoreFoundation -framework CoreGraphics -framework CoreText -framework EventKit -framework Foundation
+        -framework ImageIO -framework Metal -framework MobileCoreServices -framework QuartzCore
+        -framework Security -framework UIKit
+  # The lasting notification. iOS draws it in a process of its own.
+  Lasting:
+    type: app-extension
+    platform: iOS
+    sources: [Lasting, Shared]
+    info:
+      path: ../target/ios/Lasting.plist
+      properties:
+        CFBundleDisplayName: Midmari
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: ${MIDMARI_APP_ID}.lasting
+      INFOPLIST_FILE: Lasting.plist
