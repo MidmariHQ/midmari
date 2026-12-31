@@ -2,7 +2,10 @@
 
 pub mod edit;
 pub mod history;
+pub mod planner;
+pub mod repeat;
 pub mod routine;
 pub mod scene;
 pub mod session;
 pub mod sound;
+pub mod task;
