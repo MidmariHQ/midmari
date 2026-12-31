@@ -2,6 +2,16 @@
 
 #[cfg(any(target_os = "macos", target_os = "ios"))]
 mod apple;
+#[cfg_attr(
+    any(target_os = "macos", target_os = "ios"),
+    path = "calendar_apple.rs"
+)]
+#[cfg_attr(
+    any(target_os = "linux", target_os = "windows"),
+    path = "calendar_none.rs"
+)]
+#[cfg(not(target_os = "android"))]
+mod calendar;
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 mod computer;
 #[cfg_attr(any(target_os = "android", target_os = "ios"), path = "keys_none.rs")]
@@ -36,6 +46,8 @@ pub use unix::{color_title, place_window, steady};
 
 use midmari_core::routine::Kind;
 
+#[cfg(not(target_os = "android"))]
+pub use calendar::{HAS_CALENDAR, SystemCalendar};
 pub use keys::Keys;
 pub use others::Others;
 #[cfg(not(target_os = "android"))]
