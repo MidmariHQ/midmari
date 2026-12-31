@@ -1,5 +1,6 @@
 //! Everything that touches the world outside the app.
 
+pub mod audio;
 pub mod files;
 pub mod import;
 mod names;
