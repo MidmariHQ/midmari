@@ -1,0 +1,27 @@
+{{#each licenses}}
+{{#if source_path}}
+
+=== {{{name}}} ===
+
+{{#each used_by}}
+- {{{crate.name}}} {{{crate.version}}} {{{crate.repository}}}
+{{/each}}
+
+{{{text}}}
+{{else}}
+{{#if (or (eq id "Apache-2.0") (eq id "MPL-2.0"))}}
+
+=== {{{name}}} ===
+
+{{#each used_by}}
+- {{{crate.name}}} {{{crate.version}}} {{{crate.repository}}}
+{{/each}}
+
+{{{text}}}
+{{else}}
+{{#each used_by}}
+@@NO-TEXT@@ {{{crate.name}}} {{{crate.version}}} {{{crate.repository}}}
+{{/each}}
+{{/if}}
+{{/if}}
+{{/each}}

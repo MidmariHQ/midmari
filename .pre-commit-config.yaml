@@ -71,3 +71,9 @@ repos:
         entry: cargo deny check
         files: (^|/)Cargo\.(toml|lock)$|^deny\.toml$
         pass_filenames: false
+      - id: licenses
+        name: license texts
+        language: system
+        entry: scripts/licenses.sh
+        files: (^|/)Cargo\.(toml|lock)$|^about\.toml$|^assets/(notices\.txt|licenses\.hbs)$|^scripts/licenses\.sh$
+        pass_filenames: false
