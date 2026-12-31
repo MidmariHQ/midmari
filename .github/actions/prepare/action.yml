@@ -1,0 +1,22 @@
+name: Prepare
+description: Install what the checks need, and bring back the cache
+
+runs:
+  using: composite
+  steps:
+    - name: Install the libraries that Slint, Bluetooth, and sound need
+      if: runner.os == 'Linux'
+      shell: bash
+      run: scripts/libraries.sh
+    - shell: bash
+      run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+    # A failed test still names its file and line, and the build and the cache get smaller.
+    - shell: bash
+      run: echo CARGO_PROFILE_DEV_DEBUG=line-tables-only >> "$GITHUB_ENV"
+    # A pull request reads the caches of main only, so nothing else saves one.
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        shared-key: checks
+        # The libraries are good also when a test fails.
+        cache-on-failure: true
+        save-if: ${{ github.ref == 'refs/heads/main' }}
