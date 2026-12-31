@@ -1,0 +1,21 @@
+import { Theme, Role } from "../theme/theme.slint";
+import { Card, Label, Line } from "base.slint";
+
+export struct ChipData { name: string, time: string, role: Role }
+
+export component Chip inherits Card {
+    in property <ChipData> data;
+    height: 34px; border-radius: 12px;
+    Line {
+        padding-left: Theme.rtl ? 13px : 10px; padding-right: Theme.rtl ? 10px : 13px; spacing: 6px;
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 16px; height: 16px; border-radius: 8px; border-width: 1.5px;
+                border-color: Theme.of(root.data.role);
+                Rectangle { width: 9px; height: 9px; border-radius: 4.5px; background: Theme.of(root.data.role); }
+            }
+        }
+        Label { text: root.data.name + "  " + root.data.time; color: Theme.ink; font-size: Theme.text-size; font-weight: 500; vertical-alignment: center; }
+    }
+}

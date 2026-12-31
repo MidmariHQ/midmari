@@ -1,0 +1,193 @@
+import { Theme } from "../theme/theme.slint";
+import { Press, Icon, Card, Label, FitLabel, Line } from "../components/base.slint";
+
+// The controls of an editor. The app holds each value: a control shows it, and reports what a person wants.
+
+component Segment inherits Press {
+    in property <bool> on;
+    in property <bool> enabled;
+    in property <length> pad;
+    // Gives way when the row has too little room.
+    in property <bool> yields;
+    property <length> whole: full.preferred-width + 2 * root.pad;
+    border-radius: 15px;
+    min-width: root.yields ? 0px : root.whole; preferred-width: root.whole;
+    accessible-role: radio-button;
+    accessible-checkable: true;
+    accessible-checked: root.on;
+    accessible-enabled: root.enabled;
+    if root.on: Card { border-radius: 15px; }
+    if !root.on && root.hovered && root.enabled: Rectangle { border-radius: 15px; background: Theme.fill; }
+    full := Text { visible: false; x: 0; y: 0; text: root.label; font-size: Theme.row-size; font-weight: root.on ? 600 : 400; }
+    FitLabel {
+        x: (parent.width - self.width) / 2; y: (parent.height - self.height) / 2;
+        room: parent.width - 2 * min(root.pad, 6px); size: 15px; text: root.label; font-weight: full.font-weight; color: root.on ? Theme.ink : Theme.soft;
+    }
+}
+
+// One choice of a few, side by side.
+export component Segments inherits Rectangle {
+    in property <[string]> choices;
+    in property <int> current;
+    in property <bool> enabled: true;
+    // Spreads the choices over the whole width.
+    in property <bool> fill;
+    // Long words become smaller, and never push the row wider.
+    in property <bool> yields: root.fill;
+    in property <length> pad: 13px;
+    callback picked(int);
+    height: 44px; border-radius: 18px;
+    background: Theme.rail;
+    opacity: root.enabled ? 1 : 0.6;
+    Line {
+        padding: 3px;
+        for name[k] in root.choices: Segment {
+            label: name; on: k == root.current; enabled: root.enabled; pad: root.pad; yields: root.yields;
+            horizontal-stretch: root.fill ? 1 : 0;
+            clicked => { if (root.enabled) { root.picked(k); } }
+        }
+    }
+}
+
+// The line of a text. It keeps what a person types until the app gives another value.
+export component TextBox inherits Rectangle {
+    in property <string> value;
+    in property <string> label;
+    in property <string> placeholder;
+    in property <bool> enabled: true;
+    // Without a box around it.
+    in property <bool> plain;
+    in property <bool> centered;
+    in property <length> size: 16px;
+    in property <int> weight: 400;
+    in property <int> longest: 40;
+    callback edited(string);
+    // Return, or the focus goes elsewhere, after a change.
+    callback entered(string);
+    property <bool> open;
+    height: 44px; border-radius: 12px;
+    background: root.plain ? transparent : touch.has-hover ? Theme.ink.with-alpha(0.14) : Theme.fill;
+    border-width: root.plain ? 0px : 1px; border-color: Theme.line;
+    forward-focus: input;
+    changed value => { if (input.text != root.value) { input.text = root.value; } }
+    public function finish() {
+        if (root.open) {
+            root.open = false;
+            root.entered(input.text);
+            // The app can refuse or tidy the text.
+            input.text = root.value;
+        }
+    }
+    touch := TouchArea { enabled: root.enabled; mouse-cursor: MouseCursor.text; clicked => { input.focus(); } }
+    if input.has-focus: Rectangle {
+        x: -3px; y: -3px; width: root.width + 6px; height: root.height + 6px;
+        border-radius: 15px; border-width: 3px; border-color: Theme.ink;
+    }
+    view := Rectangle {
+        x: Theme.side(root.plain ? 4px : 12px, self.width, parent.width); width: parent.width - (root.plain ? 8px : 24px); clip: true;
+        Label {
+            width: 100%; text: input.text == "" && input.preedit-text == "" ? root.placeholder : "";
+            color: Theme.soft; font-size: root.size; accessible-role: none;
+            horizontal-alignment: root.centered ? TextHorizontalAlignment.center : Theme.start;
+        }
+        input := TextInput {
+            property <length> shift;
+            x: clamp(self.shift, min(0px, view.width - self.width - self.text-cursor-width), 0px);
+            width: max(view.width - self.text-cursor-width, self.preferred-width);
+            height: 100%;
+            text: root.value;
+            enabled: root.enabled;
+            vertical-alignment: center;
+            horizontal-alignment: root.centered ? TextHorizontalAlignment.center : Theme.start;
+            color: Theme.ink; font-size: root.size; font-weight: root.weight;
+            selection-background-color: Theme.focus;
+            selection-foreground-color: Theme.on-focus;
+            accessible-label: root.label;
+            accessible-placeholder-text: root.placeholder;
+            cursor-position-changed(at) => { self.shift = clamp(self.shift, -at.x, view.width - at.x - self.text-cursor-width); }
+            edited => {
+                if (self.text.character-count > root.longest) { self.undo(); }
+                root.open = true;
+                root.edited(self.text);
+            }
+            accepted => { root.finish(); }
+            changed has-focus => { if (!self.has-focus) { root.finish(); } }
+        }
+    }
+}
+
+// A round button with a sign, such as minus.
+export component SignButton inherits Press {
+    in property <string> icon;
+    in property <bool> enabled: true;
+    in property <color> tint: Theme.ink;
+    in property <length> size: 18px;
+    accessible-enabled: root.enabled;
+    width: 44px; height: 44px; border-radius: 22px;
+    opacity: root.enabled ? 1 : 0.3;
+    background: root.hovered && root.enabled ? Theme.fill : transparent;
+    Icon { width: root.size; height: root.size; commands: root.icon; tint: root.tint; }
+}
+
+// A value between minus and plus.
+export component Stepper inherits Rectangle {
+    in property <string> value;
+    in property <string> label;
+    in property <bool> enabled: true;
+    in property <length> box-width: 76px;
+    // One step down or up: -1 or 1.
+    callback step(int);
+    callback entered(string);
+    width: root.box-width + 88px; height: 44px;
+    SignButton { x: Theme.side(0px, self.width, parent.width); label: @tr("Less, {}", root.label); icon: "M6 11h12v2H6z"; enabled: root.enabled; clicked => { if (root.enabled) { root.step(-1); } } }
+    TextBox {
+        x: Theme.side(44px, self.width, parent.width); width: root.box-width; value: root.value; label: root.label; centered: true; weight: 600; enabled: root.enabled;
+        entered(text) => { root.entered(text); }
+    }
+    SignButton { x: Theme.side(root.width - 40px, self.width, parent.width); label: @tr("More, {}", root.label); icon: "M11 6h2v5h5v2h-5v5h-2v-5H6v-2h5z"; enabled: root.enabled; clicked => { if (root.enabled) { root.step(1); } } }
+}
+
+// A row with a name at the start and controls at the end.
+export component Field inherits Rectangle {
+    in property <string> label;
+    in property <string> note;
+    // The line under every row but the last.
+    in property <bool> last;
+    min-height: 56px;
+    // The words leave this room for the controls. A row that shows only sometimes can tell the height of words
+    // that wrap beside a padding, but not beside another cell of a grid.
+    property <length> room: acts.preferred-width + 12px;
+    VerticalLayout {
+        padding-left: Theme.rtl ? root.room : 0px; padding-right: Theme.rtl ? 0px : root.room; padding-top: 6px; padding-bottom: 6px;
+        alignment: center;
+        Label { text: root.label; color: Theme.ink; font-size: Theme.button-size; wrap: word-wrap; }
+        if root.note != "": Label { text: root.note; color: Theme.soft; font-size: Theme.note-size; wrap: word-wrap; }
+    }
+    acts := Line {
+        width: self.preferred-width; height: self.preferred-height;
+        x: Theme.side(root.width - self.width, self.width, root.width); y: (root.height - self.height) / 2;
+        spacing: 8px; @children
+    }
+    if !root.last: Rectangle { y: root.height - 1px; height: 1px; background: Theme.line; }
+}
+
+// A switch that shows a value of the app.
+export component Toggle inherits Press {
+    in property <bool> on;
+    in property <bool> enabled: true;
+    callback switched(bool);
+    accessible-role: AccessibleRole.switch;
+    accessible-checkable: true; accessible-checked: root.on; accessible-enabled: root.enabled;
+    width: 44px; height: 44px; ring-radius: 14px;
+    clicked => { if (root.enabled) { root.switched(!root.on); } }
+    Rectangle {
+        height: 26px; border-radius: 13px; opacity: root.enabled ? 1 : 0.4;
+        background: root.on ? Theme.focus : Theme.line;
+        animate background { duration: Theme.roll; }
+        Rectangle {
+            x: Theme.side(root.on ? 21px : 3px, self.width, parent.width); width: 20px; height: 20px; border-radius: 10px;
+            background: root.on ? Theme.on-focus : Theme.ink;
+            animate x, background { duration: Theme.roll; easing: ease-out; }
+        }
+    }
+}

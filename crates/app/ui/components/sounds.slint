@@ -1,0 +1,12 @@
+// The sounds of the alerts, and those that a person added.
+export global Sounds {
+    // The choices in the settings and the routines: those of the app, and then the own ones.
+    in property <[string]> names: [@tr("Bell"), @tr("Whistle"), @tr("Soft chime")];
+    in property <[string]> own;
+    // The app reads a sound that a person picked.
+    in property <bool> adding;
+    in property <string> problem;
+    // Whether the open scene uses the new sound.
+    callback add(bool);
+    callback play(int); callback remove(int);
+}

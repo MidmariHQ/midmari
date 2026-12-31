@@ -1,0 +1,441 @@
+import { TitleBar } from "../components/title.slint";
+import { Theme, Role } from "../theme/theme.slint";
+import { Press, Icon, Label, FitLabel, Line } from "../components/base.slint";
+import { Pill, RoundPill } from "../components/buttons.slint";
+import { MiniRing, RingPaths, Flat, Hero, Heading, CategoryMark } from "../components/marks.slint";
+import { Tick } from "../components/tick.slint";
+import { Hexa, Pose } from "../components/hexa.slint";
+import { Segments, TextBox, SignButton, Stepper, Field } from "../controls/fields.slint";
+import { AppList } from "../controls/form.slint";
+
+// A step in the strip of a routine, from 0 to 1.
+export struct StripPart { start: float, size: float, role: Role }
+// A row of the timeline. The kind is 0 for a meeting, 1 for a planned routine, 2 for a suggestion, 3 for a
+// free time, 4 for the session that runs, and 5 for the time now. The place and the size are in pixels.
+export enum Rows { meeting, plan, suggestion, gap, live, now }
+
+export struct DayItem {
+    id: string, kind: Rows, y: float, size: float, from: string, to: string, name: string, about: string, parts: [StripPart], role: Role, spoken: string,
+    past: bool, over: bool, chosen: bool, opens: bool, starts: bool, many: bool,
+    // How far the time now is in this row, from 0 to 1, or less than 0.
+    now: float,
+    // A suggestion of the plan for the whole day.
+    lit: bool }
+
+// The category is 0 for training, 1 for work, and 2 for study.
+export struct TaskRow { id: string, name: string, category: int, about: string, planned: bool, part: float, done: bool, late: bool, starts: bool }
+
+export global MyDay {
+    in property <string> info;
+    in property <string> message; in property <string> message-note; in property <[string]> answers;
+    // The three numbers of the day. With nothing ahead, the next time is empty.
+    in property <string> next; in property <string> next-name;
+    in property <string> planned; in property <string> planned-note;
+    in property <string> focus; in property <string> focus-note;
+    in property <bool> has-goal; in property <string> goal;
+    in property <float> tall; in property <float> now;
+    // Where the first routine of the proposed day is.
+    in property <float> first;
+    in property <[DayItem]> items;
+    // The row under the pointer while it moves, and how far it is from its place.
+    in-out property <length> moved;
+    in property <bool> drags; in property <DayItem> dragged;
+
+    in property <[TaskRow]> tasks; in property <bool> has-done;
+    // A plan for the whole day, and the words for it.
+    in property <bool> can-propose; in property <bool> proposes; in property <string> proposal; in property <string> proposal-time;
+
+    // The detail: 0 for none, 1 for a planned routine, 2 for a meeting that you add, 3 for a task.
+    in property <int> detail; in property <bool> is-new;
+    in property <[string]> routines; in property <int> routine;
+    in property <RingPaths> ring; in property <string> total; in property <string> when; in property <string> clash;
+    in property <string> starts; in property <string> rounds;
+    in property <[string]> plan-tasks; in property <int> plan-task;
+    in property <[string]> repeats; in property <int> repeat;
+    in property <string> name; in property <string> minutes; in property <string> ends; in property <bool> can-add;
+    in property <int> task-category; in property <[string]> task-routines; in property <int> task-routine; in property <string> task-spent;
+    in property <string> due; in property <string> due-note;
+
+    callback propose; callback leave-proposal; callback use-proposal;
+    callback add-task(string); callback tick-task(string, bool); callback open-task(string); callback run-task(string); callback clear-done;
+    callback set-task-name(string); callback pick-task-category(int); callback pick-task-routine(int); callback step-task(int); callback enter-task(string); callback step-due(int); callback enter-due(string);
+    callback answer(int);
+    callback open(string); callback run(string); callback accept(string); callback another(string); callback reject(string);
+    // How far the pointer moved a row, in pixels.
+    callback drag(string, float); callback drop; callback leave-drag;
+    // 0 for a routine, 1 for a meeting.
+    callback create(int); callback close; callback put; callback remove; callback start;
+    callback pick-routine(int); callback step-start(int); callback enter-start(string); callback step-rounds(int); callback enter-rounds(string);
+    callback pick-task(int); callback pick-repeat(int);
+    callback set-name(string); callback step-minutes(int); callback enter-minutes(string);
+}
+
+component HeroPill inherits Press {
+    in property <bool> main;
+    height: 44px; border-radius: 22px; min-width: words.preferred-width + 24px;
+    background: root.main ? white : root.hovered ? #00000070 : #00000047;
+    opacity: root.pressed || (root.main && root.hovered) ? 0.88 : 1;
+    words := Label { text: root.label; color: root.main ? #1f1e33 : white; font-size: Theme.text-size; font-weight: 600; }
+}
+
+// One question at a time, with its answers.
+component Ask inherits Hero {
+    in property <bool> slim;
+    height: words.preferred-height;
+    words := VerticalLayout {
+        padding: root.slim ? 10px : 14px; padding-left: root.slim ? 12px : 16px; padding-right: root.slim ? 12px : 16px; spacing: root.slim ? 6px : 10px;
+        Label { text: MyDay.message; color: white; font-size: root.slim ? Theme.text-size : Theme.row-size; wrap: word-wrap; accessible-role: AccessibleRole.text; accessible-live-region: AccessibleLiveness.polite; }
+        if MyDay.message-note != "": Label { text: MyDay.message-note; color: white; font-size: Theme.note-size; }
+        FlexboxLayout {
+            flex-direction: Theme.rtl ? row-reverse : row;
+            spacing: root.slim ? 4px : 8px;
+            for label[k] in MyDay.answers: HeroPill { label: label; main: k == 0; clicked => { MyDay.answer(k); } }
+        }
+    }
+}
+
+// A number of the day: what it is, the number, and a word about it.
+component Number inherits Flat {
+    in property <string> title;
+    in property <string> value;
+    in property <string> note;
+    // How much of a goal is done. The ring stands beside the note, away from the number.
+    in property <bool> has-ring;
+    in property <string> ring;
+    out property <length> needed: max(80px, texts.preferred-height);
+    property <length> room: root.width - 20px;
+    border-radius: 18px;
+    accessible-role: AccessibleRole.text;
+    accessible-label: root.title + ": " + root.value + (root.note != "" ? ", " + root.note : "");
+    texts := VerticalLayout {
+        x: Theme.side(12px, self.width, parent.width); y: 0; width: root.room; height: root.height; padding-top: 9px; padding-bottom: 8px;
+        // The numbers of the cards stand on one line, also under a longer title.
+        Label { vertical-stretch: 1; text: root.title; color: Theme.soft; font-size: 12px; wrap: word-wrap; accessible-role: none; }
+        FitLabel { vertical-stretch: 0; room: root.room; size: 18px; text: root.value; color: Theme.ink; font-weight: 700; accessible-role: none; }
+        Rectangle {
+            height: 24px;
+            FitLabel { x: Theme.side(0px, self.width, parent.width); y: (parent.height - self.height) / 2; room: parent.width - (root.has-ring ? 28px : 0px); width: self.room; size: Theme.note-size; text: root.note; color: Theme.soft; overflow: elide; accessible-role: none; }
+            if root.has-ring: MiniRing { x: Theme.side(parent.width - self.width, self.width, parent.width); y: 1px; width: 22px; line: 12; paths: { focus: root.ring, rest: "", prepare: "", open: "M50 6A44 44 0 1 1 49.99 6" }; }
+        }
+    }
+}
+
+component Numbers inherits Rectangle {
+    property <int> before: MyDay.next != "" ? 1 : 0;
+    property <length> each: (root.width - (root.before + 1) * 8px) / (root.before + 2);
+    // The cards are as tall as the one with the longest title.
+    height: max(planned.needed, focused.needed);
+    if root.before > 0: Number { x: Theme.side(0px, self.width, parent.width); y: 0; width: root.each; height: root.height; title: @tr("Next"); value: MyDay.next; note: MyDay.next-name; }
+    planned := Number { x: Theme.side(root.before * (root.each + 8px), self.width, parent.width); y: 0; width: root.each; height: root.height; title: @tr("Planned"); value: MyDay.planned; note: MyDay.planned-note; }
+    focused := Number { x: Theme.side((root.before + 1) * (root.each + 8px), self.width, parent.width); y: 0; width: root.each; height: root.height; title: @tr("Focus time today"); value: MyDay.focus; note: MyDay.focus-note; has-ring: MyDay.has-goal; ring: MyDay.goal; }
+}
+
+// The steps of a routine from top to bottom, as a thin bar.
+component Strip inherits Rectangle {
+    in property <[StripPart]> parts;
+    for part in root.parts: Rectangle {
+        width: 100%; border-radius: 2.5px;
+        y: root.height * part.start; height: max(1px, root.height * part.size - 2px);
+        background: Theme.of(part.role);
+    }
+}
+
+component Dot inherits Rectangle {
+    width: 13px; height: 13px; border-radius: 6.5px;
+    background: Theme.light-dot; drop-shadow-blur: 14px; drop-shadow-color: Theme.focus;
+}
+
+component Row inherits Rectangle {
+    in property <DayItem> of;
+    // It moves with the pointer.
+    in property <bool> lifted;
+    property <bool> is-now: root.of.kind == Rows.now;
+    property <bool> free: root.of.kind == Rows.suggestion || root.of.kind == Rows.gap;
+    // The times stand before the bar, and the words after it.
+    property <length> bar: 54px;
+    property <length> text: 74px;
+    // In a narrow list the button is a plus, and the buttons of a suggestion stand under its name.
+    property <bool> tight: root.width < 460px;
+    property <bool> under: root.tight && root.of.kind == Rows.suggestion;
+    y: root.of.y * 1px + (root.lifted ? MyDay.moved : 0px); height: root.of.size * 1px;
+    border-radius: 14px;
+    opacity: root.of.past ? 0.5 : MyDay.drags && MyDay.dragged.id == root.of.id && !root.lifted ? 0.25 : 1;
+    background: root.lifted ? Theme.raised : transparent;
+    drop-shadow-blur: root.lifted ? 26px : 0px; drop-shadow-offset-y: 8px; drop-shadow-color: root.lifted ? #00000080 : transparent;
+
+    if !root.is-now: Rectangle {
+        x: Theme.side(root.bar + 9px, self.width, parent.width); width: root.width - root.bar - 9px; border-radius: 14px;
+        background: root.of.lit ? Theme.focus.with-alpha(0.14) : root.of.kind == Rows.live ? Theme.of(root.of.role).with-alpha(0.16) : root.of.over ? Theme.focus.with-alpha(0.1) : transparent;
+        border-width: root.of.chosen ? 2px : 0px; border-color: Theme.ink;
+    }
+    if root.of.opens && !root.lifted: Press {
+        x: Theme.side(root.bar + 9px, self.width, parent.width); width: root.width - root.bar - 9px;
+        label: root.of.spoken; border-radius: 14px;
+        background: self.hovered ? Theme.ink.with-alpha(0.07) : transparent;
+        clicked => { MyDay.open(root.of.id); }
+    }
+    if !root.of.opens && !root.is-now: Rectangle { accessible-role: AccessibleRole.text; accessible-label: root.of.spoken; }
+
+    Label { x: Theme.side(0px, self.width, parent.width); y: root.is-now ? (parent.height - self.height) / 2 : 5px; text: root.of.from; color: root.is-now ? Theme.focus-word : Theme.ink; font-size: Theme.note-size; font-weight: 600; accessible-role: none; }
+    Label { x: Theme.side(0px, self.width, parent.width); y: parent.height - self.height - 5px; text: root.of.to; color: Theme.soft; font-size: Theme.note-size; accessible-role: none; }
+
+    if root.is-now: Rectangle { x: Theme.side(root.bar + 3px, self.width, parent.width); width: root.width - root.bar - 3px; height: 2px; background: @linear-gradient(Theme.rtl ? 270deg : 90deg, Theme.light-dot 0%, Theme.light-dot.with-alpha(0) 70%); }
+    if !root.is-now && root.of.parts.length == 0: Rectangle {
+        x: Theme.side(root.bar, self.width, parent.width); y: 4px; width: 5px; height: root.height - 8px; border-radius: 2.5px;
+        background: root.free ? Theme.line : root.of.over ? Theme.focus : Theme.of-category(1);
+    }
+    if root.of.parts.length > 0: Strip { x: Theme.side(root.bar, self.width, parent.width); y: 4px; width: 5px; height: root.height - 8px; parts: root.of.parts; opacity: root.of.kind == Rows.suggestion && !root.lifted && !root.of.lit ? 0.5 : 1; }
+    if root.is-now || root.of.now >= 0: Dot { x: Theme.side(root.bar + 2.5px - self.width / 2, self.width, parent.width); y: (root.is-now ? parent.height / 2 : 4px + (parent.height - 8px) * root.of.now) - self.height / 2; }
+
+    VerticalLayout {
+        x: Theme.side(root.text, self.width, parent.width); y: 0; height: root.height; alignment: start; padding-top: 4px; spacing: 1px;
+        width: max(0px, root.width - root.text - (buttons.visible && !root.under ? buttons.width : 0px) - 8px);
+        Label { text: root.of.name; color: root.free && !root.of.lit ? Theme.soft : Theme.ink; font-size: Theme.button-size; font-weight: 600; overflow: elide; accessible-role: none; }
+        Label { text: root.of.about; color: Theme.soft; font-size: Theme.note-size; overflow: elide; accessible-role: none; }
+    }
+    buttons := Line {
+        visible: !root.lifted && (root.of.kind == Rows.suggestion || (root.of.kind == Rows.gap && root.of.many) || root.of.starts);
+        width: self.preferred-width; height: 44px;
+        x: Theme.side(root.width - self.width - 2px, self.width, parent.width); y: root.under ? root.height - 42px : 4px;
+        if root.of.kind == Rows.suggestion && !root.of.lit: RoundPill { label: @tr("Add: {}", root.of.spoken); icon: Theme.add-icon; tint: Theme.focus-word; clicked => { MyDay.accept(root.of.id); } }
+        if root.of.kind == Rows.suggestion && root.of.many: SignButton { label: @tr("Suggest another routine for {}", root.of.spoken); icon: "M12 5a7 7 0 0 1 6.300 4H15v2h7V4h-2v3.500A9 9 0 1 0 21 12h-2a7 7 0 1 1-7-7z"; clicked => { MyDay.another(root.of.id); } }
+        if root.of.kind == Rows.suggestion: SignButton { label: @tr("Dismiss: {}", root.of.spoken); icon: Theme.close-icon; clicked => { MyDay.reject(root.of.id); } }
+        if root.of.kind == Rows.gap && root.of.many: Pill { label: @tr("Suggest"); words: @tr("Suggest a routine for {}", root.of.spoken); clicked => { MyDay.another(root.of.id); } }
+        if root.of.starts: SignButton { label: @tr("Start {} now", root.of.name); icon: Theme.play-icon; tint: Theme.focus-word; size: 20px; clicked => { MyDay.run(root.of.id); } }
+    }
+    // The times and the bar are the handle.
+    if (root.of.kind == Rows.plan || root.of.kind == Rows.suggestion) && !root.lifted: TouchArea {
+        property <bool> moves;
+        x: Theme.side(0px, self.width, parent.width); width: root.bar + 9px; mouse-cursor: self.pressed ? MouseCursor.grabbing : MouseCursor.grab;
+        moved => {
+            if (self.moves || abs(self.mouse-y - self.pressed-y) > 4px) {
+                self.moves = true;
+                MyDay.moved = self.mouse-y - self.pressed-y;
+                MyDay.drag(root.of.id, (self.mouse-y - self.pressed-y) / 1px);
+            }
+        }
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.up && self.moves) { self.moves = false; MyDay.drop(); }
+            if (e.kind == PointerEventKind.cancel && self.moves) { self.moves = false; MyDay.leave-drag(); }
+        }
+    }
+}
+
+component Timeline inherits Flickable {
+    in property <length> pad;
+    in property <length> foot;
+    // A mouse moves the entries. The wheel moves the page.
+    mouse-drag-pan-enabled: false;
+    content-width: self.width; content-height: MyDay.tall * 1px + 28px + root.foot;
+    // It opens with the time now near the top, and comes back to its place after a detail.
+    in-out property <length> kept;
+    content-y: root.near(MyDay.proposes ? MyDay.first : MyDay.now);
+    pure function near(place: float) -> length { -clamp(place * 1px - 62px, 0px, max(0px, root.content-height - root.height)) }
+    init => { if (root.kept < 0px) { root.content-y = root.kept; } }
+    changed content-y => { root.kept = root.content-y; }
+    // A person sees what the plan has before they use it.
+    property <bool> proposes: MyDay.proposes;
+    changed proposes => { if (root.proposes) { root.content-y = root.near(MyDay.first); } }
+    page := Rectangle {
+        x: Theme.side(root.pad, self.width, parent.width); y: 8px; width: root.width - 2 * root.pad; height: MyDay.tall * 1px;
+        for item in MyDay.items: Row { of: item; width: page.width; }
+        if MyDay.drags: Row { of: MyDay.dragged; width: page.width; lifted: true; }
+    }
+}
+
+component Entry inherits VerticalLayout {
+    spacing: 12px; alignment: start;
+    TitleBar { title: MyDay.is-new ? @tr("Add to my day") : MyDay.detail == 1 ? @tr("Planned routine") : MyDay.detail == 2 ? @tr("Meeting") : @tr("Task"); to: @tr("My day"); back => { MyDay.close(); } }
+    if MyDay.is-new: Segments { fill: true; choices: [@tr("Routine"), @tr("Meeting")]; current: MyDay.detail - 1; picked(n) => { MyDay.create(n); } }
+    if MyDay.detail == 1: Hero {
+        height: 136px;
+        MiniRing { x: Theme.side(16px, self.width, parent.width); width: 100px; paths: MyDay.ring; line: 6; focus-tint: #ffffff; rest-tint: #7df0f7; prepare-tint: #f3f59a; }
+        VerticalLayout {
+            x: Theme.side(132px, self.width, parent.width); width: parent.width - 140px; alignment: center;
+            Label { text: MyDay.total; color: white; font-size: Theme.page-title-size; font-weight: 700; overflow: elide; }
+            Label { text: MyDay.when; color: white; font-size: Theme.text-size; overflow: elide; }
+            if MyDay.clash != "": Label { text: MyDay.clash; color: white; font-size: Theme.text-size; font-weight: 600; wrap: word-wrap; }
+        }
+    }
+    if MyDay.detail == 1: Flat {
+        VerticalLayout {
+            padding-top: 4px; padding-bottom: 4px;
+            AppList { label: @tr("Routine"); choices: MyDay.routines; chosen: MyDay.routine; picked(n) => { MyDay.pick-routine(n); } }
+            AppList { label: @tr("Task"); choices: MyDay.plan-tasks; chosen: MyDay.plan-task; picked(n) => { MyDay.pick-task(n); } }
+            HorizontalLayout {
+                padding-left: Theme.rtl ? 8px : 16px; padding-right: Theme.rtl ? 16px : 8px;
+                VerticalLayout {
+                    Field { label: @tr("Starts"); Stepper { value: MyDay.starts; label: @tr("start"); step(n) => { MyDay.step-start(n); } entered(text) => { MyDay.enter-start(text); } } }
+                    Field { label: @tr("Rounds"); last: true; Stepper { value: MyDay.rounds; label: @tr("rounds"); step(n) => { MyDay.step-rounds(n); } entered(text) => { MyDay.enter-rounds(text); } } }
+                }
+            }
+            AppList { label: @tr("Repeat"); note: MyDay.repeat > 0 && !MyDay.is-new ? @tr("Removes the routine for today only") : ""; choices: MyDay.repeats; chosen: MyDay.repeat; picked(n) => { MyDay.pick-repeat(n); } }
+        }
+    }
+    if MyDay.detail == 2: Flat {
+        VerticalLayout {
+            padding: 12px; padding-left: Theme.rtl ? 8px : 16px; padding-right: Theme.rtl ? 16px : 8px; spacing: 4px;
+            HorizontalLayout { padding-left: Theme.rtl ? 8px : 0px; padding-right: Theme.rtl ? 0px : 8px; TextBox { value: MyDay.name; label: @tr("Meeting name"); placeholder: @tr("Meeting name"); longest: 60; edited(text) => { MyDay.set-name(text); } } }
+            Field { label: @tr("Starts"); Stepper { value: MyDay.starts; label: @tr("start"); step(n) => { MyDay.step-start(n); } entered(text) => { MyDay.enter-start(text); } } }
+            Field { label: @tr("Minutes"); note: MyDay.ends; last: true; Stepper { value: MyDay.minutes; label: @tr("minutes"); step(n) => { MyDay.step-minutes(n); } entered(text) => { MyDay.enter-minutes(text); } } }
+        }
+    }
+    if MyDay.detail == 3: Flat {
+        VerticalLayout {
+            padding-top: 12px; padding-bottom: 4px; spacing: 4px;
+            HorizontalLayout { padding-left: 16px; padding-right: 16px; TextBox { value: MyDay.name; label: @tr("Task name"); longest: 60; entered(text) => { MyDay.set-task-name(text); } } }
+            AppList { label: @tr("Category"); choices: [@tr("Training"), @tr("Work"), @tr("Study")]; chosen: MyDay.task-category; picked(n) => { MyDay.pick-task-category(n); } }
+            AppList { label: @tr("Routine"); note: MyDay.task-routine == 0 ? @tr("Link a routine to get suggestions for when to do this task") : ""; choices: MyDay.task-routines; chosen: MyDay.task-routine; picked(n) => { MyDay.pick-task-routine(n); } }
+            HorizontalLayout {
+                padding-left: Theme.rtl ? 8px : 16px; padding-right: Theme.rtl ? 16px : 8px;
+                Field { label: @tr("Due"); note: MyDay.due-note; Stepper { box-width: 122px; value: MyDay.due; label: @tr("due date"); step(n) => { MyDay.step-due(n); } entered(text) => { MyDay.enter-due(text); } } }
+            }
+            HorizontalLayout {
+                padding-left: Theme.rtl ? 8px : 16px; padding-right: Theme.rtl ? 16px : 8px;
+                Field { label: @tr("Estimated time (min)"); note: MyDay.task-spent; last: true; Stepper { value: MyDay.minutes; label: @tr("estimated time in minutes"); step(n) => { MyDay.step-task(n); } entered(text) => { MyDay.enter-task(text); } } }
+            }
+        }
+    }
+    FlexboxLayout {
+        flex-direction: Theme.rtl ? row-reverse : row;
+        spacing: 10px;
+        if MyDay.is-new: Pill { main: true; label: @tr("Add"); words: @tr("Add this"); enabled: MyDay.detail == 1 || MyDay.can-add; clicked => { if (self.enabled) { MyDay.put(); } } }
+        if MyDay.is-new: Pill { label: @tr("Cancel"); clicked => { MyDay.close(); } }
+        if !MyDay.is-new && MyDay.detail == 1: Pill { main: true; icon: Theme.play-icon; label: @tr("Start now"); clicked => { MyDay.start(); } }
+        if !MyDay.is-new: Pill { main: MyDay.detail >= 2; label: @tr("Done"); clicked => { MyDay.close(); } }
+        if !MyDay.is-new: Pill { label: MyDay.detail == 3 ? @tr("Delete") : @tr("Remove"); clicked => { MyDay.remove(); } }
+    }
+}
+
+component TaskCard inherits Flat {
+    in property <TaskRow> of;
+    border-radius: 18px;
+    height: max(60px, words.preferred-height + 20px);
+    Press {
+        label: root.of.name + ", " + root.of.about; border-radius: 18px;
+        background: self.hovered ? Theme.ink.with-alpha(0.07) : transparent;
+        clicked => { MyDay.open-task(root.of.id); }
+    }
+    words := VerticalLayout {
+        x: Theme.side(50px, self.width, parent.width); width: root.width - 50px - (root.of.starts ? 46px : 14px); y: (root.height - self.preferred-height) / 2; height: self.preferred-height;
+        spacing: 4px;
+        name := Label { text: root.of.name; color: root.of.done ? Theme.soft : Theme.ink; font-size: Theme.button-size; font-weight: 600; wrap: word-wrap; accessible-role: none; }
+        VerticalLayout {
+            padding-left: Theme.rtl ? 0px : 26px; padding-right: Theme.rtl ? 26px : 0px;
+            Label { text: root.of.about; color: root.of.late ? Theme.problem : Theme.soft; font-size: Theme.text-size; wrap: word-wrap; accessible-role: none; }
+        }
+        if root.of.planned: Rectangle {
+            height: 4px; border-radius: 2px; background: Theme.line;
+            Rectangle { x: Theme.side(0px, self.width, parent.width); width: parent.width * root.of.part; border-radius: 2px; background: Theme.focus; }
+        }
+    }
+    CategoryMark { x: Theme.side(50px, self.width, parent.width); y: words.y + name.height + 3px; category: root.of.category; bare: true; width: 20px; height: 20px; }
+    Tick { x: Theme.side(3px, self.width, parent.width); label: @tr("{} is done", root.of.name); on: root.of.done; ticked(on) => { MyDay.tick-task(root.of.id, on); } }
+    if root.of.starts: SignButton { x: Theme.side(root.width - 44px, self.width, parent.width); label: @tr("Start {}", root.of.name); icon: Theme.play-icon; tint: Theme.focus-word; size: 20px; clicked => { MyDay.run-task(root.of.id); } }
+}
+
+component Tasks inherits VerticalLayout {
+    // A question stands over the tasks in a window with little height. Then the first task comes at once, and the line for a new one last.
+    in property <bool> below;
+    property <bool> brief: root.below && MyDay.tasks.length > 0;
+    spacing: 8px; alignment: start;
+    if !root.brief: Heading { height: 44px; vertical-alignment: center; text: @tr("Tasks"); }
+    Line {
+        layout-order: root.brief ? 1 : 0;
+        spacing: 8px; padding-bottom: 4px;
+        name := TextBox { horizontal-stretch: 1; label: @tr("New task"); placeholder: @tr("Add task"); longest: 60; entered(text) => { MyDay.add-task(text); } }
+        RoundPill { label: @tr("Add task"); icon: Theme.add-icon; clicked => { name.finish(); } }
+    }
+    for task in MyDay.tasks: TaskCard { of: task; }
+    if MyDay.tasks.length == 0: VerticalLayout {
+        padding-top: 12px; spacing: 12px;
+        HorizontalLayout { alignment: center; Hexa { pose: Pose.rests; width: 96px; } }
+        Label { text: @tr("No tasks yet. Link a task to a routine, and Midmari suggests when to do it."); color: Theme.soft; font-size: Theme.text-size; wrap: word-wrap; horizontal-alignment: center; }
+    }
+    if MyDay.has-done: HorizontalLayout { alignment: Theme.rtl ? end : start; Pill { label: @tr("Delete completed tasks"); clicked => { MyDay.clear-done(); } } }
+}
+
+// The answer to the plan for a whole day.
+component Proposal inherits Rectangle {
+    in property <length> pad;
+    height: 68px;
+    // Long names of the buttons take the room of the numbers. The timeline shows the same plan.
+    property <bool> counts: root.width - 2 * root.pad - 60px - yes.preferred-width >= 100px;
+    Rectangle { y: 0; height: 1px; background: Theme.line; }
+    Line {
+        padding-left: root.pad; padding-right: root.pad; spacing: 8px;
+        VerticalLayout {
+            alignment: center; horizontal-stretch: 1;
+            Label { text: root.counts ? MyDay.proposal : ""; color: Theme.ink; font-size: Theme.row-size; font-weight: 600; overflow: elide; accessible-role: AccessibleRole.text; accessible-label: MyDay.proposal + ", " + MyDay.proposal-time; accessible-live-region: AccessibleLiveness.polite; }
+            Label { text: root.counts ? MyDay.proposal-time : ""; color: Theme.soft; font-size: Theme.text-size; overflow: elide; accessible-role: none; }
+        }
+        VerticalLayout { alignment: center; RoundPill { label: @tr("Not now"); icon: Theme.close-icon; clicked => { MyDay.leave-proposal(); } } }
+        VerticalLayout { alignment: center; yes := Pill { main: true; label: @tr("Use this plan"); clicked => { MyDay.use-proposal(); } } }
+    }
+}
+
+export component DayScreen inherits Rectangle {
+    in property <length> scroll;
+    // The room for a bar that floats over the end of the screen.
+    in property <length> foot;
+    // The width of the right half in a window with little height. The bar stands in it, so it covers nothing of the left one.
+    in property <length> half;
+    // Two parts side by side need more width when they are tall: the form then has long names beside its controls.
+    property <bool> wide: root.width >= (root.low ? 620px : 680px);
+    // What the bar covers of the timeline.
+    property <length> under: root.low && root.wide ? 8px : root.foot;
+    property <bool> low: root.height < 540px;
+    property <length> pad: root.wide ? 28px : 20px;
+    // A narrow window shows the timeline or the tasks. The detail covers both.
+    property <int> tab;
+    property <length> kept;
+    property <bool> on-tasks: !root.wide && root.tab == 1;
+    // Little height: a message goes over the tasks, so the timeline keeps its room.
+    property <bool> aside: root.low && root.wide && MyDay.message != "" && MyDay.detail == 0;
+    property <length> side: root.wide ? (root.low ? root.half : clamp(root.width * 0.52, 300px, 370px)) : 0px;
+
+    // Whether the title and the full words of the button fit beside each other.
+    property <bool> roomy: title.preferred-width + plan.preferred-width + 96px <= root.width - root.side - 2 * root.pad;
+    title := Text { visible: false; text: @tr("My day"); font-family: Theme.title-font; font-size: Theme.page-title-size; font-weight: 600; }
+    plan := Text { visible: false; text: @tr("Plan my day"); font-size: Theme.row-size; font-weight: 500; }
+    if root.wide || MyDay.detail == 0: VerticalLayout {
+        x: Theme.side(0px, self.width, parent.width); y: 0; width: root.width - root.side; height: root.height;
+        padding-top: 16px; padding-bottom: MyDay.proposes ? root.under : 0px;
+        Line {
+            padding-left: root.pad; padding-right: root.pad; spacing: 8px;
+            VerticalLayout {
+                alignment: center; horizontal-stretch: 1;
+                Label { text: @tr("My day"); color: Theme.ink; font-family: Theme.title-font; font-size: Theme.page-title-size; font-weight: 600; overflow: elide; }
+                Label { text: MyDay.info; color: Theme.soft; font-size: Theme.text-size; overflow: elide; }
+            }
+            VerticalLayout { alignment: center; RoundPill { label: @tr("Add to my day"); icon: Theme.add-icon; clicked => { MyDay.create(0); } } }
+            if !MyDay.proposes: VerticalLayout { alignment: center; Pill { label: root.width < 400px || root.low || !root.roomy ? @tr("Plan") : @tr("Plan my day"); words: @tr("Plan my day"); enabled: MyDay.can-propose; clicked => { if (self.enabled) { root.tab = 0; MyDay.propose(); } } } }
+        }
+        if !root.wide && !(root.low && MyDay.proposes): VerticalLayout { padding-left: root.pad; padding-right: root.pad; padding-top: 12px; Segments { fill: true; choices: [@tr("Timeline"), @tr("Tasks")]; current: root.tab; picked(n) => { root.tab = n; } } }
+        if MyDay.message != "" && (!root.low || (!root.wide && !MyDay.proposes)): VerticalLayout { padding: root.pad; padding-top: 12px; padding-bottom: 0px; Ask { } }
+        if MyDay.message == "" && !root.low: VerticalLayout { padding: root.pad; padding-top: 12px; padding-bottom: 0px; Numbers { } }
+        Rectangle { height: 8px; }
+        if !root.on-tasks: Timeline { kept <=> root.kept; vertical-stretch: 1; pad: root.pad; foot: MyDay.proposes ? 0px : root.under; }
+        if !root.on-tasks && MyDay.proposes: Proposal { pad: root.pad; }
+        if root.on-tasks: Flickable {
+            vertical-stretch: 1;
+            content-width: self.width; content-height: list.preferred-height;
+            list := VerticalLayout { y: 0; width: root.width; padding-left: root.pad; padding-right: root.pad; padding-bottom: 20px + root.foot; alignment: start; Tasks { } }
+        }
+    }
+    if root.wide: Rectangle { x: Theme.side(root.width - root.side, self.width, parent.width); width: 1px; background: Theme.line; }
+    if root.wide || MyDay.detail > 0: Flickable {
+        x: Theme.side(root.width - self.width, self.width, parent.width); y: 0; width: root.wide ? root.side : root.width;
+        content-y: -root.scroll;
+        content-width: self.width; content-height: detail.preferred-height + root.foot;
+        // The tasks and each entry share this place, and each starts at its top.
+        property <int> shows: MyDay.detail;
+        changed shows => { self.content-y = 0; }
+        detail := VerticalLayout {
+            y: 0; width: root.wide ? root.side : root.width; padding: 20px; padding-top: 16px; spacing: 12px; alignment: start;
+            if root.aside: Ask { slim: true; }
+            if MyDay.detail > 0: Entry { }
+            if MyDay.detail == 0: Tasks { below: root.aside; }
+        }
+    }
+}

@@ -1,0 +1,81 @@
+import { Theme, Role } from "../theme/theme.slint";
+import { Press, Icon, Label, Line } from "base.slint";
+import { Spinner } from "spinner.slint";
+
+// 0 is nothing, 1 the notice before the belt starts, 2 a problem, 3 good news about one, 4 a meeting that starts soon, and 5 a connection on its way.
+// The belt starts, something is wrong, the treadmill is back, a meeting is near, or the app connects.
+export enum Notices { none, starts, trouble, back, reminder, connects }
+
+export struct Notice { kind: Notices, count: string, left: float, title: string, brief: string, text: string, more: string, role: Role, answers: [string] }
+
+component Answer inherits Press {
+    in property <bool> main;
+    in property <bool> small;
+    height: root.small ? 44px : 48px; border-radius: self.height / 2; min-width: words.preferred-width + 32px; horizontal-stretch: 1;
+    background: root.main ? Theme.ink : Theme.rail;
+    opacity: root.pressed ? 0.8 : root.hovered ? 0.9 : 1;
+    words := Label { text: root.label; color: root.main ? Theme.page : Theme.ink; font-size: Theme.button-size; font-weight: 600; }
+}
+
+// A word that cannot wait, over every screen. A person near the belt must see it from a distance.
+export component NoticeCard inherits Rectangle {
+    in property <Notice> card;
+    in property <bool> small;
+    // The number of the answer. The notice before a start and a meeting have one.
+    property <bool> beside: root.card.kind == Notices.starts || root.card.kind == Notices.reminder;
+    property <bool> trouble: root.card.kind == Notices.trouble || root.card.kind == Notices.back || root.card.kind == Notices.connects;
+    callback answer(int);
+    property <color> tint: root.card.kind == Notices.trouble ? Theme.problem : root.card.kind == Notices.back ? Theme.rest : root.card.kind == Notices.connects ? Theme.soft : Theme.of(root.card.role);
+    preferred-height: box.preferred-height;
+    border-radius: root.small ? 18px : 28px; border-width: 2px; border-color: root.tint;
+    background: Theme.raised;
+    drop-shadow-blur: 40px; drop-shadow-offset-y: 14px; drop-shadow-color: #00000080;
+    clip: true;
+    // Keeps the pointer away from the screen under it.
+    TouchArea { }
+    accessible-role: AccessibleRole.text; accessible-live-region: AccessibleLiveness.assertive;
+    accessible-label: root.card.title + ". " + root.card.text;
+    box := VerticalLayout {
+        padding: root.small ? 10px : 16px; padding-bottom: root.small ? 12px : 20px; spacing: 12px; alignment: center;
+        GridLayout {
+            spacing: 14px;
+            // An empty column would still take its spacing, so the words count what stands before them.
+            property <bool> front: root.trouble || (root.card.kind == Notices.starts && root.card.count != "");
+            property <bool> back: root.beside || (root.small && root.trouble && root.card.answers.length > 0);
+            property <int> words: (Theme.rtl ? self.back : self.front) ? 1 : 0;
+            property <int> first: Theme.rtl ? self.words + 1 : 0;
+            property <int> last: Theme.rtl ? 0 : self.words + 1;
+            if root.card.kind == Notices.starts && root.card.count != "": Label {
+                row: 0; col: parent.first;
+                width: root.small ? 44px : 58px; horizontal-alignment: center; vertical-alignment: center;
+                text: root.card.count; color: Theme.word-of(root.card.role); font-size: root.small ? Theme.small-count-size : Theme.count-size; font-weight: 700;
+            }
+            if root.trouble: VerticalLayout {
+                row: 0; col: parent.first;
+                alignment: root.small ? center : start;
+                Rectangle {
+                    width: root.small ? 28px : 40px; height: self.width; border-radius: self.width / 2; background: root.card.kind == Notices.connects ? Theme.rail : root.tint;
+                    if root.card.kind == Notices.connects: Spinner { width: parent.width * 0.7; height: self.width; label: @tr("Connecting"); }
+                    if root.card.kind != Notices.connects: Icon {
+                        width: 60%; height: 60%; tint: Theme.page;
+                        commands: root.card.kind == Notices.back ? "M9.500 18.100L3.900 12.500l2.100-2.100 3.500 3.500L18 5.400l2.100 2.100z" : "M10.600 4h2.800v10h-2.800z M10.600 17h2.800v2.800h-2.800z";
+                    }
+                }
+            }
+            VerticalLayout {
+                row: 0; col: parent.words;
+                alignment: center; spacing: 2px; horizontal-stretch: 1;
+                Label { text: root.small && root.card.brief != "" ? root.card.brief : root.card.title; color: Theme.ink; font-size: root.small ? Theme.text-size : Theme.part-size; font-weight: 600; wrap: word-wrap; }
+                if !(root.small && root.trouble): Label { text: root.card.text; color: Theme.soft; font-size: root.small ? Theme.note-size : Theme.row-size; wrap: word-wrap; }
+                if root.card.more != "" && !root.small: Label { text: root.card.more; color: Theme.soft; font-size: Theme.text-size; wrap: word-wrap; }
+            }
+            if root.beside: VerticalLayout { row: 0; col: parent.last; alignment: center; Answer { label: root.card.kind == Notices.starts ? @tr("Not yet") : @tr("OK"); main: true; small: root.small; clicked => { root.answer(0); } } }
+            if root.small && root.trouble && root.card.answers.length > 0: VerticalLayout { row: 0; col: parent.last; alignment: center; Answer { label: root.card.answers[0]; main: true; small: true; clicked => { root.answer(0); } } }
+        }
+        if !root.small && root.trouble && root.card.answers.length > 0: Line {
+            spacing: 10px;
+            for label[k] in root.card.answers: Answer { label: label; main: k == 0; clicked => { root.answer(k); } }
+        }
+    }
+    if root.card.kind == Notices.starts: Rectangle { x: Theme.side(0px, self.width, parent.width); y: parent.height - 6px; width: parent.width * root.card.left; height: 6px; background: root.tint; }
+}

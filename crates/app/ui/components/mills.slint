@@ -1,0 +1,69 @@
+import { Theme } from "../theme/theme.slint";
+import { Press, Icon, Label, Line } from "base.slint";
+
+// A treadmill in a list. The note says what it is and whether it is there.
+export struct MillCard { name: string, note: string, bad: bool, chosen: bool }
+
+// The treadmills of a person, the one that is open in the settings, and the search for more.
+export global MillBook {
+    // 0 for the settings, 1 for all treadmills, 2 for one of them.
+    in property <int> page;
+    in property <[MillCard]> cards;
+    // The row in the settings.
+    in property <MillCard> main;
+    in property <bool> seeks; in property <[string]> found;
+    // What to do when nothing is found, and why the last search failed.
+    in property <string> hint; in property <string> problem;
+    // Bluetooth needs the person first, and the word on the button that helps with it.
+    in property <bool> blocked; in property <string> help;
+    // The question before a walk, what it says, and whether the treadmill with the mark is free.
+    in property <bool> picks; in property <string> why; in property <bool> can-use;
+    callback mark(int); callback use; callback without; callback leave-pick;
+    // The open treadmill.
+    in property <MillCard> card;
+    in property <string> name;
+    in property <bool> is-default; in property <bool> can-connect; in property <bool> can-remove;
+    in-out property <float> highest: 6; in property <float> lowest: 1; in property <float> fastest: 10;
+    callback turn(int); callback open(int);
+    callback seek; callback add(int); callback get-help;
+    callback rename(string); callback make-default; callback connect; callback set-highest(float); callback remove;
+}
+
+// A treadmill from its side.
+export component MillIcon inherits VerticalLayout {
+    alignment: center;
+    Rectangle {
+        width: 36px; height: 36px; border-radius: 11px; background: Theme.fill;
+        Icon { width: 26px; height: 26px; commands: "M3 17.500h14.200L15.200 6H12V3.500h5.300l2.400 14H21V20H3z"; }
+    }
+}
+
+// One treadmill, as a row to press.
+export component MillRow inherits Press {
+    in property <MillCard> card;
+    // A list to choose from has a mark in place of the arrow.
+    in property <bool> to-choose;
+    label: root.card.name + (root.card.note != "" ? ", " + root.card.note : "");
+    accessible-checkable: root.to-choose; accessible-checked: root.to-choose && root.card.chosen;
+    min-height: 60px; border-radius: 16px;
+    background: root.pressed ? Theme.ink.with-alpha(0.16) : root.hovered ? Theme.ink.with-alpha(0.08) : transparent;
+    HorizontalLayout {
+        padding-left: Theme.rtl ? 14px : 16px; padding-right: Theme.rtl ? 16px : 14px; padding-top: 8px; padding-bottom: 8px; spacing: 12px;
+        MillIcon { layout-order: Theme.rtl ? 2 : 0; }
+        VerticalLayout {
+            layout-order: 1;
+            alignment: center; spacing: 2px; horizontal-stretch: 1;
+            Label { text: root.card.name; color: Theme.ink; font-size: Theme.row-size; font-weight: 500; overflow: elide; accessible-role: none; }
+            if root.card.note != "": Label { text: root.card.note; color: root.card.bad ? Theme.problem : Theme.soft; font-size: Theme.note-size; wrap: word-wrap; accessible-role: none; }
+        }
+        VerticalLayout {
+            layout-order: Theme.rtl ? 0 : 2; alignment: center;
+            if !root.to-choose: Icon { width: 20px; height: 20px; tint: Theme.soft; commands: Theme.next-icon; }
+            if root.to-choose: Rectangle {
+                width: 22px; height: 22px; border-radius: 11px; border-width: root.card.chosen ? 0 : 2px; border-color: Theme.soft;
+                background: root.card.chosen ? Theme.focus : transparent;
+                if root.card.chosen: Icon { width: 16px; height: 16px; commands: "M9.5 17.5L4 12l1.7-1.7 3.8 3.8 8.8-8.8L20 7z"; tint: Theme.on-focus; }
+            }
+        }
+    }
+}

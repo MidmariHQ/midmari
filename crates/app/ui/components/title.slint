@@ -1,0 +1,22 @@
+import { Theme } from "../theme/theme.slint";
+import { Press, Icon, Label, Line } from "base.slint";
+
+// The name of a screen that opened over another one, with the way back to it.
+export component TitleBar inherits Line {
+    in property <string> title;
+    // Where the arrow goes, such as "Tasks".
+    in property <string> to;
+    in property <length> size: 17px;
+    callback back;
+    height: 44px; spacing: 6px;
+    // The arrow stands a little to the left, so its line and not its room lines up with the rows under it.
+    padding-left: Theme.rtl ? 0px : -10px; padding-right: Theme.rtl ? -10px : 0px;
+    Press {
+        width: 44px; height: 44px; border-radius: 22px;
+        label: @tr("Back to {}", root.to);
+        background: self.pressed ? Theme.ink.with-alpha(0.16) : self.hovered ? Theme.ink.with-alpha(0.08) : transparent;
+        clicked => { root.back(); }
+        Icon { width: 24px; height: 24px; commands: Theme.back-icon; }
+    }
+    Label { text: root.title; color: Theme.ink; font-family: Theme.title-font; font-size: root.size; font-weight: 600; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; accessible-role: text; accessible-label: root.title; }
+}

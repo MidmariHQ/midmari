@@ -1,0 +1,73 @@
+import { Theme } from "../theme/theme.slint";
+
+// Escape and the Back button of Android do the same.
+export global Keys {
+    public pure function goes-back(key: string) -> bool { return key == Key.Escape || key == Key.Back; }
+}
+
+// The base of every control: hover, press, keyboard, and the words for a screen reader.
+export component Press inherits Rectangle {
+    in property <string> label;
+    in property <length> ring-radius: root.border-radius;
+    out property <bool> hovered: touch.has-hover;
+    out property <bool> pressed: touch.pressed;
+    // It has the focus from the keyboard.
+    out property <bool> by-key;
+    // A key holds it down.
+    out property <bool> key-down;
+    callback clicked;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.clicked(); }
+
+    touch := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
+    scope := FocusScope {
+        focus-on-click: false;
+        focus-gained(reason) => { root.by-key = reason != FocusReason.pointer-click && reason != FocusReason.window-activation; }
+        focus-lost => { root.by-key = false; root.key-down = false; }
+        key-pressed(e) => {
+            if (e.text != " " && e.text != "\n") { return reject; }
+            if (!e.repeat) { root.key-down = true; root.clicked(); }
+            accept
+        }
+        key-released(e) => { root.key-down = false; reject }
+    }
+    forward-focus: scope;
+    @children
+    if root.by-key: Rectangle {
+        x: -5px; y: -5px; width: root.width + 10px; height: root.height + 10px;
+        border-radius: root.ring-radius + 5px; border-width: 3px; border-color: Theme.ink;
+    }
+}
+
+export component Icon inherits Path {
+    in property <color> tint: Theme.ink;
+    viewbox-width: 24; viewbox-height: 24;
+    fill: root.tint;
+}
+
+export component Card inherits Rectangle {
+    background: Theme.card;
+    border-width: 1px; border-color: Theme.edge;
+    drop-shadow-blur: 18px; drop-shadow-offset-y: 6px; drop-shadow-color: Theme.shadow;
+}
+
+// A text that starts where the language starts.
+export component Label inherits Text {
+    horizontal-alignment: Theme.start;
+}
+
+// A short text that becomes smaller when a language has a longer word for it than the room holds. It stays large enough to read.
+export component FitLabel inherits Label {
+    in property <length> room;
+    in property <length> size: 13px;
+    font-size: max(10px, root.size * min(1, root.room / max(1px, full.preferred-width)));
+    full := Text { visible: false; text: root.text; font-size: root.size; font-weight: root.font-weight; }
+}
+
+// A row that goes the way the language reads. `HorizontalLayout` always goes from the left.
+export component Line inherits FlexboxLayout {
+    flex-direction: Theme.rtl ? FlexboxLayoutDirection.row-reverse : FlexboxLayoutDirection.row;
+    flex-wrap: FlexboxLayoutWrap.no-wrap;
+    alignment: LayoutAlignment.stretch;
+}

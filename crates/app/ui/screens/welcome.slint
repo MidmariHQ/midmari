@@ -1,0 +1,116 @@
+import { Theme } from "../theme/theme.slint";
+import { Press, Label, FitLabel, Line } from "../components/base.slint";
+import { Pill, WideButton } from "../components/buttons.slint";
+import { Ring, ArcData } from "../components/ring.slint";
+import { Hexa, Pose } from "../components/hexa.slint";
+import { Segments } from "../controls/fields.slint";
+
+export struct FirstRow { name: string, about: string }
+
+// The first start: a category, then a first routine, which draws its ring.
+export global Welcome {
+    // 0 for training, 1 for work, 2 for study.
+    in property <int> category;
+    in property <[FirstRow]> rows;
+    in property <int> chosen;
+    in property <[ArcData]> arcs;
+    in property <string> total; in property <string> in-focus;
+    // Each new number draws the ring again.
+    in property <int> intro-count;
+    callback pick-category(int); callback pick(int);
+    callback start; callback skip;
+}
+
+component First inherits Press {
+    in property <string> about;
+    in property <bool> on;
+    border-radius: 14px;
+    accessible-role: radio-button;
+    accessible-checkable: true; accessible-checked: root.on;
+    accessible-description: root.about;
+    background: root.on || root.hovered ? Theme.fill : transparent;
+    border-width: root.on ? 2px : 0px; border-color: Theme.focus;
+    Line {
+        padding-left: 16px; padding-right: 16px; spacing: 12px;
+        Label { text: root.label; color: Theme.ink; font-size: Theme.button-size; font-weight: 600; vertical-alignment: center; }
+        // The name says more than the numbers, so those get shorter first.
+        Label { text: root.about; color: Theme.soft; font-size: Theme.text-size; vertical-alignment: center; horizontal-stretch: 1; horizontal-alignment: Theme.rtl ? TextHorizontalAlignment.left : TextHorizontalAlignment.right; overflow: elide; }
+    }
+}
+
+export component WelcomeScreen inherits Rectangle {
+    property <bool> beside: root.width > root.height;
+    property <bool> low: root.beside && root.height <= 540px;
+    property <bool> big: !root.beside && root.width >= 640px && root.height >= 900px;
+    property <length> edge: root.low ? 20px : root.beside ? 48px : root.big ? 110px : 20px;
+    property <length> half: (root.width - 2 * root.edge - root.gap) / 2;
+    property <length> gap: root.low ? 24px : 44px;
+    property <length> row-height: root.low ? 40px : 52px;
+    // The two buttons: side by side when there is little height.
+    property <length> act-height: root.low ? 52px : 112px;
+    property <length> top: root.low ? 14px : root.beside ? 40px : root.big ? 60px : 22px;
+    property <length> size: root.beside ? min(root.half, min(440px, root.height - 2 * root.top)) : root.big ? 400px : clamp(root.height - 592px, 110px, 190px);
+    property <length> pick-x: root.beside ? root.edge + root.half + root.gap : root.edge;
+    property <length> pick-width: root.beside ? root.half : root.width - 2 * root.edge;
+    property <length> act-y: root.beside && !root.low ? pick.y + pick.height + 20px : root.height - root.act-height - (root.low ? 12px : 16px);
+    property <length> pick-top: root.beside ? root.top : root.top + root.size + (root.big ? 26px : 12px);
+    property <length> room: root.height - root.pick-top - root.act-height - (root.beside && !root.low ? root.top + 20px : 28px);
+    property <TextHorizontalAlignment> side: root.beside ? Theme.start : TextHorizontalAlignment.center;
+
+    background: Theme.page;
+    accessible-role: groupbox;
+    accessible-label: @tr("Welcome");
+
+    // Keeps the pointer away from the screen under it.
+    TouchArea { }
+    Rectangle {
+        width: ring.width * 2.2; height: self.width;
+        x: ring.x + ring.width / 2 - self.width / 2; y: ring.y + ring.height / 2 - self.height / 2;
+        background: @radial-gradient(circle, Theme.focus.with-alpha(0.16) 0%, Theme.focus.with-alpha(0) 70%);
+    }
+    ring := Ring {
+        width: root.size; height: self.width;
+        x: Theme.side(root.beside ? root.edge + (root.half - self.width) / 2 : (root.width - self.width) / 2, self.width, parent.width);
+        y: root.beside ? (root.height - self.height) / 2 : root.top;
+        arcs: Welcome.arcs; intro-count: Welcome.intro-count; finished: true;
+        VerticalLayout {
+            alignment: center;
+            HorizontalLayout { alignment: center; Hexa { width: ring.width * (ring.width < 200px ? 0.31 : 0.42); pose: Pose.waves; } }
+            Label { text: Welcome.total; color: Theme.ink; font-size: max(Theme.title-size, ring.width * 0.115); font-weight: 700; horizontal-alignment: center; }
+            if ring.width >= 150px: FitLabel { room: ring.width * 0.74; size: clamp(ring.width * 0.045, 13px, 17px); text: Welcome.in-focus; color: Theme.soft; horizontal-alignment: center; }
+        }
+    }
+
+    pick := Flickable {
+        x: Theme.side(root.pick-x - 6px, self.width, parent.width); width: root.pick-width + 12px;
+        height: min(root.room, list.preferred-height);
+        y: root.beside && !root.low ? root.top + (root.room - self.height) / 2 : root.pick-top;
+        content-width: self.width; content-height: list.preferred-height;
+        list := VerticalLayout {
+            y: 0; width: pick.width; alignment: start; padding: 6px; padding-top: 0px;
+            Label { text: @tr("Choose your first routine"); color: Theme.ink; font-size: root.big ? Theme.big-number-size : root.low ? Theme.title-size : Theme.page-title-size; font-weight: 600; horizontal-alignment: root.side; wrap: word-wrap; accessible-role: text; }
+            if !root.low: Rectangle { height: 6px; }
+            if !root.low: Label { text: @tr("You can change it later or create your own."); color: Theme.soft; font-size: Theme.row-size; horizontal-alignment: root.side; wrap: word-wrap; accessible-role: text; }
+            Rectangle { height: root.low ? 8px : 14px; }
+            Segments { fill: true; choices: [@tr("Training"), @tr("Work"), @tr("Study")]; current: Welcome.category; picked(n) => { Welcome.pick-category(n); } }
+            for row[k] in Welcome.rows: VerticalLayout {
+                padding-top: root.low ? 4px : 8px;
+                First { height: root.row-height; label: row.name; about: row.about; on: k == Welcome.chosen; clicked => { Welcome.pick(k); } }
+            }
+        }
+    }
+
+    WideButton {
+        x: Theme.side(root.beside ? root.pick-x : (root.width - self.width) / 2, self.width, parent.width); y: root.act-y;
+        width: root.low ? root.pick-width - look.width - 12px : min(root.pick-width, 340px); height: root.low ? 48px : 60px;
+        label: root.low ? @tr("Start") : @tr("Start {}", Welcome.rows[Welcome.chosen].name); tint: Theme.focus; on-tint: Theme.on-focus;
+        clicked => { Welcome.start(); }
+    }
+    look := Pill {
+        width: self.min-width;
+        x: Theme.side(root.low ? root.pick-x + root.pick-width - self.width : root.beside ? root.pick-x + (min(root.pick-width, 340px) - self.width) / 2 : (root.width - self.width) / 2, self.width, parent.width);
+        y: root.low ? root.act-y + 2px : root.act-y + 66px;
+        label: @tr("Explore first");
+        clicked => { Welcome.skip(); }
+    }
+}

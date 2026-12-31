@@ -1,0 +1,13 @@
+import { Theme } from "../theme/theme.slint";
+import { Card, Label } from "base.slint";
+
+// Rows that belong together, under a title.
+export component Group inherits VerticalLayout {
+    in property <string> title;
+    spacing: 8px;
+    if root.title != "": Label { text: root.title; font-family: Theme.title-font; color: Theme.soft; font-size: Theme.text-size; font-weight: 600; }
+    Card {
+        border-radius: 20px;
+        VerticalLayout { padding-top: 4px; padding-bottom: 4px; @children }
+    }
+}

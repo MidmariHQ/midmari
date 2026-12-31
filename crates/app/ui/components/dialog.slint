@@ -1,0 +1,56 @@
+import { Theme, Role } from "../theme/theme.slint";
+import { Card, Label, Line, Keys } from "base.slint";
+import { Pill } from "buttons.slint";
+import { Ring, ArcData } from "ring.slint";
+
+// One question over the whole window. The first answer is the main one, and has the focus.
+export component Dialog inherits Rectangle {
+    in property <string> title;
+    in property <string> text;
+    in property <[string]> answers;
+    in property <[ArcData]> arcs;
+    in property <float> dot;
+    in property <Role> dot-role;
+    callback answer(int);
+    // The answer that has the focus.
+    property <int> at;
+    property <bool> low: root.height < 420px;
+
+    background: Theme.shade;
+    // Keeps the pointer away from the screen under it.
+    TouchArea { }
+    FocusScope {
+        focus-on-click: false; focus-on-tab-navigation: false;
+        capture-key-pressed(e) => {
+            if (Keys.goes-back(e.text)) { root.answer(-1); return accept; }
+            // Tab stays in the dialog, because the screen under it waits.
+            if (e.text == Key.Tab) { root.at = mod(root.at + 1, root.answers.length); return accept; }
+            if (e.text == Key.Backtab) { root.at = mod(root.at + root.answers.length - 1, root.answers.length); return accept; }
+            reject
+        }
+        Card {
+            width: min(360px, parent.width - 40px); height: box.preferred-height;
+            border-radius: 26px;
+            background: Theme.raised;
+            box := VerticalLayout {
+                padding: 24px; spacing: 10px;
+                if !root.low: Line {
+                    alignment: center;
+                    Ring { width: 110px; height: 110px; arcs: root.arcs; dot: root.dot; dot-from: root.dot; dot-role: root.dot-role; paused: true; }
+                }
+                Label { text: root.title; color: Theme.ink; font-family: Theme.title-font; font-size: Theme.title-size; font-weight: 600; horizontal-alignment: center; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                Label { text: root.text; color: Theme.soft; font-size: Theme.row-size; horizontal-alignment: center; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                Line {
+                    alignment: center; spacing: 10px; padding-top: 8px;
+                    for label[k] in root.answers: Pill {
+                        property <bool> chosen: root.at == k;
+                        changed chosen => { if (self.chosen) { self.focus(); } }
+                        label: label; main: k == 0;
+                        init => { if (k == 0) { self.focus(); } }
+                        clicked => { root.answer(k); }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,162 @@
+import { Theme } from "../theme/theme.slint";
+import { Pill, RoundPill } from "../components/buttons.slint";
+import { Card, Icon, Press, Label, Line, Keys } from "../components/base.slint";
+import { Group } from "../components/group.slint";
+import { Spinner } from "../components/spinner.slint";
+import { TitleBar } from "../components/title.slint";
+import { MillBook, MillIcon, MillRow } from "../components/mills.slint";
+import { AppSlider, AppField, AppAction } from "../controls/form.slint";
+
+// The search for treadmills, and those that it found. The question before a walk uses it too.
+component MillSearch inherits VerticalLayout {
+    spacing: 8px;
+    Line {
+        height: 44px; padding-left: Theme.rtl ? 4px : 0px; padding-right: Theme.rtl ? 0px : 4px;
+        Label { text: @tr("Nearby treadmills"); color: Theme.soft; font-size: Theme.text-size; font-weight: 600; vertical-alignment: center; horizontal-stretch: 1; }
+        VerticalLayout {
+            alignment: center;
+            if MillBook.seeks: Spinner { label: @tr("Searching for treadmills"); }
+            // Another try does not help while Bluetooth waits for the person.
+            if !MillBook.seeks && !MillBook.blocked: Press {
+                width: 44px; height: 44px; border-radius: 22px; label: @tr("Search again");
+                background: self.pressed ? Theme.ink.with-alpha(0.16) : self.hovered ? Theme.ink.with-alpha(0.08) : transparent;
+                clicked => { MillBook.seek(); }
+                Icon { width: 20px; height: 20px; tint: Theme.soft; commands: "M17.650 6.350A8 8 0 1 0 19.730 14h-2.080A6 6 0 1 1 12 6c1.660 0 3.140.690 4.220 1.780L13 11h7V4z"; }
+            }
+        }
+    }
+    Group {
+        for name[k] in MillBook.found: GridLayout {
+            padding-left: Theme.rtl ? 0px : 16px; padding-right: Theme.rtl ? 16px : 0px; spacing: -4px;
+            MillIcon { row: 0; col: Theme.rtl ? 1 : 0; }
+            AppAction { row: 0; col: Theme.rtl ? 0 : 1; label: name; RoundPill { label: @tr("Add {}", name); icon: Theme.add-icon; clicked => { MillBook.add(k); } } }
+        }
+        if MillBook.found.length == 0 || MillBook.problem != "": AppAction {
+            property <string> say: MillBook.problem != "" ? MillBook.problem : MillBook.hint;
+            note: say; bad: MillBook.problem != "";
+            if MillBook.help != "": Pill { label: MillBook.help; words: self.label + ", " + say; main: true; clicked => { MillBook.get-help(); } }
+        }
+    }
+}
+
+export component MillsPage inherits Flickable {
+    content-width: self.width; content-height: page.preferred-height;
+    page := VerticalLayout {
+        y: 0; width: root.width; padding: 20px; spacing: 20px; alignment: start;
+        TitleBar { title: @tr("Treadmills"); to: @tr("Settings"); size: 24px; back => { MillBook.turn(0); } }
+        if MillBook.cards.length > 0: Group {
+            title: @tr("My treadmills");
+            for card[k] in MillBook.cards: MillRow { card: card; clicked => { MillBook.open(k); } }
+        }
+        MillSearch { }
+        Label { text: @tr("Midmari works with treadmills that support the Bluetooth Fitness Machine Service (FTMS)."); color: Theme.soft; font-size: Theme.note-size; wrap: word-wrap; }
+    }
+}
+
+export component MillPage inherits Flickable {
+    property <bool> asks;
+    content-width: self.width; content-height: page.preferred-height;
+    page := VerticalLayout {
+        y: 0; width: root.width; padding: 20px; spacing: 20px; alignment: start;
+        TitleBar { title: MillBook.card.name; to: @tr("Treadmills"); size: 24px; back => { MillBook.turn(1); } }
+        Group {
+            AppAction {
+                label: @tr("Connection"); note: MillBook.card.note; bad: MillBook.card.bad;
+                if MillBook.help != "": Pill { label: MillBook.help; words: self.label + ", " + MillBook.card.note; main: true; clicked => { MillBook.get-help(); } }
+                if MillBook.can-connect && !MillBook.blocked: Pill { label: MillBook.card.bad ? @tr("Try again") : @tr("Test"); words: self.label + ", " + MillBook.card.name; main: MillBook.card.bad; clicked => { MillBook.connect(); } }
+            }
+            AppAction {
+                label: @tr("Default"); note: MillBook.is-default ? @tr("Midmari uses this treadmill unless you choose another one") : @tr("To use this treadmill, choose it when you start a session");
+                if !MillBook.is-default: Pill { label: @tr("Set as default"); words: @tr("Set {} as default", MillBook.card.name); clicked => { MillBook.make-default(); } }
+            }
+            AppField { label: @tr("Name"); placeholder: @tr("My treadmill"); text: MillBook.name; edited(text) => { MillBook.rename(text); } }
+            AppSlider {
+                label: @tr("Maximum speed"); note: @tr("Midmari never sets a higher speed, and stops the treadmill if it goes over this one");
+                minimum: MillBook.lowest; maximum: MillBook.fastest; step: 0.1; value <=> MillBook.highest;
+                value-text: @tr("{} km/h", MillBook.highest.to-fixed(1));
+                edited(speed) => { MillBook.set-highest(speed); }
+            }
+        }
+        Group { AppAction { label: @tr("Before you walk"); note: @tr("Clip the safety key to your clothing. Stand beside the belt until it starts moving. The treadmill's controls always take priority."); } }
+        Group {
+            AppAction {
+                label: root.asks ? @tr("Remove this treadmill?") : @tr("Remove treadmill");
+                note: MillBook.can-remove ? @tr("You'll keep your session history. You can add this treadmill again later.") : @tr("Stays connected while the belt is moving");
+                if root.asks: Pill { label: @tr("Keep"); words: @tr("Keep treadmill"); clicked => { root.asks = false; } }
+                if MillBook.can-remove: Pill {
+                    label: @tr("Remove"); words: root.asks ? @tr("Yes, remove treadmill") : @tr("Remove this treadmill"); main: root.asks;
+                    clicked => { if (root.asks) { MillBook.remove(); } root.asks = !root.asks; }
+                }
+            }
+        }
+    }
+}
+
+// The question before a walk, over the whole window: which treadmill, or none.
+export component MillChooser inherits Rectangle {
+    // What the system draws over an edge of the window.
+    in property <length> safe;
+    property <bool> any: MillBook.cards.length > 0;
+    property <bool> low: root.height < 480px;
+    // One orange button at a time. While Bluetooth waits for the person, its button is the one.
+    property <bool> leads: MillBook.help == "";
+    background: Theme.shade;
+    // Keeps the pointer away from the screen under it.
+    TouchArea { }
+    FocusScope {
+        focus-on-click: false; focus-on-tab-navigation: false;
+        capture-key-pressed(e) => {
+            if (Keys.goes-back(e.text)) { MillBook.leave-pick(); return accept; }
+            reject
+        }
+        Card {
+            property <length> room: parent.height - 24px - 2 * root.safe;
+            width: min(root.low ? 560px : 400px, parent.width - 24px);
+            height: min(self.room, words.preferred-height + list.preferred-height + acts.preferred-height);
+            border-radius: 26px; background: Theme.raised; clip: true;
+            // The keyboard begins here: Enter takes the treadmill with the mark, and Tab goes to the rows.
+            first := FocusScope {
+                width: 0px; height: 0px;
+                init => { self.focus(); }
+                key-pressed(e) => {
+                    if (e.text == "\n" && !e.repeat) {
+                        if (MillBook.can-use) { MillBook.use(); } else if (!root.any) { MillBook.without(); }
+                        return accept;
+                    }
+                    if (e.text == Key.Backtab) { cancel.focus(); return accept; }
+                    reject
+                }
+            }
+            words := VerticalLayout {
+                y: 0; height: self.preferred-height;
+                padding: 20px; padding-bottom: 12px; spacing: 6px;
+                Label { text: @tr("Choose a treadmill"); color: Theme.ink; font-family: Theme.title-font; font-size: Theme.title-size; font-weight: 600; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                Label { text: MillBook.why; color: Theme.soft; font-size: Theme.row-size; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+            }
+            Flickable {
+                y: words.height; height: parent.height - words.height - acts.height;
+                content-width: self.width; content-height: list.preferred-height;
+                list := VerticalLayout {
+                    y: 0; width: parent.width; padding-left: 14px; padding-right: 14px; padding-bottom: 10px; spacing: 14px; alignment: start;
+                    if root.any: Group {
+                        for card[k] in MillBook.cards: MillRow { card: card; to-choose: true; clicked => { MillBook.mark(k); } }
+                    }
+                    MillSearch { }
+                }
+            }
+            acts := VerticalLayout {
+                y: parent.height - self.height; height: self.preferred-height;
+                padding: root.low ? 12px : 16px; spacing: 8px;
+                if root.any && !root.low: Pill { label: @tr("Use this treadmill"); main: root.leads; enabled: MillBook.can-use; clicked => { MillBook.use(); } }
+                Line {
+                    spacing: 8px;
+                    if root.any && root.low: Pill { label: @tr("Use this treadmill"); main: root.leads; enabled: MillBook.can-use; clicked => { MillBook.use(); } }
+                    Pill { horizontal-stretch: 1; label: @tr("Walk without a treadmill"); main: !root.any && root.leads; clicked => { MillBook.without(); } }
+                    cancel := Pill { label: @tr("Cancel"); clicked => { MillBook.leave-pick(); } }
+                }
+            }
+            // The keyboard stays in the question, because the screen under it waits.
+            FocusScope { width: 0px; height: 0px; focus-on-click: false; focus-gained => { first.focus(); } }
+        }
+    }
+}

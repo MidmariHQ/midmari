@@ -1,0 +1,50 @@
+import { Theme } from "../theme/theme.slint";
+
+component Digit inherits Rectangle {
+    in property <string> value;
+    in property <int> roll-count;
+    in property <float> rolled;
+    in property <length> size;
+    property <string> shown: "0";
+    property <string> old: "";
+    // Only a digit that changed in this roll moves.
+    property <int> mine;
+    property <float> p: root.mine == root.roll-count ? root.rolled : 1;
+    changed value => { root.old = root.shown; root.shown = root.value; root.mine = root.roll-count; }
+    init => { root.shown = root.value; }
+    width: root.size * 0.6;
+    height: root.size * 1.15;
+    clip: true;
+    if root.p < 1: Text {
+        y: root.height * 0.7 * root.p; width: 100%; height: 100%;
+        text: root.old; opacity: 1 - root.p; color: Theme.ink;
+        font-family: Theme.number-font; font-size: root.size; font-weight: 700; horizontal-alignment: center; vertical-alignment: center;
+    }
+    Text {
+        y: root.height * -0.7 * (1 - root.p); width: 100%; height: 100%;
+        text: root.shown; opacity: root.p; color: Theme.ink;
+        font-family: Theme.number-font; font-size: root.size; font-weight: 700; horizontal-alignment: center; vertical-alignment: center;
+    }
+}
+
+export component Digits inherits Rectangle {
+    in property <string> m1; in property <string> m2; in property <string> s1; in property <string> s2;
+    // Each new number is one roll. `rolled` goes from 0 to 1, a few pictures for each roll: an animation
+    // of Slint would draw the window at the full rate of the display.
+    in property <int> roll-count;
+    in property <float> rolled: 1;
+    in property <length> size;
+    in property <int> pulse-count;
+    property <float> pulse: root.pulse-count;
+    animate pulse { duration: Theme.less-motion ? 0ms : 700ms; easing: ease-out; }
+    property <length> now: root.size * (1 + 0.13 * sin(180deg * clamp(1 - (root.pulse-count - root.pulse), 0, 1)));
+    height: root.size * 1.15;
+    HorizontalLayout {
+        alignment: center;
+        Digit { value: root.m1; roll-count: root.roll-count; rolled: root.rolled; size: root.now; }
+        Digit { value: root.m2; roll-count: root.roll-count; rolled: root.rolled; size: root.now; }
+        Text { text: ":"; width: root.now * 0.29; font-family: Theme.number-font; font-size: root.now; font-weight: 700; color: Theme.ink; horizontal-alignment: center; vertical-alignment: center; }
+        Digit { value: root.s1; roll-count: root.roll-count; rolled: root.rolled; size: root.now; }
+        Digit { value: root.s2; roll-count: root.roll-count; rolled: root.rolled; size: root.now; }
+    }
+}

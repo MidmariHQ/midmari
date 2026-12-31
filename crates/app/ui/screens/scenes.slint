@@ -1,0 +1,237 @@
+import { Theme } from "../theme/theme.slint";
+import { Press, Icon, Label, Line } from "../components/base.slint";
+import { Pill, RoundPill } from "../components/buttons.slint";
+import { Group } from "../components/group.slint";
+import { Sounds } from "../components/sounds.slint";
+import { Preview, SceneLook } from "../components/scene.slint";
+import { TitleBar } from "../components/title.slint";
+import { AppSlider, AppField, AppList, AppAction } from "../controls/form.slint";
+
+// A small picture of a scene: number `at` of those that come with the app, or a picture of a person when it is -1.
+export struct SceneCard { name: string, note: string, at: int, dark: image, light: image }
+
+// The scenes in the settings, and the one that is open.
+export global SceneBook {
+    // 0 for the settings, 1 for all scenes, 2 for one of them.
+    in property <int> page;
+    in property <[SceneCard]> cards;
+    in property <SceneCard> card;
+    in property <bool> comes-with-app;
+    in property <bool> differs;
+    // The open scene with everything that moves.
+    in property <SceneLook> view;
+    in property <[string]> pictures;
+    in property <int> picture;
+    // Whether it shows the picture of a person, and has one more for the light theme.
+    in property <bool> shows-own;
+    in property <bool> has-light;
+    in property <[string]> movements;
+    in property <int> movement;
+    in property <int> sound;
+    in property <[string]> sounds;
+    in property <float> volume: 100;
+    in property <bool> listening;
+    in property <string> problem;
+    in property <string> name;
+    // The app reads a picture that a person picked.
+    in property <bool> reading;
+    callback turn(int); callback open(int); callback create; callback rename(string);
+    callback pick(bool); callback remove-light;
+    callback set-picture(int); callback set-movement(int); callback set-sound(int); callback set-volume(float);
+    callback listen; callback remove;
+}
+
+component Small inherits Rectangle {
+    in property <SceneCard> card;
+    in property <bool> light: Theme.light;
+    property <[image]> dark: [@image-url("../scenes/small/rain-dark.jpg"), @image-url("../scenes/small/snow-dark.jpg"), @image-url("../scenes/small/autumn-dark.jpg"), @image-url("../scenes/small/lanterns-dark.jpg"), @image-url("../scenes/small/desert-dark.jpg"), @image-url("../scenes/small/train-dark.jpg"), @image-url("../scenes/small/sea-dark.jpg"), @image-url("../scenes/small/beach-dark.jpg"), @image-url("../scenes/small/north-dark.jpg"), @image-url("../scenes/small/hills-dark.jpg"), @image-url("../scenes/small/ramadan-dark.jpg")];
+    property <[image]> bright: [@image-url("../scenes/small/rain-light.jpg"), @image-url("../scenes/small/snow-light.jpg"), @image-url("../scenes/small/autumn-light.jpg"), @image-url("../scenes/small/lanterns-light.jpg"), @image-url("../scenes/small/desert-light.jpg"), @image-url("../scenes/small/train-light.jpg"), @image-url("../scenes/small/sea-light.jpg"), @image-url("../scenes/small/beach-light.jpg"), @image-url("../scenes/small/north-light.jpg"), @image-url("../scenes/small/hills-light.jpg"), @image-url("../scenes/small/ramadan-light.jpg")];
+    border-radius: 16px; clip: true; background: Theme.fill;
+    Image {
+        width: 100%; height: 100%; image-fit: cover; accessible-role: none;
+        source: root.card.at < 0 ? (root.light ? root.card.light : root.card.dark) : root.light ? root.bright[root.card.at] : root.dark[root.card.at];
+    }
+}
+
+component Choice inherits Press {
+    in property <bool> chosen;
+    in property <length> tall;
+    accessible-checkable: true; accessible-checked: root.chosen;
+    border-radius: 14px;
+    ring-radius: 14px;
+    @children
+    if root.hovered: Rectangle { x: 0; y: 0; width: 100%; height: root.tall; border-radius: 14px; background: white.with-alpha(0.1); }
+    if root.chosen: Rectangle {
+        x: 0; y: 0; width: 100%; height: root.tall; border-radius: 14px; border-width: 3px; border-color: Theme.focus;
+        Rectangle {
+            x: Theme.side(parent.width - 30px, self.width, parent.width); y: 8px; width: 22px; height: 22px; border-radius: 11px; background: Theme.focus;
+            Icon { width: 16px; height: 16px; commands: "M9.5 17.5L4 12l1.7-1.7 3.8 3.8 8.8-8.8L20 7z"; tint: Theme.on-focus; }
+        }
+    }
+    Label { x: Theme.side(2px, self.width, parent.width); y: root.tall + 6px; width: root.width - 4px; text: root.label; color: root.chosen ? Theme.ink : Theme.soft; font-size: Theme.note-size; font-weight: root.chosen ? 600 : 500; overflow: elide; accessible-role: none; }
+}
+
+component Arrow inherits Press {
+    in property <string> icon;
+    width: 44px; height: 44px; border-radius: 22px;
+    background: Theme.page; border-width: 1px; border-color: Theme.line;
+    drop-shadow-blur: 10px; drop-shadow-color: Theme.shadow;
+    Icon { width: 20px; height: 20px; commands: root.icon; }
+}
+
+// All scenes in one row, to choose one. The first two choices have no picture.
+export component SceneStrip inherits Rectangle {
+    in-out property <int> current;
+    in property <[string]> names;
+    callback picked;
+    property <length> one: 128px;
+    property <length> step: 138px;
+    property <length> tall: 80px;
+    property <length> end: min(0px, view.width - view.content-width);
+    property <bool> glides;
+    height: 122px; clip: true;
+    // How far the row went from its first choice. The row itself always counts from the left.
+    property <length> at: root.from-left(view.content-x);
+    pure function from-left(at: length) -> length { Theme.rtl ? root.end - at : at }
+    function show(at: length) { root.glides = true; view.content-x = root.from-left(clamp(at, root.end, 0px)); }
+    function show-choice(i: int) { root.show((view.width - root.one) / 2 - 16px - i * root.step); }
+    view := Flickable {
+        width: 100%; height: 100%;
+        content-width: (SceneBook.cards.length + 3) * root.step + 22px;
+        content-x: root.from-left(clamp((self.width - root.one) / 2 - 16px - root.current * root.step, root.end, 0px));
+        animate content-x { duration: root.glides ? Theme.slide : 0ms; easing: ease-out; }
+        // A drag follows the hand at once.
+        flicked => { root.glides = false; }
+        for icon[i] in ["M4 5h3v3H4z M9 5.5h11v2H9z M4 10.500h3v3H4z M9 11h11v2H9z M4 16h3v3H4z M9 16.500h11v2H9z", "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 5a7 7 0 0 1 4.200 1.400L6.400 16.200A7 7 0 0 1 12 5z M17.600 7.800A7 7 0 0 1 7.800 17.600z"]: Choice {
+            x: Theme.side(16px + i * root.step, self.width, view.content-width); y: 8px; width: root.one; height: 106px; tall: root.tall;
+            label: root.names[i]; chosen: root.current == i;
+            changed by-key => { if (self.by-key) { root.show-choice(i); } }
+            clicked => { root.current = i; root.picked(); }
+            Rectangle { x: 0; y: 0; width: 100%; height: root.tall; border-radius: 14px; background: Theme.fill; Icon { width: 26px; height: 26px; commands: icon; tint: Theme.soft; } }
+        }
+        for card[i] in SceneBook.cards: Choice {
+            x: Theme.side(16px + (i + 2) * root.step, self.width, view.content-width); y: 8px; width: root.one; height: 106px; tall: root.tall;
+            label: card.name; chosen: root.current == i + 2;
+            changed by-key => { if (self.by-key) { root.show-choice(i + 2); } }
+            clicked => { root.current = i + 2; root.picked(); }
+            Small { x: 0; y: 0; width: 100%; height: root.tall; border-radius: 14px; card: card; }
+        }
+        fresh := Press {
+            x: Theme.side(16px + (SceneBook.cards.length + 2) * root.step, self.width, view.content-width); y: 8px; width: root.one; height: root.tall; border-radius: 14px;
+            background: self.pressed ? Theme.ink.with-alpha(0.16) : self.hovered ? Theme.ink.with-alpha(0.12) : Theme.fill;
+            label: @tr("New scene");
+            changed by-key => { if (self.by-key) { root.show(root.end); } }
+            clicked => { SceneBook.create(); }
+            VerticalLayout {
+                alignment: center; spacing: 2px;
+                HorizontalLayout { alignment: center; Icon { width: 24px; height: 24px; commands: Theme.add-icon; } }
+                Label { text: @tr("New scene"); color: Theme.ink; font-size: Theme.note-size; font-weight: 500; horizontal-alignment: center; accessible-role: none; }
+            }
+        }
+    }
+    // A mouse has no way to scroll to the side.
+    if root.at < -1px: Arrow { x: Theme.side(8px, self.width, parent.width); y: 26px; label: @tr("Previous scenes"); icon: Theme.rtl ? "M9.500 5L8 6.500 13.500 12 8 17.500 9.500 19 16.500 12z" : "M14.500 5L16 6.500 10.500 12 16 17.500 14.500 19 7.500 12z"; clicked => { root.show(root.at + 2 * root.step); } }
+    if root.at > root.end + 1px: Arrow { x: Theme.side(root.width - 52px, self.width, parent.width); y: 26px; label: @tr("More scenes"); icon: Theme.rtl ? "M14.500 5L16 6.500 10.500 12 16 17.500 14.500 19 7.500 12z" : "M9.500 5L8 6.500 13.500 12 8 17.500 9.500 19 16.500 12z"; clicked => { root.show(root.at - 2 * root.step); } }
+}
+
+export component ScenesPage inherits Flickable {
+    content-width: self.width; content-height: page.preferred-height;
+    page := VerticalLayout {
+        y: 0; width: root.width; padding: 20px; spacing: 16px; alignment: start;
+        TitleBar { title: @tr("Scenes"); to: @tr("Settings"); size: 24px; back => { SceneBook.turn(0); } }
+        if SceneBook.problem != "": Label { text: SceneBook.problem; color: Theme.problem; font-size: Theme.text-size; wrap: word-wrap; }
+        Rectangle {
+            property <length> gap: 12px;
+            property <int> columns: max(2, floor((root.width - 40px) / 190px));
+            property <length> wide: (root.width - 40px - (self.columns - 1) * self.gap) / self.columns;
+            property <length> tall: self.wide * 0.625 + 48px;
+            height: ceil((SceneBook.cards.length + 1) / self.columns) * (self.tall + self.gap) - self.gap;
+            for card[i] in SceneBook.cards: Press {
+                x: Theme.side(mod(i, parent.columns) * (parent.wide + parent.gap), self.width, parent.width); y: floor(i / parent.columns) * (parent.tall + parent.gap);
+                width: parent.wide; height: parent.tall; border-radius: 16px;
+                label: card.name + (card.note != "" ? ", " + card.note : "");
+                clicked => { SceneBook.open(i); }
+                Small { x: 0; y: 0; width: 100%; height: self.width * 0.625; card: card; }
+                if self.hovered: Rectangle { x: 0; y: 0; width: 100%; height: self.width * 0.625; border-radius: 16px; background: white.with-alpha(0.1); }
+                VerticalLayout {
+                    x: Theme.side(4px, self.width, parent.width); y: parent.width * 0.625 + 6px; width: parent.width - 8px; height: 40px; alignment: start;
+                    Label { text: card.name; color: Theme.ink; font-size: Theme.text-size; font-weight: 500; overflow: elide; accessible-role: none; }
+                    Label { text: card.note; color: Theme.soft; font-size: Theme.note-size; overflow: elide; accessible-role: none; }
+                }
+            }
+            Press {
+                property <int> i: SceneBook.cards.length;
+                x: Theme.side(mod(self.i, parent.columns) * (parent.wide + parent.gap), self.width, parent.width); y: floor(self.i / parent.columns) * (parent.tall + parent.gap);
+                width: parent.wide; height: parent.wide * 0.625; border-radius: 16px;
+                background: self.pressed ? Theme.ink.with-alpha(0.16) : self.hovered ? Theme.ink.with-alpha(0.12) : Theme.fill;
+                label: @tr("New scene");
+                clicked => { SceneBook.create(); }
+                VerticalLayout {
+                    alignment: center; spacing: 4px;
+                    HorizontalLayout { alignment: center; Icon { width: 28px; height: 28px; commands: Theme.add-icon; } }
+                    Label { text: @tr("New scene"); color: Theme.ink; font-size: Theme.text-size; font-weight: 500; horizontal-alignment: center; accessible-role: none; }
+                }
+            }
+        }
+        Label { text: @tr("A scene is a picture, an animation, and a sound. Choose each one separately."); color: Theme.soft; font-size: Theme.note-size; wrap: word-wrap; }
+    }
+}
+
+export component ScenePage inherits Flickable {
+    property <bool> asks;
+    content-width: self.width; content-height: page.preferred-height;
+    page := VerticalLayout {
+        y: 0; width: root.width; padding: 20px; spacing: 20px; alignment: start;
+        TitleBar { title: SceneBook.card.name; to: @tr("Scenes"); size: 24px; back => { SceneBook.turn(1); } }
+        GridLayout {
+            spacing: 12px;
+            property <length> tall: min(260px, (root.width - 40px) * (SceneBook.has-light ? 0.32 : 0.625));
+            Preview { row: 0; col: Theme.rtl && SceneBook.has-light ? 1 : 0; horizontal-stretch: 1; height: parent.tall; look: SceneBook.view; }
+            // The picture for the other theme.
+            if SceneBook.has-light: Small { row: 0; col: Theme.rtl ? 0 : 1; horizontal-stretch: 1; height: parent.tall; border-radius: 20px; card: SceneBook.card; light: !Theme.light; }
+        }
+        if SceneBook.problem != "": Label { text: SceneBook.problem; color: Theme.problem; font-size: Theme.text-size; wrap: word-wrap; }
+        Group {
+            title: @tr("Appearance");
+            if !SceneBook.comes-with-app: AppField { label: @tr("Name"); placeholder: @tr("My scene"); text: SceneBook.name; edited(text) => { SceneBook.rename(text); } }
+            AppList { label: @tr("Picture"); choices: SceneBook.pictures; chosen: SceneBook.picture; picked(n) => { SceneBook.set-picture(n); } }
+            AppAction {
+                label: @tr("Your picture"); note: SceneBook.reading ? @tr("Loading picture") : @tr("JPG or PNG. Midmari keeps its own copy.");
+                Pill { label: @tr("Choose"); words: @tr("Choose a picture"); clicked => { SceneBook.pick(false); } }
+            }
+            if SceneBook.shows-own: AppAction {
+                label: @tr("Light mode picture"); note: SceneBook.has-light ? @tr("Custom") : @tr("Same as dark mode");
+                if SceneBook.has-light: Pill { label: @tr("Remove"); words: @tr("Remove light mode picture"); clicked => { SceneBook.remove-light(); } }
+                Pill { label: @tr("Choose"); words: @tr("Choose a light mode picture"); clicked => { SceneBook.pick(true); } }
+            }
+            AppList { label: @tr("Animation"); choices: SceneBook.movements; chosen: SceneBook.movement; picked(n) => { SceneBook.set-movement(n); } }
+        }
+        Group {
+            title: @tr("Sound");
+            AppList { label: @tr("Sound"); note: @tr("Plays during a session"); choices: SceneBook.sounds; chosen: SceneBook.sound; picked(n) => { SceneBook.set-sound(n); } }
+            AppAction {
+                label: @tr("Your sound"); bad: Sounds.problem != "";
+                note: Sounds.problem != "" ? Sounds.problem : Sounds.adding ? @tr("Loading sound") : @tr("Plays on repeat");
+                Pill { label: @tr("Choose"); words: @tr("Choose a sound for this scene"); clicked => { Sounds.add(true); } }
+            }
+            if SceneBook.sound > 0: AppSlider {
+                label: @tr("Volume"); minimum: 5; maximum: 100; step: 5; value: SceneBook.volume; value-text: self.value + " %";
+                edited(value) => { SceneBook.set-volume(value); }
+            }
+            if SceneBook.sound > 0: AppAction { label: @tr("Preview"); RoundPill { icon: SceneBook.listening ? "M9 7h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" : Theme.play-icon; label: SceneBook.listening ? @tr("Stop scene sound") : @tr("Play scene sound"); clicked => { SceneBook.listen(); } } }
+        }
+        if SceneBook.differs: Group {
+            AppAction {
+                label: root.asks ? (SceneBook.comes-with-app ? @tr("Restore the original?") : @tr("Delete this scene?")) : SceneBook.comes-with-app ? @tr("Restore original") : @tr("Delete scene");
+                note: SceneBook.comes-with-app ? @tr("Its original picture, animation, and sound will be restored") : @tr("Routines that use this scene will have no scene");
+                if root.asks: Pill { label: @tr("Keep"); words: @tr("Keep scene"); clicked => { root.asks = false; } }
+                Pill {
+                    label: SceneBook.comes-with-app ? @tr("Restore") : @tr("Delete"); words: SceneBook.comes-with-app
+                                ? (root.asks ? @tr("Yes, restore scene") : @tr("Restore scene"))
+                                : (root.asks ? @tr("Yes, delete scene") : @tr("Delete scene")); main: root.asks;
+                    clicked => { if (root.asks) { SceneBook.remove(); } root.asks = !root.asks; }
+                }
+            }
+        }
+    }
+}

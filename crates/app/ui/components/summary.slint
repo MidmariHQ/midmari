@@ -1,0 +1,39 @@
+import { Theme } from "../theme/theme.slint";
+import { Label } from "base.slint";
+import { Flat, MiniRing } from "marks.slint";
+import { Tick } from "tick.slint";
+import { TextBox } from "../controls/fields.slint";
+
+// What the session added to a goal. It has no title when no goal counts the session.
+export struct GoalNote { title: string, now: string, part: string }
+// The task of the session. It has no name when the session was for none.
+export struct TaskNote { name: string, about: string, done: bool }
+
+component Words inherits VerticalLayout {
+    in property <string> title;
+    in property <string> note;
+    alignment: center;
+    Label { text: root.title; color: Theme.ink; font-size: Theme.row-size; font-weight: 600; overflow: elide; }
+    Label { text: root.note; color: Theme.soft; font-size: Theme.text-size; overflow: elide; }
+}
+
+// A session after its finish: a goal, the task, and a note for the history.
+export component Summary inherits VerticalLayout {
+    in property <GoalNote> goal;
+    in property <TaskNote> task;
+    in property <string> note;
+    callback set-note(string);
+    callback finish-task(bool);
+    alignment: end; spacing: 8px;
+    if root.goal.title != "": Flat {
+        height: 62px; border-radius: 18px;
+        MiniRing { x: Theme.side(12px, self.width, parent.width); width: 42px; paths: { focus: root.goal.part, rest: "", prepare: "", open: "M50 6A44 44 0 1 1 49.99 6" }; }
+        Words { x: Theme.side(66px, self.width, parent.width); width: parent.width - 78px; title: root.goal.title; note: root.goal.now; }
+    }
+    if root.task.name != "": Flat {
+        height: 62px; border-radius: 18px;
+        Tick { x: Theme.side(11px, self.width, parent.width); label: @tr("{} is done", root.task.name); on: root.task.done; ticked(on) => { root.finish-task(on); } }
+        Words { x: Theme.side(66px, self.width, parent.width); width: parent.width - 78px; title: root.task.name; note: root.task.about; }
+    }
+    TextBox { value: root.note; label: @tr("Note"); placeholder: @tr("How did it go?"); longest: 500; size: 15px; edited(text) => { root.set-note(text); } }
+}

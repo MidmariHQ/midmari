@@ -1,0 +1,32 @@
+import { Theme } from "../theme/theme.slint";
+
+component Marks inherits Path {
+    in property <length> frame-width;
+    in property <length> frame-height;
+    // Slint makes a path smaller by the width of its stroke, so this adds it back.
+    x: -self.stroke-width / 2; y: -self.stroke-width / 2;
+    width: root.frame-width + self.stroke-width; height: root.frame-height + self.stroke-width;
+    viewbox-width: 212; viewbox-height: 100;
+    stroke-width: root.frame-height * 0.118;
+}
+
+// The lap of 400 meters from above, as marks of 10 meters. You run counterclockwise from the end of the lower
+// straight. The meters stand inside.
+export component Track inherits Rectangle {
+    in property <length> dial;
+    in property <string> marks;
+    in property <string> focus-part;
+    in property <string> rest-part;
+    in property <string> meters;
+
+    Rectangle {
+        cache-rendering-hint: true;
+        Marks { frame-width: root.width; frame-height: root.height; commands: root.marks; stroke: Theme.light ? #b4b7d2 : #5a5880; }
+    }
+    Marks { frame-width: root.width; frame-height: root.height; commands: root.focus-part; stroke: Theme.focus; }
+    Marks { frame-width: root.width; frame-height: root.height; commands: root.rest-part; stroke: Theme.rest; }
+    VerticalLayout {
+        alignment: center;
+        Text { text: root.meters; color: Theme.ink; font-size: max(Theme.button-size, root.dial * 0.054); font-weight: 600; horizontal-alignment: center; }
+    }
+}

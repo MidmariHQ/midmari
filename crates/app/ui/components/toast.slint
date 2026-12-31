@@ -1,0 +1,24 @@
+import { Theme } from "../theme/theme.slint";
+import { Press, Label, Line } from "base.slint";
+
+// A message over the screen for a few seconds, with one action at most.
+export component Toast inherits Rectangle {
+    in property <string> text;
+    in property <string> word;
+    callback act;
+    height: words.preferred-height; border-radius: 14px;
+    background: Theme.ink;
+    drop-shadow-blur: 18px; drop-shadow-offset-y: 6px; drop-shadow-color: #00000040;
+    accessible-role: AccessibleRole.text; accessible-label: root.text;
+    accessible-live-region: AccessibleLiveness.polite;
+    words := Line {
+        padding-left: Theme.rtl ? (root.word == "" ? 16px : 6px) : 16px; padding-right: Theme.rtl ? 16px : (root.word == "" ? 16px : 6px); padding-top: 4px; padding-bottom: 4px; spacing: 12px;
+        Label { text: root.text; color: Theme.page; font-size: Theme.row-size; vertical-alignment: center; wrap: word-wrap; horizontal-stretch: 1; min-height: 44px; }
+        if root.word != "": Press {
+            label: root.word; height: 44px; border-radius: 10px; min-width: action.preferred-width + 28px;
+            background: self.hovered ? Theme.page.with-alpha(0.12) : transparent;
+            clicked => { root.act(); }
+            action := Label { text: root.word; color: Theme.page; font-size: Theme.row-size; font-weight: 600; }
+        }
+    }
+}

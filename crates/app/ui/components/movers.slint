@@ -1,0 +1,282 @@
+import { Theme } from "../theme/theme.slint";
+
+// Where the ring and the words stand, so a moving part can keep away from them. The view is open up to
+// `right`: a panel or the controls cover the rest.
+export struct Stage { right: length, cx: length, cy: length, ring: length, calm: length, veil-top: length, beside: bool }
+
+// What moves over a picture. Each one goes with every picture.
+export enum Moves { rain, snow, snow-and-petals, petals, leaves, lanterns, stars, sand, sea, waves, fireflies, ramadan-lanterns }
+
+global Air {
+    // From 0 behind the ring and the words to 1 in the open.
+    pure public function seen(s: Stage, x: length, y: length) -> float {
+        clamp(min((sqrt(((x - s.cx) / 1px) * ((x - s.cx) / 1px) + ((y - s.cy) / 1px) * ((y - s.cy) / 1px)) - s.ring / 1px * 0.45) / 20,
+            s.beside ? (s.cx + s.ring * 0.52 - x) / 20px : s.veil-top <= 0px ? 1 : (y - s.veil-top + 30px) / 40px), 0, 1)
+    }
+    // This number spreads the parts evenly from side to side. Together with 0.5698 for the way down, it leaves no
+    // pattern to see.
+    pure public function spread(i: int) -> float { mod(i * 0.7549, 1) }
+}
+
+component Mover inherits Rectangle {
+    in property <Stage> stage;
+    // The seconds since the start: every moving part follows from it.
+    in property <float> phase;
+    height: root.stage.calm; y: 0; clip: true;
+}
+
+component Drops inherits Mover {
+    for d in [
+        { x: 0.03, t: 11, d: 0.1 }, { x: 0.08, t: 14, d: 0.62 }, { x: 0.13, t: 9.5, d: 0.35 }, { x: 0.18, t: 16, d: 0.8 }, { x: 0.23, t: 12, d: 0.5 },
+        { x: 0.77, t: 13, d: 0.22 }, { x: 0.82, t: 10, d: 0.7 }, { x: 0.87, t: 17, d: 0.05 }, { x: 0.92, t: 12.5, d: 0.44 }, { x: 0.97, t: 15, d: 0.9 },
+    ]: Rectangle {
+        property <float> p: mod(root.phase / d.t + d.d, 1);
+        x: root.width * d.x; y: (root.stage.calm + 60px) * p - 50px; width: 6px; height: 48px;
+        opacity: min(1, (1 - p) * 5);
+        Rectangle { x: 1.5px; width: 3px; height: 44px; y: 0; border-radius: 1.5px; background: @linear-gradient(180deg, #ffffff00, Theme.light ? #ffffffcc : #cfe0ff99); }
+        Rectangle { y: 40px; width: 6px; height: 8px; border-radius: 3px; background: Theme.light ? #ffffffcc : #cfe0ff99; }
+    }
+}
+
+// Flakes, petals, and leaves. A near one is larger, brighter, and faster.
+component Falling inherits Mover {
+    in property <int> count: 42;
+    in property <bool> petals;
+    in property <bool> leaves;
+    in property <bool> only-petals;
+    for i in root.count: Rectangle {
+        property <int> near: mod(i, 3);
+        property <float> start: mod(i * 0.5698, 1);
+        property <float> secs: (near == 0 ? 26 : near == 1 ? 19 : 14) * (0.85 + 0.3 * mod(i * 0.271, 1));
+        property <float> p: mod(root.phase / secs + start, 1);
+        property <bool> petal: root.leaves || root.only-petals || (root.petals && near == 1);
+        property <length> size: near == 0 ? (petal ? 6px : 3px) : near == 1 ? (petal ? 7.5px : 4.5px) : petal ? 10px : 7px;
+        x: root.width * Air.spread(i) + 9px * sin((p * secs / 5.8 + start) * 360deg);
+        y: (root.stage.calm + 20px) * p - 10px;
+        // A petal turns as it falls, so it looks narrow and then wide.
+        width: petal ? size * (0.6 + 0.9 * abs(sin((p * secs / 4 + start) * 360deg))) : size; height: size;
+        border-top-left-radius: size * (petal ? 0.8 : 0.5); border-bottom-right-radius: size * (petal ? 0.8 : 0.5);
+        border-top-right-radius: size * (petal ? 0.1 : 0.5); border-bottom-left-radius: size * (petal ? 0.1 : 0.5);
+        background: root.leaves ? (mod(i * 7, 9) < 3 ? (Theme.light ? #d9532f : #cf6d4a) : mod(i * 7, 9) < 6 ? (Theme.light ? #eba23a : #e0a552) : Theme.light ? #c94a3c : #b8524e)
+            : petal ? (Theme.light ? #ee94b6 : #f9b3cd) : Theme.light ? white : #eef3ff;
+        opacity: (root.leaves ? 0.9 : near == 0 ? 0.5 : 0.8) * min(Air.seen(root.stage, self.x, self.y), clamp((1 - p) * 6, 0, 1));
+    }
+}
+
+// Paper lanterns that rise into the sky.
+component Lamps inherits Mover {
+    for i in 13: Rectangle {
+        property <int> near: mod(i, 3);
+        property <float> secs: (near == 0 ? 62 : near == 1 ? 48 : 38) * (0.85 + 0.3 * mod(i * 0.271, 1));
+        property <float> p: mod(root.phase / secs + mod(i * 0.5698, 1), 1);
+        property <length> size: near == 0 ? 9px : near == 1 ? 13px : 18px;
+        x: root.width * Air.spread(i) + 9px * sin(p * secs / 11 * 360deg);
+        y: (root.stage.calm + 60px) * (1 - p) - 40px;
+        width: size; height: size * 1.25;
+        opacity: (near == 0 ? 0.6 : near == 1 ? 0.8 : 0.95) * min(Air.seen(root.stage, self.x + size / 2, self.y + size), clamp(p * 8, 0, 1));
+        if !Theme.light: Rectangle {
+            width: size * 4; height: self.width; x: (parent.width - self.width) / 2; y: (parent.height - self.height) / 2;
+            background: @radial-gradient(circle, #ff9a5088 0%, #ff9a5000 70%);
+        }
+        Rectangle {
+            border-top-left-radius: size * 0.42; border-top-right-radius: size * 0.42; border-bottom-left-radius: size * 0.3; border-bottom-right-radius: size * 0.3;
+            background: Theme.light ? @linear-gradient(180deg, #e2503f, #f7a37c) : @linear-gradient(180deg, #ff8a4c, #ffd28a);
+        }
+    }
+}
+
+// Stars that twinkle. By day they are gold, because white is lost on a bright sky.
+component Stars inherits Mover {
+    for i in 26: Rectangle {
+        x: root.width * Air.spread(i); y: root.stage.calm * (0.04 + 0.46 * mod(i * 0.5698, 1));
+        width: 2px + 1.6px * mod(i * 0.271, 1); height: self.width; border-radius: self.width / 2;
+        background: Theme.light ? #e59a1c : white;
+        opacity: (0.15 + 0.85 * abs(sin((root.phase / 10 + i * 0.5698) * 360deg))) * Air.seen(root.stage, self.x, self.y);
+    }
+}
+
+// Sand that drifts over the ground.
+component Sand inherits Mover {
+    // The top and the height of the ground.
+    in property <length> dunes;
+    in property <length> depth;
+    for i in 14: Rectangle {
+        property <float> p: mod(root.phase / (13 + 5 * mod(i * 0.271, 1)) + mod(i * 0.5698, 1), 1);
+        x: (root.width + 280px) * p - 140px; y: root.dunes + root.depth * Air.spread(i);
+        width: 40px + 90px * mod(i * 0.271, 1); height: 1.5px;
+        background: @linear-gradient(90deg, #ffe2b800, Theme.light ? #c58a48b0 : #ffe2b8a0, #ffe2b800);
+        opacity: Air.seen(root.stage, self.x + self.width / 2, self.y);
+    }
+}
+
+component Sea inherits Mover {
+    for i in 24: Rectangle {
+        property <int> near: mod(i, 3);
+        property <float> secs: (near == 0 ? 24 : near == 1 ? 18 : 13) * (0.85 + 0.3 * mod(i * 0.271, 1));
+        property <float> p: mod(root.phase / secs + mod(i * 0.5698, 1), 1);
+        x: root.width * Air.spread(i) + 8px * sin(p * secs / 5 * 360deg); y: (root.stage.calm + 30px) * (1 - p) - 15px;
+        width: near == 0 ? 4px : near == 1 ? 7px : 11px; height: self.width; border-radius: self.width / 2;
+        border-width: 1.5px; border-color: #ffffffb0; background: #ffffff26;
+        opacity: min(Air.seen(root.stage, self.x, self.y), clamp(p * 6, 0, 1));
+    }
+    for i in 6: Rectangle {
+        property <bool> back: mod(i, 2) == 1;
+        property <float> secs: 40 + 14 * mod(i * 0.271, 1);
+        property <float> p: mod(root.phase / secs + mod(i * 0.5698, 1), 1);
+        width: 20px + 18px * Air.spread(i); height: self.width / 2;
+        x: (root.width + 2 * self.width) * (back ? 1 - p : p) - self.width;
+        y: root.stage.calm * (0.16 + 0.13 * i) + 5px * sin(root.phase / 7 * 360deg + i * 60deg);
+        opacity: Air.seen(root.stage, self.x + self.width / 2, self.y);
+        Path {
+            viewbox-width: 40; viewbox-height: 20;
+            commands: back ? "M0 10C7 1 20 0 29 8L39 1C36 7 36 13 39 19L29 12C20 20 7 19 0 10z" : "M40 10C33 1 20 0 11 8L1 1C4 7 4 13 1 19L11 12C20 20 33 19 40 10z";
+            fill: mod(i, 3) == 0 ? (Theme.light ? #f0705f : #ff9d86) : mod(i, 3) == 1 ? (Theme.light ? #f7a03f : #ffc06b) : Theme.light ? #3f7fae : #8fd0ff;
+        }
+        Rectangle { x: parent.width * (back ? 0.14 : 0.8); y: parent.height * 0.33; width: max(2px, parent.width * 0.07); height: self.width; border-radius: self.width / 2; background: #1f1e33; }
+    }
+}
+
+// Water that runs up the sand and pulls back, crests that come in from the horizon, and light on the sea.
+component Waves inherits Mover {
+    // The top of the sand, and a thousandth of the height of the picture.
+    in property <length> shore;
+    in property <length> unit;
+    // A sheet of water is wider than the view, so its ends never show.
+    // The water fades out behind the ring, and does not reach words beside it. These are parts of the width.
+    property <length> wide: root.width * 1.16;
+    property <float> before: (root.stage.cx - root.stage.ring * 0.4) / root.wide;
+    property <float> from: (root.stage.cx - root.stage.ring * 0.18) / root.wide;
+    property <float> to: (root.stage.cx + root.stage.ring * 0.18) / root.wide;
+    property <float> after: (root.stage.cx + root.stage.ring * 0.4) / root.wide;
+    property <color> foam: Theme.light ? #ffffff : #cfdcff;
+    property <color> film: Theme.light ? #8fe0dc6b : #6f9fd04d;
+    pure function ink(c: color) -> brush {
+        root.stage.ring <= 0px ? c : @linear-gradient(90deg, c 0%, c root.before * 100%, c.with-alpha(0) root.from * 100%, c.with-alpha(0) root.to * 100%,
+            (root.stage.beside ? c.with-alpha(0) : c) root.after * 100%, (root.stage.beside ? c.with-alpha(0) : c) 100%)
+    }
+    // The edge of the water from left to right, at a height of the sheet.
+    pure function bump(k: int, y: float, over: float, end: float) -> string {
+        " Q" + (k + 0.5) * root.wide / 6px + " " + (y + over) * root.unit / 1px + " " + (k + 1) * root.wide / 6px + " " + (y + end) * root.unit / 1px
+    }
+    pure function edge(y: float) -> string {
+        "M0 " + y * root.unit / 1px + root.bump(0, y, 9, 2) + root.bump(1, y, -7, -3) + root.bump(2, y, 10, 4) + root.bump(3, y, -5, 1) + root.bump(4, y, 8, -2) + root.bump(5, y, -8, 0)
+    }
+    for sheet in [{ start: 0.0, far: 52 }, { start: 0.5, far: 34 }]: Rectangle {
+        property <float> p: mod(root.phase / 11 + sheet.start, 1);
+        // The water comes quickly, and goes back slowly.
+        property <float> up: p < 0.42 ? p / 0.42 : (1 - p) / 0.58;
+        x: root.wide * (0.03 * up - 0.085); width: root.wide;
+        y: root.shore - 40 * root.unit + sheet.far * root.unit * (0.5 - 0.5 * cos(up * 180deg)); height: 48 * root.unit;
+        opacity: clamp(p < 0.42 ? p * 7 : up * 1.4, 0, 1);
+        Path {
+            viewbox-width: self.width / 1px; viewbox-height: self.height / 1px;
+            commands: root.edge(38) + " L" + root.wide / 1px + " " + 8 * root.unit / 1px + " Q" + root.wide / 2px + " " + -6 * root.unit / 1px + " 0 " + 8 * root.unit / 1px + " Z";
+            fill: root.ink(root.film);
+        }
+        for line in [{ y: 38, w: 6, o: 1.0 }, { y: 27, w: 2.2, o: 0.6 }]: Path {
+            viewbox-width: self.width / 1px; viewbox-height: self.height / 1px;
+            commands: root.edge(line.y);
+            stroke: root.ink(root.foam); stroke-width: max(1px, line.w * root.unit); opacity: line.o;
+        }
+    }
+    for i in 16: Rectangle {
+        property <float> p: mod(root.phase / (13 + 5 * mod(i * 0.271, 1)) + mod(i * 0.5698, 1), 1);
+        width: (36 + 60 * mod(i * 0.271, 1)) * root.unit * (0.4 + 1.5 * p); height: max(1px, (1 + 1.6 * p) * root.unit);
+        x: root.width * Air.spread(i) - self.width / 2; y: root.shore - 122 * root.unit + 106 * root.unit * p * p;
+        background: @linear-gradient(90deg, root.foam.with-alpha(0), root.foam, root.foam.with-alpha(0));
+        opacity: 0.8 * sin(p * 180deg) * Air.seen(root.stage, self.x + self.width / 2, self.y);
+    }
+    for i in 14: Rectangle {
+        x: root.width * Air.spread(i + 3); y: root.shore - (118 - 80 * mod(i * 0.5698, 1)) * root.unit;
+        width: 2.5px; height: 2.5px; border-radius: 1.25px; background: root.foam;
+        opacity: abs(sin((root.phase / 8 + i * 0.271) * 360deg)) * Air.seen(root.stage, self.x, self.y);
+    }
+}
+
+component Fireflies inherits Mover {
+    height: 100%;
+    for f in [
+        { x: 0.06, y: 0.02, t: 7 }, { x: 0.14, y: 0.08, t: 9 }, { x: 0.21, y: 0.04, t: 6 }, { x: 0.3, y: 0.11, t: 11 }, { x: 0.39, y: 0.13, t: 8 },
+        { x: 0.62, y: 0.12, t: 10 }, { x: 0.71, y: 0.09, t: 7.5 }, { x: 0.8, y: 0.05, t: 9.5 }, { x: 0.88, y: 0.1, t: 6.5 }, { x: 0.95, y: 0.03, t: 12 },
+    ]: Rectangle {
+        property <float> p: root.phase / f.t + f.x * 7;
+        x: root.width * f.x + 14px * sin(p * 360deg); y: root.height * (0.66 + f.y) + 8px * cos(p * 540deg);
+        width: 4px; height: 4px; border-radius: 2px;
+        background: (Theme.light ? #d98a10 : #ffd98a).with-alpha(0.15 + 0.75 * abs(sin(p * 180deg)));
+    }
+}
+
+// Lanterns on chains. They hang at the sides, and each swings slowly at its own pace.
+component Hanging inherits Mover {
+    property <length> open: root.stage.right;
+    // The chains come out of the calm ground behind the title.
+    property <length> fog: max(0px, root.stage.veil-top - 10px);
+    for l in [
+        { x: 0.06, y: 0.38, size: 36px, secs: 15, glass: @image-url("../scenes/lantern-red.svg"), roomy: false },
+        { x: 0.235, y: 0.27, size: 22px, secs: 12.4, glass: @image-url("../scenes/lantern-cyan.svg"), roomy: false },
+        { x: 0.765, y: 0.27, size: 22px, secs: 13.2, glass: @image-url("../scenes/lantern-gold.svg"), roomy: false },
+        { x: 0.945, y: 0.41, size: 35px, secs: 16, glass: @image-url("../scenes/lantern-violet.svg"), roomy: false },
+        { x: 0.14, y: 0.23, size: 27px, secs: 11.6, glass: @image-url("../scenes/lantern-violet.svg"), roomy: true },
+        { x: 0.86, y: 0.25, size: 27px, secs: 12, glass: @image-url("../scenes/lantern-red.svg"), roomy: true },
+    ]: hung := Rectangle {
+        property <angle> swing: 4.5deg * sin((root.phase / l.secs + l.x * 3) * 360deg);
+        property <length> chain: root.stage.calm * l.y + 30px;
+        property <length> cx: root.open * l.x;
+        // The place of the glass, which decides how clear the whole lantern is.
+        property <length> px: self.cx - self.chain * sin(self.swing);
+        property <length> py: self.chain - 30px + l.size;
+        visible: !l.roomy || root.open > 700px;
+        opacity: Air.seen(root.stage, self.px, self.py);
+        x: 0; y: 0; width: root.width; height: root.height;
+        Rectangle {
+            // The light trembles a little.
+            opacity: 0.8 + 0.12 * sin(root.phase / l.secs * 4.7 * 360deg) + 0.08 * sin(root.phase / l.secs * 7.3 * 360deg);
+            width: l.size * 4; height: self.width; x: parent.px - self.width / 2; y: parent.py - self.height / 2;
+            background: Theme.light ? @radial-gradient(circle, #ffc65a66 0%, #ffc65a00 60%) : @radial-gradient(circle, #ffb65a80 0%, #ffb65a00 68%);
+        }
+        Rectangle {
+            x: parent.cx - l.size / 2; y: -30px; width: l.size; height: parent.chain + l.size * 1.84;
+            transform-rotation: parent.swing; transform-origin: { x: self.width / 2, y: 0px };
+            Rectangle { x: (parent.width - 1.4px) / 2; y: root.fog; width: 1.4px; height: 30px; background: @linear-gradient(180deg, #c8924a00, #c8924a); }
+            Rectangle { x: (parent.width - 1.4px) / 2; y: root.fog + 30px; width: 1.4px; height: max(0px, hung.chain + 2px - self.y); background: #c8924a; }
+            Image { source: l.glass; width: l.size; height: l.size * 1.8333; y: hung.chain; }
+        }
+    }
+}
+
+// Draws one movement. A new one is a component above, and a line here.
+export component Movement inherits Rectangle {
+    in property <Moves> kind;
+    in property <Stage> stage;
+    in property <float> phase;
+    // The top and the height of the ground in the picture.
+    in property <length> dunes;
+    in property <length> depth;
+    if root.kind == Moves.rain: Drops { stage: root.stage; phase: root.phase; }
+    if root.kind == Moves.snow: Falling { stage: root.stage; phase: root.phase; }
+    if root.kind == Moves.snow-and-petals: Falling { stage: root.stage; phase: root.phase; petals: true; }
+    if root.kind == Moves.petals: Falling { stage: root.stage; phase: root.phase; count: 34; only-petals: true; }
+    if root.kind == Moves.leaves: Falling { stage: root.stage; phase: root.phase; count: 34; leaves: true; }
+    if root.kind == Moves.lanterns: Lamps { stage: root.stage; phase: root.phase; }
+    if root.kind == Moves.stars: Stars { stage: root.stage; phase: root.phase; }
+    if root.kind == Moves.sand: Sand { stage: root.stage; phase: root.phase; dunes: root.dunes; depth: root.depth; }
+    if root.kind == Moves.sea: Sea { stage: root.stage; phase: root.phase; }
+    if root.kind == Moves.waves: Waves { stage: root.stage; phase: root.phase; shore: root.dunes; unit: root.depth / 100; }
+    if root.kind == Moves.fireflies: Fireflies { stage: root.stage; phase: root.phase; }
+    if root.kind == Moves.ramadan-lanterns: Hanging { stage: root.stage; phase: root.phase; }
+}
+
+// A long picture that slides over the still one. Its two ends meet, so it has no end. A unit is a thousandth of
+// the height of the still picture.
+export component Passing inherits Rectangle {
+    in property <image> source;
+    in property <length> unit;
+    in property <float> phase;
+    in property <float> speed;
+    property <length> long: 2400 * root.unit;
+    for k in 3: Image {
+        width: root.long; height: 100%; y: 0;
+        x: k * root.long - root.long * mod(root.phase * root.speed / 2400, 1);
+        source: root.source;
+    }
+}

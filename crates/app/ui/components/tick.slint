@@ -1,0 +1,21 @@
+import { Theme } from "../theme/theme.slint";
+import { Press } from "base.slint";
+
+// A round box for a thing that is done. The app holds the value.
+export component Tick inherits Press {
+    in property <bool> on;
+    callback ticked(bool);
+    accessible-role: checkbox;
+    accessible-checkable: true; accessible-checked: root.on;
+    width: 44px; height: 44px; border-radius: 22px; ring-radius: 14px;
+    clicked => { root.ticked(!root.on); }
+    Rectangle {
+        width: 24px; height: 24px; border-radius: 12px;
+        background: root.on ? Theme.focus : root.hovered ? Theme.fill : transparent;
+        border-width: 2px; border-color: root.on ? Theme.focus : Theme.soft;
+        if root.on: Path {
+            width: 14px; height: 14px; viewbox-width: 14; viewbox-height: 14;
+            commands: "M2.500 7.500L5.500 10.500L11.500 4"; stroke: Theme.on-focus; stroke-width: 2.5px; stroke-line-cap: round; stroke-line-join: round;
+        }
+    }
+}
