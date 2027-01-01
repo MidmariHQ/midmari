@@ -91,6 +91,14 @@ The app from the Mac App Store runs in a sandbox. `assets/store.plist` lists wha
 
 `assets/PrivacyInfo.xcprivacy` tells Apple which parts of the system the app calls, and why. Apple refuses a build that calls a part without its reason, and its mail names the part.
 
+## The page in the App Store
+
+`assets/store` has one file for each language. It holds the name, the subtitle, the promo text, the keywords, and the description, and also the captions and the sample data of the pictures. Apple limits the name and the subtitle to 30 characters, the promo text to 170, the description to 4,000, and the keywords to 100 bytes. One Arabic or Russian letter takes two bytes, and one Hindi or Chinese letter three.
+
+`node scripts/store-pictures.mjs folder` makes the pictures for each language: seven for an iPhone, of 1320 by 2868 pixels, and seven for a Mac, of 2880 by 1800. Each shows the real app, with the day of a person who uses it. Add `phone` or `mac`, and then languages, to make a part of them. The script needs Node.js 22, Chrome, and the simulator of an iPhone 16 Pro Max. For a Mac, it opens windows on your screen, so leave the computer alone for these minutes.
+
+When a screen of the app changes, make the pictures again and look at each one. The texts do not name the routines that come with the app.
+
 ## Check a release on macOS
 
 Use a Mac, or a new user on a Mac, that never had Midmari:
