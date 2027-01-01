@@ -68,7 +68,7 @@ impl App {
             return;
         }
         let (a, s) = (self, &self.settings);
-        let system = platform::asks_for_less_motion();
+        let system = a.asks_for_less_motion();
         w.set_system_less_motion(system);
         w.set_less_motion(s.less_motion || system);
         w.set_look(position(&LOOKS, &s.theme));

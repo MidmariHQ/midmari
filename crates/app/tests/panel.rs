@@ -192,3 +192,24 @@ fn the_keys_stay_in_the_panel_until_it_closes() {
     click("Hide today");
     assert_eq!(ring(), middle);
 }
+
+/// A person who wants less motion sees a page at once.
+#[test]
+fn a_page_does_not_slide_with_less_motion() {
+    i_slint_backend_testing::init_no_event_loop();
+    let app = Controller::new(Outside::default()).expect("the app starts");
+    let window = &app.window;
+    window.show().expect("the window opens");
+    app.set_settings(|s| s.less_motion = true);
+    window.invoke_open_settings();
+    mock_elapsed_time(Duration::from_secs(1));
+    window.global::<SceneBook>().invoke_turn(1);
+    mock_elapsed_time(Duration::from_millis(16));
+    let page = || {
+        let mut found = ElementHandle::find_by_element_type_name(window, "ScenesPage");
+        found.next().expect("the scenes").absolute_position().x
+    };
+    let start = page();
+    mock_elapsed_time(Duration::from_secs(1));
+    assert_eq!(start, page());
+}

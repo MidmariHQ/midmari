@@ -57,7 +57,7 @@ pub struct Outside {
     pub sounds: Option<PathBuf>,
     /// Whether a sound reaches the speakers.
     pub sound: bool,
-    /// The tray icon, and the notifications of the system.
+    /// The tray icon, the notifications of the system, and its wish for less motion.
     pub system: bool,
     /// Calendars and Slack. The app does not offer them, so only the checks turn them on.
     pub accounts: bool,
@@ -286,6 +286,11 @@ impl App {
         }
     }
 
+    /// Whether the system wants less motion. The checks see the movements on every computer.
+    pub fn asks_for_less_motion(&self) -> bool {
+        self.outside && platform::asks_for_less_motion()
+    }
+
     /// Takes over the look of the system, and what it offers.
     pub fn use_look(&mut self) {
         self.use_language();
@@ -294,7 +299,7 @@ impl App {
             let theme = w.global::<Theme>();
             theme.set_light(self.is_light());
             platform::color_title(self.is_light());
-            theme.set_less_motion(self.settings.less_motion || platform::asks_for_less_motion());
+            theme.set_less_motion(self.settings.less_motion || self.asks_for_less_motion());
             w.set_can_keep_awake(awake);
             w.set_has_menu(platform::HAS_MENU);
             w.global::<crate::SettingsPanel>()
@@ -405,7 +410,7 @@ impl App {
         };
         let theme = w.global::<Theme>();
         let mut new = self.settings.clone();
-        if !platform::asks_for_less_motion() {
+        if !self.asks_for_less_motion() {
             new.less_motion = theme.get_less_motion();
         }
         new.keep_awake = w.get_keep_awake();
