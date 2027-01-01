@@ -2,7 +2,7 @@
 
 What each version brings, for the people who use Midmari. The release page shows the text of its version.
 
-## 0.1.0
+## 0.1.1
 
 The first version of Midmari, for macOS, Windows, and Linux.
 

@@ -418,6 +418,12 @@ fn the_numbers_of_a_day_hold_their_words() {
 const TYPED: &str = "Design review Client call Report Book Notes Our garden Gong Team Family FS \
     Runner Deutsch English Français Türkçe Mohamed Rekiba";
 
+/// The logo of Slint, which its license asks for. Slint draws it with these texts, in no other language.
+fn is_logo_of_slint(text: &str) -> bool {
+    text == "#MadeWithSlint"
+        || (text.starts_with("Version ") && text.ends_with("\nhttps://slint.dev/"))
+}
+
 /// The texts that are not in the language. A word on the screen has to come from the catalog, or from a person.
 fn strange(language: Language) -> BTreeSet<String> {
     i_slint_backend_testing::init_no_event_loop();
@@ -442,7 +448,7 @@ fn strange(language: Language) -> BTreeSet<String> {
             ];
             for text in texts.into_iter().flatten() {
                 seen += 1;
-                if latin(&text).any(|w| !known.contains(w)) {
+                if !is_logo_of_slint(&text) && latin(&text).any(|w| !known.contains(w)) {
                     wrong.insert(format!("{code}, {place}: {text}"));
                 }
             }

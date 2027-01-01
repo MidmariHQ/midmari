@@ -39,7 +39,7 @@ The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `h
 4. The workflow writes the new version and its checksums into `Casks/midmari.rb` of [MidmariHQ/homebrew-tap](https://github.com/MidmariHQ/homebrew-tap), with `scripts/cask.sh`. A trial leaves the cask as it is.
 5. The new release starts the workflow `Linux repository` of `packages`. It builds the repositories from the three newest releases, signs them, and puts them on `midmarihq.github.io/packages`.
 
-The workflow stops before the builds when the version has no text, or when the variable `PUBLIC_REPOSITORY` is empty. Correct it, and run the failed jobs again on GitHub.
+The job `publish` stops when the version has no text, or when the variable `PUBLIC_REPOSITORY` is empty. Correct it, and run the failed jobs again on GitHub within a day. The builds stay.
 
 **Try it first.** Start the workflow `Release` by hand on `main`. It builds the same files and leaves a draft with the name `trial-` and a number. Only people who can write to the public repository see it. Delete it after the check.
 
@@ -66,7 +66,7 @@ macOS opens a downloaded app without a question only when its maker signed it an
 scripts/with-apple-keys.sh make installer
 ```
 
-`scripts/with-apple-keys.sh` puts the keys into a keychain of its own, runs the command, and takes them away again. `make installer` then signs the app, sends the file to Apple, and adds the answer to it. Without the keys, the app has a signature that only your own computer trusts.
+`scripts/with-apple-keys.sh` puts the keys into a keychain of its own, runs the command, and takes them away again. `make installer` then signs the app, sends the file to Apple, and adds the answer to it. It waits for 15 minutes at most, and shows the reason when Apple refuses the file. Without the keys, the app has a signature that only your own computer trusts.
 
 ## Send the app to the App Store
 

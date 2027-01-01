@@ -18,11 +18,12 @@ case $(uname -s) in
         ;;
 esac
 mkdir -p "$out"
-# makensis reads each path from the folder of its script.
+# makensis reads each path from the folder of its script. On Windows it finds a file only with "\" in the path, and on
+# the other systems it takes both.
 makensis -V2 -INPUTCHARSET UTF8 \
     "-DVERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" \
-    "-DAPP=../target/$target/release/midmari.exe" \
-    "-DLICENSES=../crates/app/LICENSES.txt" \
+    "-DAPP=..\\target\\$target\\release\\midmari.exe" \
+    "-DLICENSES=..\\crates\\app\\LICENSES.txt" \
     "-DICON=icon.ico" \
     "-DOUT=../$out/Midmari-Setup.exe" \
     assets/installer.nsi

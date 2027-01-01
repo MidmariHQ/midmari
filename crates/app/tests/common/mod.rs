@@ -172,8 +172,12 @@ pub fn walk(app: &Controller, sizes: &[(f32, f32)], mut see: impl FnMut(&str)) {
     let settings = window.global::<SettingsPanel>();
     // As wide as the panel, and tall enough to show every row.
     window.window().set_size(LogicalSize::new(390.0, 4000.0));
-    i_slint_backend_testing::mock_elapsed_time(Duration::from_secs(1));
-    see("Settings");
+    let mut look = |place: &str| {
+        // A page comes in with a movement, and is not there before it starts.
+        i_slint_backend_testing::mock_elapsed_time(Duration::from_secs(1));
+        see(place);
+    };
+    look("Settings");
     settings.set_keys("⌃⌥M".into());
     settings.set_login_waits(true);
     settings.set_slack_name("Gong".into());
@@ -186,37 +190,37 @@ pub fn walk(app: &Controller, sizes: &[(f32, f32)], mut see: impl FnMut(&str)) {
     let links = VecModel::from(vec![link("Team", true), link("Family", true)]);
     settings.set_links(ModelRc::new(links));
     settings.set_calendar_on(true);
-    see("Settings with everything connected");
+    look("Settings with everything connected");
     settings.set_calendar_refused(true);
     settings.set_slack_again(true);
-    see("Settings with every problem");
+    look("Settings with every problem");
     settings.set_slack_name("".into());
     settings.set_slack_waits(true);
     settings.set_keying(true);
-    see("Settings that wait for a person");
+    look("Settings that wait for a person");
     settings.set_about(true);
-    see("About");
+    look("About");
     settings.set_about(false);
     let mills = window.global::<MillBook>();
     mills.invoke_turn(1);
-    see("No treadmills");
+    look("No treadmills");
     mills.invoke_seek();
     app.find_treadmill("a", "FS-9D00");
     app.find_treadmill("b", "Runner 5");
     mills.invoke_add(0);
-    see("The treadmills");
+    look("The treadmills");
     mills.invoke_open(0);
-    see("A treadmill");
+    look("A treadmill");
     mills.set_help("FS".into());
     mills.set_is_default(false);
-    see("A treadmill without Bluetooth");
+    look("A treadmill without Bluetooth");
     mills.invoke_turn(0);
     let book = window.global::<SceneBook>();
     book.invoke_turn(1);
-    see("The scenes");
+    look("The scenes");
     book.invoke_open(0);
-    see("A scene of the app");
+    look("A scene of the app");
     book.invoke_open(10);
     window.global::<SceneBook>().set_has_light(true);
-    see("A scene of a person");
+    look("A scene of a person");
 }
