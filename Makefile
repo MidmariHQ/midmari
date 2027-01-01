@@ -1,8 +1,8 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup build run check fix bundle app installer package windows android phone ios iphone measure
+.PHONY: help setup build run check fix bundle app installer package windows android phone ios iphone store-iphone store-mac measure
 
 help: ## Show the commands
-	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "make %-9s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "make %-12s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
 setup: ## Install the tools, and the checks before each commit (needs pre-commit)
 	cargo install cargo-deny --version 0.22.3 --locked
@@ -53,6 +53,15 @@ ios: ## Build Midmari.app for an iPhone, on a Mac
 
 iphone: ## Build the app for an iPhone, and open it on the connected one
 	scripts/ios.sh run
+
+# `make store-iphone WHAT=upload` sends the build. Without it, Apple only checks the file.
+WHAT = check
+
+store-iphone: ## Build the iPhone app for the App Store, and let Apple check it
+	scripts/with-apple-keys.sh sh -c 'scripts/ios.sh store && scripts/app-store.sh $(WHAT) target/ios/store/Midmari.ipa'
+
+store-mac: ## Build the Mac app for the App Store, and let Apple check it
+	scripts/with-apple-keys.sh sh -c 'scripts/mac-store.sh && scripts/app-store.sh $(WHAT) target/release/bundle/store/Midmari.pkg'
 
 measure: ## Measure CPU time and memory, on a computer that does nothing else
 	cargo build --release --example probe

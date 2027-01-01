@@ -5,13 +5,13 @@ options:
     iOS: "17.0"
 settings:
   SWIFT_VERSION: "6.0"
-  TARGETED_DEVICE_FAMILY: "1"
+  CURRENT_PROJECT_VERSION: "1"
 targets:
   Midmari:
     type: application
     platform: iOS
     # The permissions are the questions of iOS in each language.
-    sources: [Midmari, Shared, ../assets/permissions]
+    sources: [Midmari, Shared, ../assets/permissions, ../assets/PrivacyInfo.xcprivacy]
     dependencies:
       - target: Lasting
     info:
@@ -19,6 +19,7 @@ targets:
       properties:
         CFBundleDisplayName: Midmari
         CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         # The ring moves at the full rate of the screen.
         CADisableMinimumFrameDurationOnPhone: true
         ITSAppUsesNonExemptEncryption: false
@@ -45,6 +46,10 @@ targets:
                 UISceneDelegateClassName: SlintWindowSceneDelegate
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: ${MIDMARI_APP_ID}
+      # Only an iPhone. XcodeGen gives each target the iPad too, so each target says it.
+      TARGETED_DEVICE_FAMILY: "1"
+      # Empty for a test, and then Xcode finds the profile. scripts/ios.sh names the ones for the store.
+      PROVISIONING_PROFILE_SPECIFIER: $(MIDMARI_PROFILE)
       # The project and its Info.plist are in target/ios.
       INFOPLIST_FILE: Info.plist
       SWIFT_OBJC_BRIDGING_HEADER: $(SRCROOT)/../../ios/Midmari/Midmari.h
@@ -66,8 +71,11 @@ targets:
       properties:
         CFBundleDisplayName: Midmari
         CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: ${MIDMARI_APP_ID}.lasting
+      TARGETED_DEVICE_FAMILY: "1"
+      PROVISIONING_PROFILE_SPECIFIER: $(MIDMARI_LASTING_PROFILE)
       INFOPLIST_FILE: Lasting.plist

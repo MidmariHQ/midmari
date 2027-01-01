@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- The Mac App Store takes only apps in a sandbox. Each key below opens one thing that Midmari uses.
+       Calendars and the network stay closed, because the app does not offer calendars and Slack. -->
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+  <!-- Measures how loud other apps are. -->
+  <key>com.apple.security.device.audio-input</key>
+  <true/>
+  <!-- The treadmill. -->
+  <key>com.apple.security.device.bluetooth</key>
+  <true/>
+  <!-- The exports. -->
+  <key>com.apple.security.files.downloads.read-write</key>
+  <true/>
+  <!-- The pictures, sounds, and exports that a person picks. -->
+  <key>com.apple.security.files.user-selected.read-only</key>
+  <true/>
+</dict>
+</plist>

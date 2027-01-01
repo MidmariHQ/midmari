@@ -32,11 +32,6 @@ cask "midmari" do
 
     app "Midmari.app"
 
-    # The app has no certificate from Apple, so macOS refuses to open it while it has the mark of a download.
-    preflight_steps do
-      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/Midmari.app"]
-    end
-
     zap trash: "~/Library/Application Support/Midmari"
   end
   on_linux do

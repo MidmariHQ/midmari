@@ -23,6 +23,7 @@ The organization is `MidmariHQ`, on the Free plan.
 | `Checks` | With a pull request that changes more than the docs | `make check` and pictures on Linux, and clippy on Windows |
 | `Weekly` | On Monday, or by hand | `make check` on macOS, Linux, and Windows. It saves the caches that the pull requests read |
 | `Release` | With a push to `main`, or by hand for a trial | See [Release](release.md) |
+| `Stores` | By hand | Builds the app for the iPhone or the Mac, and sends it to App Store Connect. See [Release](release.md#send-the-app-to-the-app-store) |
 
 A private repository on the Free plan has $12 of computer time a month and 500 MB for the files of a run. A minute on macOS costs about ten times as much as one on Linux. So macOS runs once a week, and a run keeps its files for one to three days.
 
@@ -67,6 +68,33 @@ The release workflow finds the public repository in a variable:
 ```sh
 gh variable set PUBLIC_REPOSITORY --repo MidmariHQ/midmari --body MidmariHQ/packages
 ```
+
+### The keys for Apple
+
+`Release` and `Stores` sign the app. They find the keys in the secrets of the repository, and stop when one is missing. Git ignores the folder `secrets/ios`, which holds one file for each secret:
+
+| File | Secret | What it is |
+|---|---|---|
+| `apple-distribution.p12` | `APPLE_DISTRIBUTION` | Certificate and key for the apps in the store |
+| `mac-installer.p12` | `APPLE_MAC_INSTALLER` | Certificate and key for the package that the Mac App Store takes |
+| `developer-id.p12` | `APPLE_DEVELOPER_ID` | Certificate and key for the download for a Mac |
+| `p12-password.txt` | `APPLE_P12_PASSWORD` | The password of the three files above |
+| `app-store.mobileprovision` | `APPLE_PROFILE_IPHONE` | The profile "Midmari App Store" |
+| `app-store-lasting.mobileprovision` | `APPLE_PROFILE_LASTING` | The profile "Midmari Lasting App Store" |
+| `mac-app-store.provisionprofile` | `APPLE_PROFILE_MAC` | The profile "Midmari Mac App Store" |
+| `api-key.p8` | `APP_STORE_CONNECT_KEY` | The key that sends files to Apple |
+| `api-key-id.txt` | `APP_STORE_CONNECT_KEY_ID` | The ID of that key |
+| `api-issuer-id.txt` | `APP_STORE_CONNECT_ISSUER_ID` | The ID of the team that made it |
+
+This gives all of them to GitHub, and shows none:
+
+```sh
+scripts/apple-secrets.sh send
+```
+
+Each secret holds its file in base64, so set it with this command and not by hand. The certificates and the profiles end after one year. A new certificate needs new profiles.
+
+### No rule for `main`
 
 The Free plan has no rule for `main` in a private repository. The hooks of `make setup` check each commit, and a pull request shows its checks, but GitHub does not stop a merge.
 

@@ -58,24 +58,38 @@ Most libraries ask for their license text beside the app. `make installer`, `mak
 
 After a new version of a library in `assets/notices.txt`, compare its text with the source. The check does not see a change there.
 
-## Sign the app
+## Sign the app for a Mac
 
-Without a certificate, the app has a signature that only your own computer trusts. On another Mac, macOS then refuses to open it, until the person allows it in System Settings, under Privacy & Security.
+macOS opens a downloaded app without a question only when its maker signed it and Apple checked it. `Release` does both. To do the same on your own Mac, put the keys in `secrets/ios`, as [GitHub](github.md#the-keys-for-apple) says, and run:
 
-On a Mac, the cask for Homebrew removes the mark of a download from the app, so macOS opens it. [Decision 0031](adr/0031-homebrew-tap.md) says why. Take that step out of `scripts/cask.sh` when the app is signed.
+```sh
+scripts/with-apple-keys.sh make installer
+```
 
-To sign the app:
+`scripts/with-apple-keys.sh` puts the keys into a keychain of its own, runs the command, and takes them away again. `make installer` then signs the app, sends the file to Apple, and adds the answer to it. Without the keys, the app has a signature that only your own computer trusts.
 
-1. Get a paid [Apple Developer account](https://developer.apple.com/support/enrollment/).
-2. Create a certificate of the type "Developer ID Application". Add it to your keychain.
-3. Store the login for notarization, the check by Apple, in your keychain:
-   ```sh
-   xcrun notarytool store-credentials midmari
-   ```
-4. Set `MIDMARI_SIGN_IDENTITY` to the name of the certificate, and `MIDMARI_NOTARY_PROFILE` to `midmari`.
-5. Run `make installer`. It signs the app, sends it to Apple, and adds the answer to the file.
+## Send the app to the App Store
 
-The release job does not sign yet. It needs the certificate as a secret of the repository. [GitHub](github.md) has the other settings.
+The iPhone app and the Mac app are one app in App Store Connect, with the ID `com.midmari.app`. [Decision 0033](adr/0033-app-stores.md) says why.
+
+| Command | What it builds |
+|---|---|
+| `make store-iphone` | `target/ios/store/Midmari.ipa` |
+| `make store-mac` | `target/release/bundle/store/Midmari.pkg` |
+
+Both let Apple check the file, and send nothing. With `WHAT=upload`, they send it. The workflow `Stores` does the same on GitHub, when you start it by hand.
+
+1. Send a build: `make store-iphone WHAT=upload`.
+2. Wait for the mail of Apple. Then install the build from TestFlight, and test it.
+3. In App Store Connect, choose the build for the version, and write what is new.
+4. Send the version to the review. Choose to release it by hand.
+5. Release it after the review.
+
+Nobody gets the app before step 5, except your testers in TestFlight.
+
+The app from the Mac App Store runs in a sandbox. `assets/store.plist` lists what it may use, and a feature that needs more of the system needs a line there. Its data is in `~/Library/Containers/com.midmari.app`, apart from the data of the download.
+
+`assets/PrivacyInfo.xcprivacy` tells Apple which parts of the system the app calls, and why. Apple refuses a build that calls a part without its reason, and its mail names the part.
 
 ## Check a release on macOS
 

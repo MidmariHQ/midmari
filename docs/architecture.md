@@ -89,12 +89,12 @@ crates/
     ui/               theme, controls, components, screens, scenes
     examples/         probe.rs, the app with options for measuring and pictures
     tests/            what a screen reader gets from each screen, and the contrast of the words
-scripts/              measure.sh for CPU time and memory, recovery.sh for a killed app, pictures.sh and libraries.sh for the Linux check, bundle.sh and installer.sh for the macOS app, package.sh for the Linux packages, windows.sh for the installer for Windows, android.sh for the Android package, ios.sh for the iPhone app, licenses.sh for the list of licenses, cask.sh for Homebrew
+scripts/              measure.sh for CPU time and memory, recovery.sh for a killed app, pictures.sh and libraries.sh for the Linux check, bundle.sh and installer.sh for the macOS app, package.sh for the Linux packages, windows.sh for the installer for Windows, android.sh for the Android package, ios.sh for the iPhone app, mac-store.sh for the Mac App Store, with-apple-keys.sh, apple-secrets.sh, and app-store.sh to sign the apps and send them to Apple, licenses.sh for the list of licenses, cask.sh for Homebrew
 android/              the Gradle project that packs the app for a phone, see phones.md
 ios/                  the Swift part and the Xcode project of the iPhone app, see phones.md
 Makefile              the commands for a person and for GitHub
 .github/              checks on macOS, Linux, and Windows, releases, updates of dependencies
-assets/               the icon, the list for the Linux packages, the notices for the list of licenses, what the app may ask for, and what macOS and iOS ask the app to say about Bluetooth and the calendar
+assets/               the icon, the list for the Linux packages, the notices for the list of licenses, what the app may ask for, what it tells the App Store about privacy, and what macOS and iOS ask the app to say about Bluetooth and the calendar
 ```
 
 ## Session
