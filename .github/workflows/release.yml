@@ -60,8 +60,21 @@ jobs:
       - uses: taiki-e/install-action@3e258e9f8bebcb4a8b78db183a4c155b8469827b # v2.91.15
         with:
           tool: cargo-about@0.9.3
-      - run: make installer
-      # The name has no version, so releases/latest/download/<name> always gives the newest file. The website links to it.
+      - name: Get the keys for Apple
+        run: scripts/apple-secrets.sh unpack
+        env:
+          APPLE_DISTRIBUTION: ${{ secrets.APPLE_DISTRIBUTION }}
+          APPLE_MAC_INSTALLER: ${{ secrets.APPLE_MAC_INSTALLER }}
+          APPLE_DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
+          APPLE_PROFILE_IPHONE: ${{ secrets.APPLE_PROFILE_IPHONE }}
+          APPLE_PROFILE_LASTING: ${{ secrets.APPLE_PROFILE_LASTING }}
+          APPLE_PROFILE_MAC: ${{ secrets.APPLE_PROFILE_MAC }}
+          APP_STORE_CONNECT_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      - run: scripts/with-apple-keys.sh make installer
+      # The name has no version, so apps.midmari.rekiba.me/<name> always gives the newest file. The website links to it.
       - name: Name the file
         run: |
           mkdir release

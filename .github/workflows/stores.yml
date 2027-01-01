@@ -1,0 +1,65 @@
+name: Stores
+
+# Sends a build to App Store Connect, by hand only. People get it after the owner releases it there.
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: The app to send
+        type: choice
+        options: [iphone, mac]
+        default: iphone
+      upload:
+        description: Send it. Without this, Apple only checks it
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: stores-${{ inputs.app }}
+
+jobs:
+  send:
+    # A build for the secrets starts only from the code on main.
+    if: github.ref == 'refs/heads/main'
+    # The store takes an app only from a recent Xcode, and macos-15 has an older one.
+    runs-on: macos-26
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get the keys for Apple
+        run: scripts/apple-secrets.sh unpack
+        env:
+          APPLE_DISTRIBUTION: ${{ secrets.APPLE_DISTRIBUTION }}
+          APPLE_MAC_INSTALLER: ${{ secrets.APPLE_MAC_INSTALLER }}
+          APPLE_DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
+          APPLE_PROFILE_IPHONE: ${{ secrets.APPLE_PROFILE_IPHONE }}
+          APPLE_PROFILE_LASTING: ${{ secrets.APPLE_PROFILE_LASTING }}
+          APPLE_PROFILE_MAC: ${{ secrets.APPLE_PROFILE_MAC }}
+          APP_STORE_CONNECT_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      - run: rustup toolchain install stable --profile minimal
+      - name: Install the tools for the iPhone
+        if: inputs.app == 'iphone'
+        run: |
+          rustup target add aarch64-apple-ios
+          brew install xcodegen
+      - name: Install the tools for the Mac
+        if: inputs.app == 'mac'
+        run: cargo install cargo-bundle --version 0.12.0 --locked --debug
+      - uses: taiki-e/install-action@3e258e9f8bebcb4a8b78db183a4c155b8469827b # v2.91.15
+        if: inputs.app == 'mac'
+        with:
+          tool: cargo-about@0.9.3
+      - name: Build it, and send it
+        env:
+          APP: ${{ inputs.app }}
+          WHAT: ${{ inputs.upload && 'upload' || 'check' }}
+        run: make "store-$APP" WHAT="$WHAT"
