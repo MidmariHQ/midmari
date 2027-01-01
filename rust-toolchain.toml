@@ -1,0 +1,3 @@
+# Dependabot takes its version of Rust from this file. Its own can be too old for the profiles in Cargo.toml.
+[toolchain]
+channel = "stable"
