@@ -27,6 +27,8 @@ The organization is `MidmariHQ`, on the Free plan.
 
 A private repository on the Free plan has $12 of computer time a month and 500 MB for the files of a run. A minute on macOS costs about ten times as much as one on Linux. So macOS runs once a week, and a run keeps its files for one to three days.
 
+`Checks` and `Weekly` share one cache of compiled libraries for each system, and `Release` has its own. Only a run on `main` saves a cache. GitHub deletes one that nothing used for seven days, and a new version of Rust starts a new one.
+
 ## Settings of the organization
 
 On the page of the organization, under Settings, then Authentication security: require two-factor authentication. GitHub has no command for it.
