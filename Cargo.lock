@@ -3311,7 +3311,7 @@ dependencies = [
 
 [[package]]
 name = "midmari"
-version = "0.2.1"
+version = "0.3.0"
 dependencies = [
  "block2 0.6.2",
  "i-slint-backend-testing",
@@ -3329,7 +3329,7 @@ dependencies = [
 
 [[package]]
 name = "midmari-adapters"
-version = "0.2.1"
+version = "0.3.0"
 dependencies = [
  "android-activity 0.6.2",
  "aws-lc-rs",
@@ -3378,7 +3378,7 @@ dependencies = [
 
 [[package]]
 name = "midmari-core"
-version = "0.2.1"
+version = "0.3.0"
 
 [[package]]
 name = "minimal-lexical"

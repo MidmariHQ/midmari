@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/MidmariHQ/midmari/compare/v0.2.1...v0.3.0) (2027-01-02)
+
+
+### Features
+
+* **ui:** color the app in plum, coral, and cream ([#15](https://github.com/MidmariHQ/midmari/issues/15)) ([f696c0b](https://github.com/MidmariHQ/midmari/commit/f696c0b9edd64bfd775554d2daf9d71ef16f8547))
+
+
+### Bug Fixes
+
+* **release:** give each release a commit of its own ([#12](https://github.com/MidmariHQ/midmari/issues/12)) ([2d15c1f](https://github.com/MidmariHQ/midmari/commit/2d15c1fa036d311a88837c52511e46a26183557a))
+
 ## [0.2.1](https://github.com/MidmariHQ/midmari/compare/v0.2.0...v0.2.1) (2027-01-02)
 
 
