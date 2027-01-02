@@ -348,7 +348,7 @@ mod tests {
             let live = &a.away.lasting.as_ref().expect("a notification").live;
             (live.title.clone(), live.button.clone())
         };
-        assert_eq!(title(&c), ("Fast, 4.0 km/h".into(), "Pause".into()));
+        assert_eq!(title(&c), ("Slow, 3.0 km/h".into(), "Pause".into()));
 
         command(&c.app, |a| a.signal(Signal::Press(Press::Pause)));
         assert_eq!(title(&c).1, "Resume");
@@ -370,7 +370,7 @@ mod tests {
             assert!(!a.belt.is_still());
             a.signal(Signal::Press(Press::Skip));
         });
-        assert_eq!(title(&c), ("Slow, 3.0 km/h".into(), "Pause".into()));
+        assert_eq!(title(&c), ("Fast, 6.0 km/h".into(), "Pause".into()));
         command(&c.app, |a| {
             a.signal(Signal::Front);
             assert_eq!(
@@ -395,19 +395,19 @@ mod tests {
                 .clone()
         };
         command(&c.app, |_| {});
-        assert_eq!(title(&c), "Fast, 4.0 km/h");
+        assert_eq!(title(&c), "Slow, 3.0 km/h");
         for _ in 0..5 {
             command(&c.app, |a| a.change_speed(-1));
         }
-        assert_eq!(title(&c), "Fast, 4.0 km/h");
+        assert_eq!(title(&c), "Slow, 3.0 km/h");
         command(&c.app, |a| {
             a.away.speed_at = a.away.speed_at.map(|at| at - 2.0 * SETTLES)
         });
-        assert_eq!(title(&c), "Fast, 3.5 km/h");
+        assert_eq!(title(&c), "Slow, 2.5 km/h");
         // On the lock screen it is true at once.
         command(&c.app, |a| a.change_speed(-1));
         command(&c.app, |a| a.signal(Signal::Away));
-        assert_eq!(title(&c), "Fast, 3.4 km/h");
+        assert_eq!(title(&c), "Slow, 2.4 km/h");
     }
 
     #[test]

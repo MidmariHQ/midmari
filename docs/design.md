@@ -114,7 +114,7 @@ It stands in the ring over the time, and does what the person does.
 | Studies | Focus in a routine for study | The eyes follow two lines of a book, and a page turns |
 | Trains | Focus in a routine for training | One dumbbell goes up while the other one comes down |
 | Walks | A step with a speed | Steps, with the arms against the legs |
-| Runs | A step with a speed of 7 km/h or more | Longer steps, with a moment in the air |
+| Runs | A step with a speed over 5 km/h | Longer steps, with a moment in the air |
 | Rests | Rest, and the list of tasks when it is empty | A cup goes up for a sip, and down |
 | Cheers | The end of a session | A jump, while confetti falls |
 | Scratches its head | When the history cannot be read | The hand moves at the head |

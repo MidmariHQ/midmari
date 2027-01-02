@@ -346,9 +346,10 @@ mod tests {
         start(preset("Training"))
     }
 
-    /// Interval walk with the speed of its first step.
+    /// Interval walk with the fast step first, at this speed.
     fn walk(fast: f64, rounds: usize) -> Routine {
         let mut r = preset("Interval walk");
+        r.steps.reverse();
         r.steps[0].speed = Some(fast);
         r.rounds = rounds;
         r

@@ -4,7 +4,7 @@
 //     node design/hexa/draw.mjs
 //
 // A pose is a function from a tick to a drawing. There are 20 ticks in a second. Ticks with the same drawing share a cell.
-// - design/hexa/<pose>.svg is whole and moves by itself, for a page or a slide.
+// - design/hexa/<pose>.svg is whole and moves by itself, for a page or a slide. At the address <pose>.svg#still it does not move.
 // - crates/app/ui/hexa/<pose>.svg has all cells side by side, and frames.slint there says which cell each tick shows.
 
 import { mkdirSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
@@ -49,6 +49,15 @@ function limb(a, ra, b, rb, color) {
   const open = Math.acos(Math.max(-1, Math.min(1, (ra - rb) / Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1])))));
   const on = ([x, y], r, angle) => `${n(x + Math.cos(angle) * r)} ${n(y + Math.sin(angle) * r)}`;
   return `<path d="M${on(a, ra, along + open)}A${ra} ${ra} 0 1 1 ${on(a, ra, along - open)}L${on(b, rb, along - open)}A${rb} ${rb} 0 0 1 ${on(b, rb, along + open)}Z" fill="${color}"/>`;
+}
+/** A trouser leg from the knee: round at the knee, and straight at the hem, which lies over the shoe. */
+function shin([x, y], r, end, wide, color) {
+  const along = Math.atan2(end[1] - y, end[0] - x);
+  const on = (angle, far) => [x + Math.cos(along + angle) * far, y + Math.sin(along + angle) * far];
+  const [left, right] = [-1, 1].map((way) => [end[0] - Math.sin(along) * wide * way, end[1] + Math.cos(along) * wide * way]);
+  const up = (q, far) => between(q, [q[0] - Math.cos(along), q[1] - Math.sin(along)], far);
+  const text = (q) => q.map(n).join(" ");
+  return `<path d="M${text(on(Math.PI / 2, r))}A${r} ${r} 0 0 1 ${text(on(-Math.PI / 2, r))}L${text(up(left, 1.2))}Q${text(left)} ${text(between(left, right, 0.1))}L${text(between(right, left, 0.1))}Q${text(right)} ${text(up(right, 1.2))}Z" fill="${color}"/>`;
 }
 const line = (d, width = 3.6, color = FACE) =>
   `<path d="${d}" stroke="${color}" stroke-width="${width}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -101,10 +110,10 @@ const head = (face, { tilt = 0, band = false, aside = 0 } = {}) =>
   `<g transform="rotate(${n(tilt)} 100 97)translate(100 99.5)scale(.65)translate(-100 -101)">${use("head")}${use(band ? "band" : "gloss")}` +
   `<g${aside ? ` transform="translate(${aside})"` : ""}><circle cx="76" cy="71" r="5" fill="${GLOSS}"/><circle cx="118" cy="71" r="5" fill="${GLOSS}"/>${face}</g></g>`;
 
-const SHOE = "M-7 -6C-8 -1 -8 2 -7 4H13C14 -1 9 -2 4 -6Z";
+const SHOE = "M-5 -7C-7.4 -3.5 -8 1 -7 4H13C14 -0.5 8 -1.5 4 -7Z";
 const SOLE = "M-7.5 2.5H13.5C13.5 5 12 6 10 6H-5C-7 6 -7.5 5 -7.5 2.5Z";
-const shoe = (ankle, angle, way = 1) =>
-  `<g transform="translate(${n(ankle[0])} ${n(ankle[1])})rotate(${n(angle)})scale(${way} 1)"><path d="${SHOE}" fill="${SHIRT}"/><path d="${SOLE}" fill="${SHADE}"/></g>`;
+const shoe = (ankle, angle, way = 1, far = false) =>
+  `<g transform="translate(${n(ankle[0])} ${n(ankle[1])})rotate(${n(angle)})scale(${way} 1)"><path d="${SHOE}" fill="${far ? COLLAR : SHIRT}"/><path d="${SOLE}" fill="${far ? "#b9788a" : SHADE}"/></g>`;
 
 const shadow = (wide, part = 1) => `<ellipse cx="100" cy="174" rx="${n(wide * part)}" ry="${n(5 * part)}" fill="#2a0d22" opacity=".4"/>`;
 
@@ -116,8 +125,7 @@ function legs(dip = 0, up = 0) {
     const knee = [100 + (9.5 + dip * 0.7) * way, 144 + dip * 0.55 - up];
     const cloth = right ? CLOTH_FAR : CLOTH;
     return (
-      limb(between(knee, foot, 0.6), 4.4, add(foot, [0, -4]), 4.4, GLOSS) +
-      limb(top, 8.6, knee, 6.8, cloth) + limb(knee, 6.8, between(knee, foot, 0.68), 6, cloth) + shoe(foot, 0, way)
+      shoe(foot, 0, way) + limb(top, 8.6, knee, 6.8, cloth) + shin(knee, 6.8, add(foot, [-0.6 * way, -3.4]), 6.6, cloth)
     );
   };
   // The trousers go up under the shirt, so no gap shows when the body moves.
@@ -228,7 +236,7 @@ function gait({ thigh, knee, toes, stands, hips, waves: many, lean, upper, fore 
       const angle = Math.atan2(ankle[0] - bend[0], ankle[1] - bend[1]);
       const [t, k, a] = [top, bend, step(bend, SHIN, angle)].map(at);
       const cloth = far ? CLOTH_DEEP : CLOTH;
-      return limb(between(k, a, 0.6), 4.4, a, 4.4, far ? COLLAR : GLOSS) + limb(t, 8.8, k, 6.8, cloth) + limb(k, 6.8, between(k, a, 0.72), 5.8, cloth) + shoe(add(a, [0, 0]), (heel * 180) / Math.PI);
+      return shoe(a, (heel * 180) / Math.PI, 1, far) + limb(t, 8.8, k, 6.8, cloth) + shin(k, 6.8, between(k, a, 0.86), 6.4, cloth);
     };
     const hand = (own, far) => {
       const swing = (late) => -Math.cos(turn(own - 0.95 - late));
@@ -354,7 +362,7 @@ const POSES = {
     return front(use("torso") + head(eyes(60) + line("M91 74Q97 77.5 103 74"), { band: true, tilt: mix(-2.5, 2.5, part) }) + arms);
   }],
   walks: [20, (tick) => WALK(tick / 20, eyes(58) + SMILE, false)],
-  runs: [14, (tick) => RUN(tick / 14, eyes(58) + line("M91 72Q97 81 103 72"), true)],
+  runs: [14, (tick) => RUN(tick / 14, eyes(61) + line("M91 74Q97 82 103 74"), true)],
 };
 
 // Paper that falls around a jump: its place, its turn, how late it is, and its color.
@@ -399,8 +407,8 @@ for (const [name, [ticks, draw, look]] of Object.entries(POSES)) {
   const style =
     `.sheet{animation:sheet ${ticks / 20}s step-end infinite}@keyframes sheet{${keys}}` +
     (look ? `.look{animation:look ${ticks / 20}s linear infinite}@keyframes look{${glides}to{transform:translateX(${looks[name][0]}px)}}` : "") +
-    (paper && ".paper{animation:paper 2.4s ease-in-out infinite}@keyframes paper{50%{transform:translateY(9px) rotate(60deg)}}") + "@media(prefers-reduced-motion:reduce){*{animation:none!important}}";
-  writeFileSync(`${HERE}${name}.svg`, own(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 192"><style>${style}</style><g class="sheet">${sheet}</g>${glance}${paper}</svg>\n`));
+    (paper && ".paper{animation:paper 2.4s ease-in-out infinite}@keyframes paper{50%{transform:translateY(9px) rotate(60deg)}}") + "#still:target *{animation:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}";
+  writeFileSync(`${HERE}${name}.svg`, own(`<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 192"><style>${style}</style><g class="sheet">${sheet}</g>${glance}${paper}</svg>\n`));
 }
 writeFileSync(`${APP}frames.slint`, `// Drawn by design/hexa/draw.mjs, with the sheets beside this file.
 export enum Pose { ${Object.keys(POSES).join(", ")} }

@@ -759,7 +759,7 @@ let LIST=[
  mk('Morning training','Training',5,[T('Squats','focus',60),T('Rest','rest',30),T('Push-ups','focus',60),T('Rest','rest',30)],{preset:false,prep:10,skip:true,sound:'Whistle',scene:'Autumn forest'}),
  mk('Writing','Work',3,[T('Write','focus',2400),T('Rest','rest',480,true)],{preset:false,final:900,scene:'Rainy room',slack:true}),
  mk('Work and walk','Work',3,[T('Work','focus',1500),{...T('Walk','rest',600),kmh:4}],{tread:true,scene:'Night train'}),
- mk('Interval walk','Training',4,[{...T('Fast','focus',120),kmh:4,scene:'Autumn forest'},{...T('Slow','rest',120),kmh:3,scene:'Autumn forest'}],{tread:true,scene:'Autumn forest'})];
+ mk('Interval walk','Training',4,[{...T('Slow','rest',120),kmh:3,scene:'Autumn forest'},{...T('Fast','focus',120),kmh:6,scene:'Autumn forest'}],{tread:true,scene:'Autumn forest'})];
 /* the routines of the app keep how they came, so a change can go back */
 LIST.forEach(q=>{if(q.preset)q.from=JSON.stringify(q)});
 /* every step of a session, in order */
@@ -786,7 +786,7 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 /* Hexa in one pose: the drawings of the folder hexa, which move by themselves. */
 const hexa=p=>`<div class="hx"><img src="hexa/${p}.svg" alt=""></div>`;
 /* Hexa does what the person does. */
-const pose=()=>state==='finished'?'cheers':/ready|waiting/.test(state)||steps[i].type==='prepare'?'waves':rt.tread&&steps[i].kmh?steps[i].kmh>=7?'runs':'walks':steps[i].type==='rest'?'rests':{Work:'works',Study:'studies'}[rt.cat]||'trains';
+const pose=()=>state==='finished'?'cheers':/ready|waiting/.test(state)||steps[i].type==='prepare'?'waves':rt.tread&&steps[i].kmh?steps[i].kmh>5?'runs':'walks':steps[i].type==='rest'?'rests':{Work:'works',Study:'studies'}[rt.cat]||'trains';
 const less=()=>media.matches||$('motion').value==='less';
 const mm=s=>{s=Math.max(0,Math.ceil(s-1e-6));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const span=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};

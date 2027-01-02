@@ -29,15 +29,15 @@ pub fn role(kind: Kind) -> Role {
     }
 }
 
-/// From this speed, in km/h, most people run.
-const RUN_FROM: f64 = 7.0;
+/// The fastest walk, in km/h. Above it, Hexa runs.
+const WALK_TO: f64 = 5.0;
 
 /// Hexa does what the person does: it works, studies, trains, or rests. In a step with a speed, it walks or runs.
 pub fn pose(s: &Session, speed: Option<f64>) -> Pose {
     match (s.state, s.step().kind, s.routine.category) {
         (State::Finished, ..) => Pose::Cheers,
         (State::Ready | State::Waiting, ..) | (_, Kind::Prepare, _) => Pose::Waves,
-        _ if speed.is_some_and(|speed| speed >= RUN_FROM) => Pose::Runs,
+        _ if speed.is_some_and(|speed| speed > WALK_TO) => Pose::Runs,
         _ if speed.is_some() => Pose::Walks,
         (_, Kind::Rest, _) => Pose::Rests,
         (_, Kind::Focus, Category::Work) => Pose::Works,
@@ -523,8 +523,8 @@ mod tests {
         assert_eq!(pose(&s, None), Pose::Waves);
         s.state = State::Running;
         assert_eq!(pose(&s, None), Pose::Trains);
-        assert_eq!(pose(&s, Some(4.0)), Pose::Walks);
-        assert_eq!(pose(&s, Some(RUN_FROM)), Pose::Runs);
+        assert_eq!(pose(&s, Some(WALK_TO)), Pose::Walks);
+        assert_eq!(pose(&s, Some(WALK_TO + 0.1)), Pose::Runs);
         s.index += 1;
         assert_eq!(pose(&s, None), Pose::Rests);
         s.state = State::Finished;

@@ -242,11 +242,11 @@ pub fn presets() -> Vec<Routine> {
             vec![
                 Step {
                     scene: Some(AutumnForest),
-                    ..walk("Fast", Focus, 120.0, 4.0)
+                    ..walk("Slow", Rest, 120.0, 3.0)
                 },
                 Step {
                     scene: Some(AutumnForest),
-                    ..walk("Slow", Rest, 120.0, 3.0)
+                    ..walk("Fast", Focus, 120.0, 6.0)
                 },
             ],
         ),
@@ -263,6 +263,13 @@ pub fn presets() -> Vec<Routine> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_walk_warms_up_before_its_fast_step() {
+        let walk = original("preset-interval-walk").expect("the preset exists");
+        let steps: Vec<_> = walk.steps.iter().map(|s| (&*s.name, s.speed)).collect();
+        assert_eq!(steps, [("Slow", Some(3.0)), ("Fast", Some(6.0))]);
+    }
 
     #[test]
     fn every_scene_belongs_to_a_preset() {

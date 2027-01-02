@@ -35,8 +35,8 @@ const SETTLED: f64 = 5.0;
 /// The rules look at the time in parts of this length.
 const PART: f64 = 0.25;
 /// A belt can jump to a new speed at once, and a person on it stumbles. So the speed changes by this much, in km/h, at each
-/// look of the rules: about 1 km/h in a second. The last change is smaller, so the belt never passes the speed of the step.
-const NUDGE: f64 = 0.3;
+/// look of the rules: 0.8 km/h in a second. The last change is smaller, so the belt never passes the speed of the step.
+const NUDGE: f64 = 0.2;
 /// A treadmill can repeat each speed of the app. The word for the last one can come this long after the next one went out.
 const REPEATS: f64 = 1.0;
 /// The pause before the app looks for a lost treadmill again. Each look takes a while too.

@@ -134,7 +134,7 @@ const COLORS = {
 };
 const POSES = {
   waves: "Before a session, and where a list is empty", works: "Focus at work", studies: "Focus at study", trains: "Focus in training", walks: "A step with a speed",
-  runs: "A step at 7 km/h or more", rests: "Rest", cheers: "The end of a session", puzzled: "Something cannot be read",
+  runs: "A step over 5 km/h", rests: "Rest", cheers: "The end of a session", puzzled: "Something cannot be read",
 };
 const HEX = (size) => {
   const [w, h] = [size * 0.866, size];
