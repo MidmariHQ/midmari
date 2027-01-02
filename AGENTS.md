@@ -7,7 +7,7 @@ Read these before a change:
 - `CONTEXT.md`: the words to use
 - `docs/architecture.md`: the modules, the patterns, and the performance targets
 - `docs/features.md`: what the app does
-- `docs/design.md`: how it looks and moves
+- `docs/design.md`: how it looks and moves. `design/DESIGN.md` is the short guide, with the values
 - `docs/adr/`: the decisions, and why
 
 ## Code
