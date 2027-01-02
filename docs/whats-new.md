@@ -2,6 +2,13 @@
 
 What each version brings, for the people who use Midmari. The release page shows the text of its version.
 
+## 0.3.0
+
+- **Look:** Midmari has a new icon, a new character, and new colors: coral and cream on night blue in the dark, and on a warm white in the light.
+- **Dark and light:** the button that switches between them stays there during a session, beside the lock.
+- **Today:** in a tall window, a button opens your day over the timer.
+- **Names:** the name of a routine has more room on a phone.
+
 ## 0.2.1
 
 - **Mac:** Midmari has a download for a Mac with an Apple chip, and Homebrew installs it on a Mac and on Linux.
