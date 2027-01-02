@@ -218,8 +218,9 @@ export component TimerWindow inherits Window {
     animate lifted { duration: Theme.slide; easing: ease-out; }
     // While a session goes on, the lock stands beside the button of the theme. A narrow window has room for the lock only.
     property <bool> both: root.live && root.col-w >= 320px;
-    // What the buttons take: on each side of a title in the middle, or at the end of the line.
-    property <length> sides: root.tall || root.both ? 112px : 56px;
+    // What the buttons take: before and after a title in the middle, or at the end of the line.
+    property <length> before: root.both ? 112px : 56px;
+    property <length> after: root.tall ? 112px : 56px;
     property <length> button-room: (root.wide ? 166px : 110px) + (root.both ? 56px : 0px);
     property <length> ax: root.mini ? root.left : Theme.side(root.left, root.aw, root.width);
     property <length> ay: root.mini ? 12px : root.short ? 16px + root.safe-top : root.full ? root.height * 4% + root.safe-top : root.top + 48px + 10px + 48px * (root.finished ? 0 : 1 - root.lifted);
@@ -392,8 +393,14 @@ export component TimerWindow inherits Window {
         if !root.mini && !root.full: Rectangle {
             cache-rendering-hint: true;
             x: root.col-x; y: root.top; height: 48px; width: root.col-w;
-            Label { x: Theme.side(root.portrait ? root.sides : 0px, self.width, parent.width); width: parent.width - (root.portrait ? 2 * root.sides : root.lifted > 0 ? parent.width / 2 + (root.col-w >= 960px ? 270px : root.both ? 190px : 170px) : root.button-room); y: 1px; text: root.routine; color: Theme.ink; font-family: Theme.title-font; font-size: Theme.part-size; font-weight: 600; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
-            Label { x: Theme.side(root.portrait ? root.sides : 0px, self.width, parent.width); width: parent.width - (root.portrait ? 2 * root.sides : root.lifted > 0 ? parent.width / 2 + (root.col-w >= 960px ? 270px : root.both ? 190px : 170px) : root.button-room); y: 26px; text: root.routine-info; color: Theme.soft; font-size: Theme.text-size; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
+            Rectangle {
+                // A long title leaves the middle before it is cut.
+                property <length> room: parent.width - (root.portrait ? root.before + root.after : root.lifted > 0 ? parent.width / 2 + (root.col-w >= 960px ? 270px : root.both ? 190px : 170px) : root.button-room);
+                x: Theme.side(root.portrait ? clamp((parent.width - self.width) / 2, root.before, parent.width - root.after - self.width) : 0px, self.width, parent.width);
+                width: root.portrait ? min(max(title.preferred-width, info.preferred-width), self.room) : self.room;
+                title := Label { y: 1px; width: 100%; text: root.routine; color: Theme.ink; font-family: Theme.title-font; font-size: Theme.part-size; font-weight: 600; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
+                info := Label { y: 26px; width: 100%; text: root.routine-info; color: Theme.soft; font-size: Theme.text-size; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
+            }
             if root.live && !root.locked: IconButton {
                 x: Theme.side(root.portrait ? 0px : parent.width - root.button-room + 6px, self.width, parent.width); y: 0;
                 label: @tr("Lock screen"); icon: root.padlock;
