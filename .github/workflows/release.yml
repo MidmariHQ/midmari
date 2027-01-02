@@ -182,9 +182,12 @@ jobs:
           retention-days: 1
 
   # People cannot download from this repository, so the files go to the public one. The release there is a draft until
-  # every file is in it. Octo STS gives a token for that repository only, for one hour.
+  # the files for Windows and Linux are in it. The one for a Mac also waits for the check by Apple. When that fails, the
+  # others go out, and a run of the failed jobs again adds it.
+  # Octo STS gives a token for that repository only, for one hour.
   publish:
     needs: [version, bundle, package, windows]
+    if: ${{ !cancelled() && needs.package.result == 'success' && needs.windows.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -214,22 +217,38 @@ jobs:
           TAG: ${{ needs.version.outputs.tag }}
           NUMBER: ${{ needs.version.outputs.number }}
         run: |
-          ../scripts/whats-new.sh "$NUMBER" > ../whats-new.md
+          new=(Midmari-*)
+          if old=$(gh release view "$TAG" --json assets --jq '.assets[].name' 2> /dev/null); then
+            # GitHub keeps the files of a run for a day, so a later run has only its own. The list needs all of them.
+            if grep -q '^Midmari-' <<< "$old"; then
+              gh release download "$TAG" --pattern 'Midmari-*' --skip-existing
+            fi
+          else
+            gh release create "$TAG" --draft --title "Midmari $TAG" --notes ""
+          fi
           sha256sum Midmari-* > SHA256SUMS
-          gh release view "$TAG" > /dev/null 2>&1 ||
-            gh release create "$TAG" --draft --title "Midmari $TAG" --notes-file ../whats-new.md
-          gh release upload "$TAG" --clobber Midmari-* SHA256SUMS
+          ../scripts/whats-new.sh "$NUMBER" > ../whats-new.md
+          if [ ! -e Midmari-macos-arm64.dmg ]; then
+            printf '\nThe download for a Mac comes soon.\n' >> ../whats-new.md
+          fi
+          gh release upload "$TAG" --clobber "${new[@]}" SHA256SUMS
+          gh release edit "$TAG" --notes-file ../whats-new.md
       - name: Publish the release
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           GH_REPO: ${{ env.PUBLIC }}
           TAG: ${{ needs.version.outputs.tag }}
-        run: gh release edit "$TAG" --draft=false --latest
+        run: |
+          # A release that is out stays as it is, because a newer one can be the latest by now.
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true ]; then
+            gh release edit "$TAG" --draft=false --latest
+          fi
 
   # Homebrew reads the newest version from the public repository homebrew-tap, which has its own rule for a token.
+  # The cask has the file for a Mac, so it waits for that one.
   cask:
-    needs: [version, publish]
+    needs: [version, bundle, publish]
     if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 5

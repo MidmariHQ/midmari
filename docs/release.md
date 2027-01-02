@@ -35,11 +35,13 @@ The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `h
 
 1. Write what is new for the people who use the app in [What's new](whats-new.md), under the number of the version. Merge it to `main`.
 2. Merge the pull request of release-please. It sets the version and writes `CHANGELOG.md`, which is for this repository only.
-3. The workflow `Release` builds the files and puts them in a draft of the public repository. The draft becomes public when every file is there, so nobody finds half of a release.
+3. The workflow `Release` builds the files and puts them in a draft of the public repository. The draft becomes public when the files for Windows and Linux are there.
 4. The workflow writes the new version and its checksums into `Casks/midmari.rb` of [MidmariHQ/homebrew-tap](https://github.com/MidmariHQ/homebrew-tap), with `scripts/cask.sh`. A trial leaves the cask as it is.
 5. The new release starts the workflow `Linux repository` of `packages`. It builds the repositories from the three newest releases, signs them, and puts them on `midmari.rekiba.me/packages`.
 
 The same merge starts the workflow `Stores`, which [sends the apps to the App Store](#send-the-app-to-the-app-store).
+
+The file for a Mac also waits for Apple to check it. When Apple refuses it or does not answer, the job `bundle` fails, and the rest of the release goes out without it. The text of the release then says that the download for a Mac comes soon, and Homebrew keeps the version before. When Apple accepts files again, run the failed jobs of the workflow again on GitHub, within 30 days. They add the file, its checksum, and the cask. Do this only for the newest release, because the cask takes its version.
 
 The job `publish` stops when the version has no text, or when the variable `PUBLIC_REPOSITORY` is empty. Correct it, and run the failed jobs again on GitHub within a day. The builds stay.
 
