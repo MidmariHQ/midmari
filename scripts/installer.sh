@@ -20,13 +20,21 @@ notary() {
 }
 if [ -n "$MIDMARI_API_KEY" ]; then
     # Apple answers in a few minutes. Without a limit, a Mac on GitHub waits and costs money until its job ends.
-    answer=$(notary submit "$image" --wait --timeout 15m --output-format json) || true
-    if [ "$(echo "$answer" | plutil -extract status raw - 2> /dev/null)" != Accepted ]; then
-        echo "Apple did not accept the app: $answer" >&2
-        notary log "$(echo "$answer" | plutil -extract id raw -)" >&2
-        exit 1
+    # Without an answer in this time, notarytool writes its message to the error output.
+    answer=$(notary submit "$image" --wait --timeout 15m --output-format json 2>&1 | grep '^{' | tail -1) || true
+    field() { echo "$answer" | plutil -extract "$1" raw - 2> /dev/null || true; }
+    if [ "$(field status)" = Accepted ]; then
+        xcrun stapler staple "$image"
+    else
+        reason=$(notary log "$(field id)" 2>&1) || true
+        echo "Apple did not accept the app: $answer $reason" >&2
+        # Code 7000 is about the account and not about the app. An app with a real problem goes to nobody.
+        if [ -n "$(field status)" ] && ! echo "$reason" | grep -q '"statusCode": *7000'; then
+            exit 1
+        fi
+        # The file works without the check, but macOS stops its first start. See the help page of the website.
+        echo "${GITHUB_ACTIONS:+::warning::}The app has a signature, and no check by Apple." >&2
     fi
-    xcrun stapler staple "$image"
 fi
 hdiutil verify -quiet "$image"
 echo "$image"

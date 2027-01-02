@@ -32,6 +32,12 @@ cask "midmari" do
 
     app "Midmari.app"
 
+    # Without a check by Apple, macOS refuses an app that has the mark of a download.
+    # Homebrew compares the checksum first.
+    preflight_steps do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/Midmari.app"]
+    end
+
     zap trash: "~/Library/Application Support/Midmari"
   end
   on_linux do

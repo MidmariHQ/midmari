@@ -2,6 +2,10 @@
 
 What each version brings, for the people who use Midmari. The release page shows the text of its version.
 
+## 0.2.1
+
+- **Mac:** Midmari has a download for a Mac with an Apple chip, and Homebrew installs it on a Mac and on Linux.
+
 ## 0.2.0
 
 The first version of Midmari, for macOS, Windows, and Linux.
