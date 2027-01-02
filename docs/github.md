@@ -11,7 +11,7 @@ The organization is `MidmariHQ`, on the Free plan.
 | `midmari` | Private | The code, the checks, and the builds |
 | `packages` | Public | Downloads, the Linux repositories, release texts, the terms of the app, and reports of problems |
 | `homebrew-tap` | Public | The cask, with which Homebrew installs the app on a Mac and on Linux |
-| `midmarihq.github.io` | Public | The website, [midmarihq.github.io](https://midmarihq.github.io) |
+| `midmarihq.github.io` | Public | The website, [midmari.rekiba.me](https://midmari.rekiba.me) |
 | `.github` | Public | The page of the organization, and how to report a security problem |
 
 `midmari` builds the files of a release and sends them to `packages`. [Decision 0030](adr/0030-public-repository-for-downloads.md) says why.
@@ -155,6 +155,19 @@ The workflow `Pages` of `midmarihq.github.io` puts the website online after each
 ```sh
 gh api -X POST repos/MidmariHQ/midmarihq.github.io/pages -f build_type=workflow
 ```
+
+The website has the address `midmari.rekiba.me`. GitHub then serves `packages` at `midmari.rekiba.me/packages`, and sends each visitor of `midmarihq.github.io` to the new address. Do these steps in this order, so nobody else can take the address in between:
+
+1. On the page of the organization, under Settings, then Pages, add the domain `rekiba.me`. Put the TXT record that GitHub shows into the DNS of the domain, leave it there, and press "Verify".
+2. Give the website its address:
+   ```sh
+   gh api -X PUT repos/MidmariHQ/midmarihq.github.io/pages -f cname=midmari.rekiba.me
+   ```
+3. In the DNS of the domain, add a CNAME record with the name `midmari` and the target `midmarihq.github.io`. In Cloudflare, set it to "DNS only", because GitHub gets the certificate itself.
+4. When GitHub has the certificate, which can take a day, turn on HTTPS. The commands that install Midmari need it:
+   ```sh
+   gh api -X PUT repos/MidmariHQ/midmarihq.github.io/pages -F https_enforced=true
+   ```
 
 ## The Linux repositories
 

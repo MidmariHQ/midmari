@@ -37,7 +37,7 @@ The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `h
 2. Merge the pull request of release-please. It sets the version and writes `CHANGELOG.md`, which is for this repository only.
 3. The workflow `Release` builds the files and puts them in a draft of the public repository. The draft becomes public when every file is there, so nobody finds half of a release.
 4. The workflow writes the new version and its checksums into `Casks/midmari.rb` of [MidmariHQ/homebrew-tap](https://github.com/MidmariHQ/homebrew-tap), with `scripts/cask.sh`. A trial leaves the cask as it is.
-5. The new release starts the workflow `Linux repository` of `packages`. It builds the repositories from the three newest releases, signs them, and puts them on `midmarihq.github.io/packages`.
+5. The new release starts the workflow `Linux repository` of `packages`. It builds the repositories from the three newest releases, signs them, and puts them on `midmari.rekiba.me/packages`.
 
 The job `publish` stops when the version has no text, or when the variable `PUBLIC_REPOSITORY` is empty. Correct it, and run the failed jobs again on GitHub within a day. The builds stay.
 

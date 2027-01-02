@@ -44,7 +44,7 @@ cask "midmari" do
 
   name "Midmari"
   desc "Interval timer, focus timer, and day planner"
-  homepage "https://midmarihq.github.io/"
+  homepage "https://midmari.rekiba.me/"
 
   livecheck do
     skip "The release workflow updates the cask"
