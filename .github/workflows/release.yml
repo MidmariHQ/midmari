@@ -245,6 +245,15 @@ jobs:
         run: |
           # A release that is out stays as it is, because a newer one can be the latest by now.
           if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true ]; then
+            # GitHub Pages ignores new files for a commit that was online before, so each release gets a commit of its own.
+            # It has the files of main, and only the tag leads to it.
+            if ! gh api "repos/$GH_REPO/git/ref/tags/$TAG" --silent 2> /dev/null; then
+              main=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+              tree=$(gh api "repos/$GH_REPO/commits/main" --jq .commit.tree.sha)
+              commit=$(gh api "repos/$GH_REPO/git/commits" --raw-field "message=chore(release): $TAG" \
+                --raw-field "tree=$tree" --raw-field "parents[]=$main" --jq .sha)
+              gh api "repos/$GH_REPO/git/refs" --silent --raw-field "ref=refs/tags/$TAG" --raw-field "sha=$commit"
+            fi
             gh release edit "$TAG" --draft=false --latest
           fi
 

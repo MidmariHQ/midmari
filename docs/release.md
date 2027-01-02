@@ -37,7 +37,9 @@ The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `h
 2. Merge the pull request of release-please. It sets the version and writes `CHANGELOG.md`, which is for this repository only.
 3. The workflow `Release` builds the files and puts them in a draft of the public repository. The draft becomes public when the files for Windows and Linux are there.
 4. The workflow writes the new version and its checksums into `Casks/midmari.rb` of [MidmariHQ/homebrew-tap](https://github.com/MidmariHQ/homebrew-tap), with `scripts/cask.sh`. A trial leaves the cask as it is.
-5. The new release starts the workflow `Downloads` of `packages`. It puts the files on `apps.midmari.rekiba.me`, with the signed Linux repositories from the two newest releases. A new text of a release starts it too, so a file for a Mac that comes later gets there.
+5. The new release starts the workflow `Downloads` of `packages`. It puts the files on `apps.midmari.rekiba.me`, with the signed Linux repositories from the two newest releases. A new text of a release starts it too.
+
+   GitHub Pages ignores new files for a commit that was online before, and still reports success. So `Release` gives the tag of each version a commit of its own, and `Downloads` fails when the files are not online after 12 minutes. This happens when a file for a Mac comes later. Merge any change to `main` of `packages`, and start `Downloads` there by hand.
 
 The same merge starts the workflow `Stores`, which [sends the apps to the App Store](#send-the-app-to-the-app-store).
 
