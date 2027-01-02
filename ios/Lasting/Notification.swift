@@ -93,11 +93,11 @@ struct Island: View {
 
 /// The dark colors of `theme.slint`.
 enum Look {
-    static let page = Color(red: 0x3A / 255, green: 0x17 / 255, blue: 0x32 / 255)
+    static let page = Color(red: 0x2A / 255, green: 0x29 / 255, blue: 0x40 / 255)
     /// The lock screen shows through the card. With less than this, the small words are hard to read on a white one.
     static let solid = 0.8
     static let ink = Color(red: 0xFF / 255, green: 0xF6 / 255, blue: 0xE6 / 255)
-    static let soft = Color(red: 0xE6 / 255, green: 0xC9 / 255, blue: 0xD2 / 255)
+    static let soft = Color(red: 0xD3 / 255, green: 0xCB / 255, blue: 0xDC / 255)
     /// The words on a bright color.
     static let dark = Color(red: 0x43 / 255, green: 0x10 / 255, blue: 0x2A / 255)
 

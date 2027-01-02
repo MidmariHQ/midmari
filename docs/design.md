@@ -4,9 +4,9 @@ The app looks calm during focus and lively at the moments that matter. One ring 
 
 ## Style
 
-- The dark theme is deep plum, with a soft glow behind the ring. The light theme keeps the same shapes, with white cards on a cream page.
+- The dark theme is a night blue, with a soft glow behind the ring. The light theme keeps the same shapes, with white cards on a cream page.
 - A card stands a little above the page: a faint light on its upper edge, and a soft shadow.
-- One card on a screen may be colorful: flat berry, with one darker curve at its foot. It holds the most important thing on the screen: the summary of a routine, a message in My day, or the total in Stats. Its words are white, and so is the button of its first choice. It looks the same in both themes.
+- One card on a screen may be colorful: flat berry, with one darker curve at its foot. It holds the most important thing on the screen: the summary of a routine, a message in My day, or the total in Stats. Its words are white, and so is the button of its first choice. On the dark theme, the page shows through it a little, so its color stays calm.
 - Other content stands on flat cards, one for each topic, so a screen with a lot to read stays calm.
 - The time is the largest thing on the screen. Its digits all have the same width, so they do not jump.
 - The font is Ubuntu Sans. All its digits have the same width, so the words beside a number stand still while it changes.
@@ -23,9 +23,11 @@ Each color has a job, named after its role in Material Design 3. The values are 
 | Tertiary | Rest and walking: cream on the dark theme, plum on the light one |
 | Secondary | Prepare: lilac |
 | Error | A lost treadmill, and actions that delete data |
-| Surface levels | The page, a card, and a dialog, each one level above the other |
+| Surface levels | The page, a card, and a dialog, each one level above the other: night blue on the dark theme, cream and white on the light one |
+| Accent | The one colorful card of a screen: berry |
 
-- The main button and the time marker take the role of the current step.
+- Berry and coral stand out because the surfaces are quiet. The page, the cards, and the bar never take them.
+- The time marker and the name of the step take the role of the current step. Start and Pause are always coral, like the first button of every screen.
 - Words in a step color use the value that is readable on the page. The ring may use a brighter one.
 - Each category has an icon in a tinted circle: amber for Training, violet for Work, green for Study. Each group of Settings has an icon in the same style. The tint stays in the icon, its circle, and the bar of its total in Stats. Other bars and rings keep the colors of focus and rest.
 - A scene never changes a role. A surface behind the words keeps them readable.
@@ -44,7 +46,7 @@ A control has the same shape, size, and states on every screen. It looks the sam
 - A screen that opens over another one has an arrow at the top left that goes back, beside its title. The Escape key and the Back button of Android do the same. Changes stay.
 - A screen of the bar always opens at its start: at its top, with no entry, routine, or session open. A change that you made there stays. Stats keeps its range and its category.
 - Back, Skip, 1 minute, and Stop are four equal tiles, each with an icon and a word.
-- While a session is open, a lock stands in the place of the button for the theme. On a locked screen, one wide tile with the words "Hold to unlock" takes the place of the four, and the bar and the buttons of the header go. The hexagon stays while the session runs, because it pauses. The tile fills with coral for the second that a person holds it. A key can hold it too, and a screen reader opens it with one action.
+- While a session is open, a lock stands beside the button for the theme. A window under 360 pixels of width has room for the lock only. On a locked screen, one wide tile with the words "Hold to unlock" takes the place of the four, and the bar and the buttons of the header go. The hexagon stays while the session runs, because it pauses. The tile fills with coral for the second that a person holds it. A key can hold it too, and a screen reader opens it with one action.
 - Chips over the ring show each kind of step with its share of the session, such as "Work 1 h 15 min". When they do not fit, two chips and a count stand for the rest.
 - Hover, press, focus, and disabled each look different. A ring in the color of the text marks the control that has the focus.
 - A click anywhere on the row of a switch turns it on or off. A switch is coral when it is on.
@@ -130,7 +132,7 @@ Hexa is the character of the app, and of the website. Its head is the hexagon of
 | Window becomes the mini window | The ring shrinks into place |
 | Settings open or close | The panel slides at the right side |
 | A page of the settings opens or closes | The page slides over the one before it, which moves a little to the left |
-| Today shows or hides | The panel slides at the right side, and the ring moves to the middle |
+| Today shows or hides | The panel slides at the right side. In a landscape window, the ring moves to the middle of the space that is left |
 | The Start button comes or goes | It rises out of the bar while the items make room, or sinks back into it |
 | Start or Pause | The play sign turns into the two bars of pause, and back |
 | Another screen opens | The light in the bar slides to its item, and the icons change color |
@@ -194,8 +196,8 @@ A scene is a still picture, a movement over it, such as rain or falling snow, an
 
 - In a large landscape window, a button beside the one for the settings shows and hides today. It is hidden at first, and the app keeps the choice. Today slides in as a side panel like the one in Stats: it goes from top to bottom at the right edge, with straight edges and a thin line at its side. The scene ends at the panel, and the ring moves to the middle of the space that is left.
 - While today is hidden, a dot on the button says that the session runs into a meeting.
-- In a large portrait window, today is a card under the ring.
-- Every block has its true start and length. A block that is too narrow for its name grows away from the session.
+- In a tall portrait window, the same button opens today over the screen, as the settings do: the screen turns darker, and the arrow, Escape, and a click beside the panel close it. The ring keeps the whole width.
+- Every block has its true start and length.
 - A meeting that the session runs into is an outline over the session. The time that they share is darker, and the name of the session ends before the meeting.
 
 ## Screens
@@ -302,7 +304,7 @@ The layout follows the size and the shape of the window, not the device. The app
 | Window | Timer screen | Routines screen | My day | Stats |
 |---|---|---|---|---|
 | Portrait, small | Ring, then controls, then the navigation bar | The list, or the editor | The timeline, or the tasks | One column: chart, goals, history |
-| Portrait, tall | Ring, controls, and today's timeline running across | List beside editor | Timeline beside tasks | Chart beside goals and history |
+| Portrait, tall | Ring, controls, and the navigation bar, with today's timeline in a panel over them while it is open | List beside editor | Timeline beside tasks | Chart beside goals and history |
 | Landscape, short | Ring, with the controls and the navigation bar on the right | List beside editor, with Save and Start at the top | Timeline beside tasks, with messages over the tasks | Chart beside goals and history |
 | Landscape, large | Ring, controls, and the navigation bar, beside a side panel with today's timeline while it is shown | List, editor, and a large ring | Timeline beside tasks | Chart beside goals and history |
 | Full screen | Scene, ring, and time readable from 3 meters | None | None | None |

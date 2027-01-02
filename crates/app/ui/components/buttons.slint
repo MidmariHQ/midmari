@@ -53,14 +53,12 @@ component PlayPause inherits Path {
 export component WideButton inherits Press {
     // A session runs, so the button pauses.
     in property <bool> running;
-    in property <color> tint;
-    in property <color> on-tint;
     border-radius: self.height / 2;
-    background: root.pressed ? root.tint.darker(10%) : root.hovered ? root.tint.brighter(6%) : root.tint;
+    background: root.pressed ? Theme.focus.darker(10%) : root.hovered ? Theme.focus.brighter(6%) : Theme.focus;
     Line {
         alignment: center; spacing: 10px;
-        VerticalLayout { alignment: center; PlayPause { width: 20px; height: 20px; running: root.running; tint: root.on-tint; } }
-        Label { text: root.label; color: root.on-tint; font-size: Theme.part-size; font-weight: 600; vertical-alignment: center; }
+        VerticalLayout { alignment: center; PlayPause { width: 20px; height: 20px; running: root.running; tint: Theme.on-focus; } }
+        Label { text: root.label; color: Theme.on-focus; font-size: Theme.part-size; font-weight: 600; vertical-alignment: center; }
     }
 }
 
@@ -149,28 +147,24 @@ export component SpeedButton inherits Press {
 export component RoundButton inherits Press {
     // A session runs, so the button pauses.
     in property <bool> running;
-    in property <color> tint;
-    in property <color> on-tint;
     width: 44px; height: 44px; border-radius: 22px;
-    background: root.pressed ? root.tint.darker(10%) : root.hovered ? root.tint.brighter(6%) : root.tint;
-    PlayPause { width: 20px; height: 20px; running: root.running; tint: root.on-tint; }
+    background: root.pressed ? Theme.focus.darker(10%) : root.hovered ? Theme.focus.brighter(6%) : Theme.focus;
+    PlayPause { width: 20px; height: 20px; running: root.running; tint: Theme.on-focus; }
 }
 
 // Start and Pause in portrait: raised over the middle of the bar.
 export component HexButton inherits Press {
     // A session runs, so the button pauses.
     in property <bool> running;
-    in property <color> tint;
-    in property <color> on-tint;
     // For a low bar, which has no room for the word.
     in property <bool> small;
     width: root.small ? 60px : 92px; height: root.small ? 64px : 98px; border-radius: 14px;
     Path {
         x: root.small ? 0px : 10px; y: 0; width: root.small ? 60px : 72px; height: root.small ? 64px : 76px; viewbox-width: 72; viewbox-height: 76;
-        fill: root.pressed ? root.tint.darker(10%) : root.hovered ? root.tint.brighter(6%) : root.tint;
+        fill: root.pressed ? Theme.focus.darker(10%) : root.hovered ? Theme.focus.brighter(6%) : Theme.focus;
         commands: "M31.59 3.16A9 9 0 0 1 40.41 3.16L64.41 16.66A9 9 0 0 1 69 24.5L69 51.5A9 9 0 0 1 64.41 59.34L40.41 72.84A9 9 0 0 1 31.59 72.84L7.59 59.34A9 9 0 0 1 3 51.5L3 24.5A9 9 0 0 1 7.59 16.66Z";
     }
-    PlayPause { x: (root.width - 28px) / 2; y: root.small ? 18px : 24px; width: 28px; height: 28px; running: root.running; tint: root.on-tint; }
+    PlayPause { x: (root.width - 28px) / 2; y: root.small ? 18px : 24px; width: 28px; height: 28px; running: root.running; tint: Theme.on-focus; }
     // A long word stays away from the names beside it. The width is fixed, because on Android a label that follows its text
     // keeps the width of the word before.
     if !root.small: FitLabel { room: 76px; x: 0; width: 100%; horizontal-alignment: center; y: 78px; height: 18px; vertical-alignment: center; text: root.label; color: Theme.ink; font-weight: 600; }

@@ -1786,7 +1786,7 @@ msgctxt "TimerWindow"
 msgid "Switch to light mode"
 msgstr "Açık temaya geç"
 
-msgctxt "TimerWindow"
+msgctxt "TodayPanel"
 msgid "Today"
 msgstr "Bugün"
 

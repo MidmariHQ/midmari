@@ -127,6 +127,9 @@ pub fn walk(app: &Controller, sizes: &[(f32, f32)], mut see: impl FnMut(&str)) {
         window.set_today(true);
         look("Today beside the ring");
         window.set_today(false);
+        window.set_peeks(true);
+        look("Today over the screen");
+        window.set_peeks(false);
         app.visit(1);
         look("My day");
         day.invoke_create(0);
