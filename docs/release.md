@@ -35,9 +35,13 @@ The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `h
 
 1. Write what is new for the people who use the app in [What's new](whats-new.md), under the number of the version. Merge it to `main`.
 2. Merge the pull request of release-please. It sets the version and writes `CHANGELOG.md`, which is for this repository only.
-3. The workflow `Release` builds the files and puts them in a draft of the public repository. The draft becomes public when every file is there, so nobody finds half of a release.
+3. The workflow `Release` builds the files and puts them in a draft of the public repository. The draft becomes public when the files for Windows and Linux are there.
 4. The workflow writes the new version and its checksums into `Casks/midmari.rb` of [MidmariHQ/homebrew-tap](https://github.com/MidmariHQ/homebrew-tap), with `scripts/cask.sh`. A trial leaves the cask as it is.
 5. The new release starts the workflow `Downloads` of `packages`. It puts the files on `apps.midmari.rekiba.me`, with the signed Linux repositories from the two newest releases. A new text of a release starts it too, so a file for a Mac that comes later gets there.
+
+The same merge starts the workflow `Stores`, which [sends the apps to the App Store](#send-the-app-to-the-app-store).
+
+The file for a Mac also waits for Apple to check it. When Apple refuses it or does not answer, the job `bundle` fails, and the rest of the release goes out without it. The text of the release then says that the download for a Mac comes soon, and Homebrew keeps the version before. When Apple accepts files again, run the failed jobs of the workflow again on GitHub, within 30 days. They add the file, its checksum, and the cask. Do this only for the newest release, because the cask takes its version.
 
 The job `publish` stops when the version has no text, or when the variable `PUBLIC_REPOSITORY` is empty. Correct it, and run the failed jobs again on GitHub within a day. The builds stay.
 
@@ -77,15 +81,34 @@ The iPhone app and the Mac app are one app in App Store Connect, with the ID `co
 | `make store-iphone` | `target/ios/store/Midmari.ipa` |
 | `make store-mac` | `target/release/bundle/store/Midmari.pkg` |
 
-Both let Apple check the file, and send nothing. With `WHAT=upload`, they send it. The workflow `Stores` does the same on GitHub, when you start it by hand.
+Both let Apple check the file, and send nothing.
 
-1. Send a build: `make store-iphone WHAT=upload`.
-2. Wait for the mail of Apple. Then install the build from TestFlight, and test it.
-3. In App Store Connect, choose the build for the version, and write what is new.
-4. Send the version to the review. Choose to release it by hand.
-5. Release it after the review.
+The workflow `Stores` sends them. `Release` starts it with `draft` for each new version, for the iPhone and the Mac. You can also start it by hand on `main`, for one app or for both:
 
-Nobody gets the app before step 5, except your testers in TestFlight.
+| `send` | What it does |
+|---|---|
+| `check` | Builds the app, and lets Apple check the file. It sends nothing |
+| `draft` | Sends the build to TestFlight, and waits for Apple to work on it. Then it makes the version of `Cargo.toml` in App Store Connect, or takes the open draft, and puts the build and the text about what is new into it |
+| `review` | Does the same with a new build, and sends the version to the review |
+
+1. Merge the pull request of release-please. The builds go to TestFlight, and the versions are ready in App Store Connect.
+2. Install the builds from TestFlight, and test them.
+3. Send the versions to the review: in App Store Connect with the same builds, or with `review` in `Stores`.
+4. Release them in App Store Connect after the review.
+
+Nobody gets the app before step 4, except your testers in TestFlight. Apple copies the texts and the pictures of the page from the version before.
+
+The workflow stops before the builds when a version waits for the review or for its release. When one of the two builds fails, run the failed jobs again on GitHub. Both versions then get their builds.
+
+To do the same without GitHub, give the build a number, and use it twice:
+
+```sh
+export MIDMARI_BUILD=$(date -u +%Y%m%d%H%M)
+make store-iphone WHAT=upload
+scripts/store_version.py draft iphone "$MIDMARI_BUILD"
+```
+
+`scripts/store_version.py review iphone "$MIDMARI_BUILD"` also sends a build that is already in the version to the review. For the Mac, write `store-mac` and `mac`.
 
 The app from the Mac App Store runs in a sandbox. `assets/store.plist` lists what it may use, and a feature that needs more of the system needs a line there. Its data is in `~/Library/Containers/com.midmari.app`, apart from the data of the download.
 
@@ -94,6 +117,8 @@ The app from the Mac App Store runs in a sandbox. `assets/store.plist` lists wha
 ## The page in the App Store
 
 `assets/store` has one file for each language. It holds the name, the subtitle, the promo text, the keywords, and the description, and also the captions and the sample data of the pictures. Apple limits the name and the subtitle to 30 characters, the promo text to 170, the description to 4,000, and the keywords to 100 bytes. One Arabic or Russian letter takes two bytes, and one Hindi or Chinese letter three.
+
+`new` holds what is new, in at most 4,000 characters. `other` is the text for a version with small changes. For a bigger one, add its own text under its number before the release: `"new": { "0.3.0": "…", "other": "…" }`. Apple takes no such text for the first version of an app, and asks for it in each later one.
 
 `node scripts/store-pictures.mjs folder` makes the pictures for each language: seven for an iPhone, of 1320 by 2868 pixels, and seven for a Mac, of 2880 by 1800. Each shows the real app, with the day of a person who uses it. For the iPhone it also makes `header.png`, of 5244 by 2950, with five of these screens in front of Lantern night. The store shows it at the head of the page and in the search results, from iOS 27 on, and cuts its edges. The Mac page has no such picture. Add `phone` or `mac`, and then languages, to make a part of them. The script needs Node.js 22, Chrome, and the simulator of an iPhone 16 Pro Max. For a Mac, it opens windows on your screen, so leave the computer alone for these minutes.
 

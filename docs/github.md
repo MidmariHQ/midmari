@@ -23,7 +23,7 @@ The organization is `MidmariHQ`, on the Free plan.
 | `Checks` | With a pull request that changes more than the docs | `make check` and pictures on Linux, and clippy on Windows |
 | `Weekly` | On Monday, or by hand | `make check` on macOS, Linux, and Windows. It saves the caches that the pull requests read |
 | `Release` | With a push to `main`, or by hand for a trial | See [Release](release.md) |
-| `Stores` | By hand | Builds the app for the iPhone or the Mac, and sends it to App Store Connect. See [Release](release.md#send-the-app-to-the-app-store) |
+| `Stores` | With each release, or by hand | Builds the apps for the iPhone and the Mac, sends them to App Store Connect, and makes their versions there. By hand, it can also send the versions to the review. See [Release](release.md#send-the-app-to-the-app-store) |
 
 A private repository on the Free plan has $12 of computer time a month and 500 MB for the files of a run. A minute on macOS costs about ten times as much as one on Linux. So macOS runs once a week, and a run keeps its files for one to three days.
 

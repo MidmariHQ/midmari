@@ -2,6 +2,7 @@
 # Carries the keys for Apple between the folder secrets/ios and the secrets of the repository on GitHub.
 # Usage: scripts/apple-secrets.sh send      from the folder to GitHub
 #        scripts/apple-secrets.sh unpack    from the environment of a workflow to the folder
+#        scripts/apple-secrets.sh unpack APP_STORE_CONNECT    only the secrets whose names start so
 # It never shows a value.
 set -eu
 cd "$(dirname "$0")/.."
@@ -29,6 +30,7 @@ case "${1:-}" in
         done
         ;;
     unpack)
+        list=$(echo "$list" | grep "^${2:-}")
         for name in $(echo "$list" | cut -d ' ' -f 1); do
             [ -n "$(printenv "$name")" ] || missing="$missing $name"
         done

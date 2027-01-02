@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds Midmari.app for an iPhone. With `run`, it installs and opens the app on the connected one.
 # With `store`, it builds Midmari.ipa for the App Store, and needs scripts/with-apple-keys.sh before it.
+# MIDMARI_BUILD is the number of that build. Without it, the time gives one.
 # Needs Xcode, XcodeGen, and the target aarch64-apple-ios of Rust.
 # MIDMARI_APPLE_TEAM names the team that signs. Without it, the team of the development certificate signs.
 # MIDMARI_APP_ID gives the app another ID than the one for tests.
@@ -42,7 +43,7 @@ if [ "$1" = store ]; then
         CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$MIDMARI_STORE_IDENTITY" \
         MIDMARI_PROFILE="Midmari App Store" MIDMARI_LASTING_PROFILE="Midmari Lasting App Store" \
         DEVELOPMENT_TEAM="$MIDMARI_APPLE_TEAM" MARKETING_VERSION="$version" \
-        CURRENT_PROJECT_VERSION="$(date -u +%Y%m%d%H%M)" archive
+        CURRENT_PROJECT_VERSION="${MIDMARI_BUILD:-$(date -u +%Y%m%d%H%M)}" archive
     plutil -create xml1 "$options"
     plutil -insert method -string app-store-connect "$options"
     plutil -insert signingStyle -string manual "$options"
