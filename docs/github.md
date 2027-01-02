@@ -156,22 +156,24 @@ The workflow `Pages` of `midmarihq.github.io` puts the website online after each
 gh api -X POST repos/MidmariHQ/midmarihq.github.io/pages -f build_type=workflow
 ```
 
-The website has the address `midmari.rekiba.me`. GitHub then serves `packages` at `midmari.rekiba.me/packages`, and sends each visitor of `midmarihq.github.io` to the new address. Do these steps in this order, so nobody else can take the address in between:
+The website has the address `midmari.rekiba.me`, and the downloads in `packages` have `apps.midmari.rekiba.me`. GitHub sends each visitor of `midmarihq.github.io` to these addresses. Do these steps in this order, so nobody else can take the address in between:
 
-1. On the page of the organization, under Settings, then Pages, add the domain `rekiba.me`. Put the TXT record that GitHub shows into the DNS of the domain, leave it there, and press "Verify".
-2. Give the website its address:
+1. On the page of the organization, under Settings, then Pages, add the domain `rekiba.me`, and then `midmari.rekiba.me`, because each one covers only the names directly below it. Put the TXT record that GitHub shows for each into the DNS, leave it there, and press "Verify".
+2. Give each site its address:
    ```sh
    gh api -X PUT repos/MidmariHQ/midmarihq.github.io/pages -f cname=midmari.rekiba.me
+   gh api -X PUT repos/MidmariHQ/packages/pages -f cname=apps.midmari.rekiba.me
    ```
-3. In the DNS of the domain, add a CNAME record with the name `midmari` and the target `midmarihq.github.io`. In Cloudflare, set it to "DNS only", because GitHub gets the certificate itself.
-4. When GitHub has the certificate, which can take a day, turn on HTTPS. The commands that install Midmari need it:
+3. In the DNS of the domain, add two CNAME records, with the names `midmari` and `apps.midmari`. Both have the target `midmarihq.github.io`. In Cloudflare, set them to "DNS only", because GitHub gets the certificate itself.
+4. When GitHub has the certificate, which can take a day, turn on HTTPS. The commands that install Midmari need it, and so do the downloads:
    ```sh
    gh api -X PUT repos/MidmariHQ/midmarihq.github.io/pages -F https_enforced=true
+   gh api -X PUT repos/MidmariHQ/packages/pages -F https_enforced=true
    ```
 
-## The Linux repositories
+## The downloads
 
-The workflow `Linux repository` of `packages` builds them after each release. Do this before the first release:
+The workflow `Downloads` of `packages` puts the files of each release on `apps.midmari.rekiba.me`, and builds the Linux repositories there. Do this before the first release:
 
 1. Turn on GitHub Pages, and let a release put files there. Without the second command, only `main` can:
    ```sh

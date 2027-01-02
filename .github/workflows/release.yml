@@ -88,7 +88,7 @@ jobs:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
       - run: scripts/with-apple-keys.sh make installer
-      # The name has no version, so releases/latest/download/<name> always gives the newest file. The website links to it.
+      # The name has no version, so apps.midmari.rekiba.me/<name> always gives the newest file. The website links to it.
       - name: Name the file
         run: |
           mkdir release

@@ -21,7 +21,7 @@ For Linux, it has four files, each for Intel and for ARM:
 | `.pkg.tar.zst` | Arch Linux and systems based on it | A system that is up to date |
 | `.AppImage` | Other Linux systems, or use without an installation | glibc 2.35 or newer, and the usual desktop libraries |
 
-Three repositories have the same packages, for APT, DNF, and Zypper. With one of them, Midmari updates with the rest of the system. The [install page](https://github.com/MidmariHQ/packages#install) has the commands. [Decision 0032](adr/0032-linux-repositories.md) says why Arch has none.
+Three repositories have the same packages, for APT, DNF, and Zypper. With one of them, Midmari updates with the rest of the system. The [install page](https://github.com/MidmariHQ/packages#install) has the commands. [Decision 0034](adr/0034-downloads-on-pages.md) says why Arch has none.
 
 A package brings the libraries that it needs from the system. An AppImage uses the ones that are there, as every desktop has them.
 
@@ -29,7 +29,7 @@ For Windows 11, it has one installer. It installs for one person, without an adm
 
 `SHA256SUMS` has the checksum of each file.
 
-The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `https://github.com/MidmariHQ/packages/releases/latest/download/` and the name always give the newest file, and the website links to it.
+The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `https://apps.midmari.rekiba.me/` and the name always give the newest file, and the website links to it. `newest.json` beside them has the version and the size of each file.
 
 ## Make a release
 
@@ -37,7 +37,7 @@ The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `h
 2. Merge the pull request of release-please. It sets the version and writes `CHANGELOG.md`, which is for this repository only.
 3. The workflow `Release` builds the files and puts them in a draft of the public repository. The draft becomes public when the files for Windows and Linux are there.
 4. The workflow writes the new version and its checksums into `Casks/midmari.rb` of [MidmariHQ/homebrew-tap](https://github.com/MidmariHQ/homebrew-tap), with `scripts/cask.sh`. A trial leaves the cask as it is.
-5. The new release starts the workflow `Linux repository` of `packages`. It builds the repositories from the three newest releases, signs them, and puts them on `midmari.rekiba.me/packages`.
+5. The new release starts the workflow `Downloads` of `packages`. It puts the files on `apps.midmari.rekiba.me`, with the signed Linux repositories from the two newest releases. A new text of a release starts it too, so a file for a Mac that comes later gets there.
 
 The same merge starts the workflow `Stores`, which [sends the apps to the App Store](#send-the-app-to-the-app-store).
 
