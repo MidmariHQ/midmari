@@ -26,5 +26,5 @@ For an awake screen, the app first asks `org.freedesktop.ScreenSaver`, which mos
 ## Where
 
 - `crates/adapters/src/platform/linux_desktop.rs` and `linux.rs`
-- `scripts/package.sh`, `assets/nfpm.yaml`, and the job `package` in `.github/workflows/release.yml`
+- `scripts/package.sh`, `assets/nfpm.yaml`, and the job `linux` in `.github/workflows/release.yml`
 - [Release](../release.md#check-a-release-on-linux)

@@ -50,8 +50,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-  # A release made by a workflow starts no other workflow, so the bundle is built here.
-  bundle:
+  # A release made by a workflow starts no other workflow, so the files are built here.
+  mac:
     needs: version
     if: needs.version.outputs.builds == 'true'
     runs-on: macos-15
@@ -101,13 +101,16 @@ jobs:
           retention-days: 1
 
   # The oldest Ubuntu that still gets updates, because the package runs on this version and newer ones.
-  package:
+  linux:
+    name: linux (${{ matrix.chip }})
     needs: version
     if: needs.version.outputs.builds == 'true'
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-22.04-arm]
+        include:
+          - { os: ubuntu-22.04, chip: x86_64 }
+          - { os: ubuntu-22.04-arm, chip: aarch64 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     permissions:
@@ -186,8 +189,8 @@ jobs:
   # others go out, and a run of the failed jobs again adds it.
   # Octo STS gives a token for that repository only, for one hour.
   publish:
-    needs: [version, bundle, package, windows]
-    if: ${{ !cancelled() && needs.package.result == 'success' && needs.windows.result == 'success' }}
+    needs: [version, mac, linux, windows]
+    if: ${{ !cancelled() && needs.linux.result == 'success' && needs.windows.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -248,7 +251,7 @@ jobs:
   # Homebrew reads the newest version from the public repository homebrew-tap, which has its own rule for a token.
   # The cask has the file for a Mac, so it waits for that one.
   cask:
-    needs: [version, bundle, publish]
+    needs: [version, mac, publish]
     if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
