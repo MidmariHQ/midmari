@@ -1,4 +1,5 @@
 // Makes the pictures for the App Store, for an iPhone and a Mac, in each language of assets/store.
+// With the pictures of the iPhone comes the wide one for the head of the store page and the search results.
 // It needs macOS with Xcode, a simulator of the iPhone 16 Pro Max, and Chrome, and opens windows on the screen.
 //
 //     node scripts/store-pictures.mjs folder [phone|mac|all] [language ...]
@@ -161,9 +162,39 @@ img { display: block; width: 100% }
 <div class="frame"><img src="file://${work}/${kind}-${language}-${screen}.png">${small ? "" : '<div class="bar"><i></i><i></i><i></i>Midmari</div>'}</div>`;
 }
 
+// The screens in the wide picture: how far the middle of each phone is from the middle of the picture, and its width.
+const HEADER = { day: [-1950, 760], stats: [1950, 760], training: [-1070, 890], treadmill: [1070, 890], work: [0, 1040] };
+
+// The store cuts the edges of the wide picture. The timer of the phone in the middle stands in the part that always stays.
+function header(language) {
+  const mockup = readFileSync("design/mockup.html", "utf8");
+  const painters = mockup.slice(mockup.indexOf("/* the brushes that the painted scenes share"), mockup.indexOf("const lift=(H,calm)"));
+  const phones = Object.entries(HEADER).map(([screen, [x, width]]) => {
+    const left = 2622 + (language === "ar" ? -x : x) - width / 2;
+    const top = 1475 - 0.452 * width * (2868 / 1320);
+    return `<div class="frame" style="left:${left}px;top:${top}px;width:${width}px;border-radius:${width * 0.135}px"><img src="file://${work}/phone-${language}-${screen}.png"></div>`;
+  });
+  return `<!doctype html><meta charset="utf-8"><style>
+* { margin: 0; box-sizing: border-box }
+body { overflow: hidden; background: #211f35 }
+canvas, img { display: block } img { width: 100% }
+.veil { position: absolute; inset: 0; background: linear-gradient(#1c1b3840, #1c1b3866) }
+.frame { position: absolute; overflow: hidden; border: 14px solid #0f0e1a; box-shadow: 0 0 0 4px #6b6894, 0 50px 150px #000b }
+</style><canvas width="5244" height="2950"></canvas><script>
+const TAU = Math.PI * 2;
+${painters.replace("cx=W*(wide?.42:.5)", "cx=W/2")}
+// The same numbers each time, so the picture is the same each time.
+let seed = 5;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const g = document.querySelector("canvas").getContext("2d");
+g.translate(0, -420);
+lanterns(g, random, 5244, 3850, false);
+</script><div class="veil"></div>${phones.join("")}`;
+}
+
 // Without pictures, it only measures the captions, which takes seconds and not minutes.
 async function frames(kind, pictures) {
-  const [width, height] = kind === "phone" ? [1320, 2868] : [2880, 1800];
+  const [width, height] = { phone: [1320, 2868], mac: [2880, 1800], header: [5244, 2950] }[kind];
   const chrome = spawn("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", "--remote-debugging-port=0", "--allow-file-access-from-files", `--user-data-dir=${join(work, "chrome")}`, "--no-first-run"]);
   try {
     const address = await new Promise((found) => {
@@ -198,15 +229,17 @@ async function frames(kind, pictures) {
     await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false }, sessionId);
     const images = pictures ? "...[...document.images].map((i) => i.decode())" : "";
     const ready = `Promise.all([document.fonts.ready, ${images}]).then(() => {
+      if (!document.querySelector("h1")) return true;
       const [text, box] = [document.querySelector("h1 span"), document.querySelector("h1")].map((e) => e.getBoundingClientRect());
       return text.height <= box.height && text.width <= innerWidth - 120 });`;
     const long = [];
     for (const language of languages) {
-      const to = join(out, texts[language].locale, kind);
+      const wide = kind === "header";
+      const to = join(out, texts[language].locale, wide ? "phone" : kind);
       mkdirSync(to, { recursive: true });
-      for (const [index, screen] of Object.keys(SCREENS).entries()) {
+      for (const [index, screen] of (wide ? ["header"] : Object.keys(SCREENS)).entries()) {
         const file = join(work, "page.html");
-        writeFileSync(file, page(kind, language, screen));
+        writeFileSync(file, wide ? header(language) : page(kind, language, screen));
         // A question to a page that is about to change gets no answer, so the new page must be there first.
         const arrived = new Promise((done) => (loaded = done));
         await send("Page.navigate", { url: `file://${file}` }, sessionId);
@@ -214,8 +247,9 @@ async function frames(kind, pictures) {
         const { result } = await send("Runtime.evaluate", { expression: ready, awaitPromise: true, returnByValue: true }, sessionId);
         if (result.value !== true) long.push(`${screen} in ${language}`);
         if (!pictures) continue;
-        const { data } = await send("Page.captureScreenshot", { format: "jpeg", quality: 93 }, sessionId);
-        writeFileSync(join(to, `${index + 1}-${screen}.jpg`), Buffer.from(data, "base64"));
+        // The store takes the wide picture only as a PNG.
+        const { data } = await send("Page.captureScreenshot", wide ? { format: "png" } : { format: "jpeg", quality: 93 }, sessionId);
+        writeFileSync(join(to, wide ? "header.png" : `${index + 1}-${screen}.jpg`), Buffer.from(data, "base64"));
       }
     }
     if (long.length) throw new Error(`These captions do not fit on a ${kind} picture: ${long.join(", ")}`);
@@ -231,6 +265,7 @@ try {
     await frames(kind, false);
     await take();
     await frames(kind, true);
+    if (kind === "phone") await frames("header", true);
   }
 } finally {
   rmSync(work, { recursive: true, force: true, maxRetries: 5 });
