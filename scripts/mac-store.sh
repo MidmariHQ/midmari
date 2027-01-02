@@ -1,5 +1,6 @@
 #!/bin/sh
 # Builds Midmari.pkg for the Mac App Store.
+# MIDMARI_BUILD is the number of the build. Without it, the time gives one.
 # Usage: scripts/with-apple-keys.sh scripts/mac-store.sh
 set -eu
 cd "$(dirname "$0")/.."
@@ -13,7 +14,7 @@ info=$app/Contents/Info.plist
 # The iPhone app has the same ID, so both are one app in the store.
 plutil -replace CFBundleIdentifier -string com.midmari.app "$info"
 # The store takes each number once, and a later one must be higher.
-plutil -replace CFBundleVersion -string "$(date -u +%Y%m%d%H%M)" "$info"
+plutil -replace CFBundleVersion -string "${MIDMARI_BUILD:-$(date -u +%Y%m%d%H%M)}" "$info"
 # The first macOS for which the store takes an app without code for Intel.
 plutil -replace LSMinimumSystemVersion -string 12.0 "$info"
 plutil -replace ITSAppUsesNonExemptEncryption -bool false "$info"

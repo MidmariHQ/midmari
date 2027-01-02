@@ -77,15 +77,34 @@ The iPhone app and the Mac app are one app in App Store Connect, with the ID `co
 | `make store-iphone` | `target/ios/store/Midmari.ipa` |
 | `make store-mac` | `target/release/bundle/store/Midmari.pkg` |
 
-Both let Apple check the file, and send nothing. With `WHAT=upload`, they send it. The workflow `Stores` does the same on GitHub, when you start it by hand.
+Both let Apple check the file, and send nothing.
 
-1. Send a build: `make store-iphone WHAT=upload`.
-2. Wait for the mail of Apple. Then install the build from TestFlight, and test it.
-3. In App Store Connect, choose the build for the version, and write what is new.
-4. Send the version to the review. Choose to release it by hand.
-5. Release it after the review.
+The workflow `Stores` sends a version, for the iPhone or for the Mac. Start it by hand on `main`, after the release:
 
-Nobody gets the app before step 5, except your testers in TestFlight.
+| `send` | What it does |
+|---|---|
+| `check` | Builds the app, and lets Apple check the file. It sends nothing |
+| `draft` | Sends the build to TestFlight, and waits for Apple to work on it. Then it makes the version of `Cargo.toml` in App Store Connect, or takes the open draft, and puts the build and the text about what is new into it |
+| `review` | Does the same, and sends the version to the review |
+
+1. From the second version on, write what is new for the people in each file of `assets/store`, as the next section says. Merge it to `main`.
+2. Start `Stores` with `draft`. Install the build from TestFlight, and test it.
+3. In App Store Connect, send the version to the review. Or start `Stores` with `review`, which sends a new build.
+4. Release it in App Store Connect after the review.
+
+Nobody gets the app before step 4, except your testers in TestFlight. Apple copies the texts and the pictures of the page from the version before.
+
+The workflow stops before the build when a version waits for the review or for its release, and when a language has no text about what is new.
+
+To do the same without GitHub, give the build a number, and use it twice:
+
+```sh
+export MIDMARI_BUILD=$(date -u +%Y%m%d%H%M)
+make store-iphone WHAT=upload
+scripts/store_version.py draft iphone "$MIDMARI_BUILD"
+```
+
+`scripts/store_version.py review iphone "$MIDMARI_BUILD"` also sends a build that is already in the version to the review. For the Mac, write `store-mac` and `mac`.
 
 The app from the Mac App Store runs in a sandbox. `assets/store.plist` lists what it may use, and a feature that needs more of the system needs a line there. Its data is in `~/Library/Containers/com.midmari.app`, apart from the data of the download.
 
@@ -94,6 +113,8 @@ The app from the Mac App Store runs in a sandbox. `assets/store.plist` lists wha
 ## The page in the App Store
 
 `assets/store` has one file for each language. It holds the name, the subtitle, the promo text, the keywords, and the description, and also the captions and the sample data of the pictures. Apple limits the name and the subtitle to 30 characters, the promo text to 170, the description to 4,000, and the keywords to 100 bytes. One Arabic or Russian letter takes two bytes, and one Hindi or Chinese letter three.
+
+`new` holds what is new, under the number of the version, in at most 4,000 characters: `"new": { "0.3.0": "…" }`. Apple takes no such text for the first version of an app, and asks for it in each later one.
 
 `node scripts/store-pictures.mjs folder` makes the pictures for each language: seven for an iPhone, of 1320 by 2868 pixels, and seven for a Mac, of 2880 by 1800. Each shows the real app, with the day of a person who uses it. For the iPhone it also makes `header.png`, of 5244 by 2950, with five of these screens in front of Lantern night. The store shows it at the head of the page and in the search results, from iOS 27 on, and cuts its edges. The Mac page has no such picture. Add `phone` or `mac`, and then languages, to make a part of them. The script needs Node.js 22, Chrome, and the simulator of an iPhone 16 Pro Max. For a Mac, it opens windows on your screen, so leave the computer alone for these minutes.
 

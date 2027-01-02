@@ -22,6 +22,7 @@ check: ## Check the format, the code, the tests, the dependencies, and their lic
 	cargo test --locked --workspace
 	cargo deny check
 	scripts/licenses.sh
+	python3 -B scripts/store_version_test.py
 
 fix: ## Format the code, and fix what clippy can fix
 	cargo clippy --workspace --all-targets --fix --allow-dirty --allow-staged

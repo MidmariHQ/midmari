@@ -25,7 +25,7 @@ The iPhone app and the Mac app share the ID `com.midmari.app` and one page in th
 
 ## Where
 
-- `scripts/with-apple-keys.sh`, `scripts/mac-store.sh`, `scripts/ios.sh`, and `scripts/app-store.sh`
+- `scripts/with-apple-keys.sh`, `scripts/mac-store.sh`, `scripts/ios.sh`, `scripts/app-store.sh`, and `scripts/store_version.py`
 - `assets/store.plist` and `assets/PrivacyInfo.xcprivacy`
 - `.github/workflows/stores.yml`
 - [Release](../release.md) and [GitHub](../github.md)

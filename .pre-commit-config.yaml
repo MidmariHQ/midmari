@@ -77,3 +77,9 @@ repos:
         entry: scripts/licenses.sh
         files: (^|/)Cargo\.(toml|lock)$|^about\.toml$|^assets/(notices\.txt|licenses\.hbs)$|^scripts/licenses\.sh$
         pass_filenames: false
+      - id: store-version
+        name: versions in the App Store
+        language: system
+        entry: python3 -B scripts/store_version_test.py
+        files: ^scripts/store_version(_test)?\.py$
+        pass_filenames: false

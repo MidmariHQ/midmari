@@ -1,6 +1,6 @@
 name: Stores
 
-# Sends a build to App Store Connect, by hand only. People get it after the owner releases it there.
+# Sends a version to App Store Connect, by hand only. People get it after the owner releases it there.
 on:
   workflow_dispatch:
     inputs:
@@ -9,10 +9,11 @@ on:
         type: choice
         options: [iphone, mac]
         default: iphone
-      upload:
-        description: Send it. Without this, Apple only checks it
-        type: boolean
-        default: false
+      send:
+        description: "check: Apple only checks the file. draft: TestFlight, and the version. review: also to the review"
+        type: choice
+        options: [check, draft, review]
+        default: check
 
 permissions: {}
 
@@ -20,9 +21,37 @@ concurrency:
   group: stores-${{ inputs.app }}
 
 jobs:
-  send:
+  # Finds out before the long build that the store would not take this version.
+  ready:
     # A build for the secrets starts only from the code on main.
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      build: ${{ steps.number.outputs.build }}
+    steps:
+      # The store takes each number once, and a later one must be higher.
+      - id: number
+        run: echo "build=$(date -u +%Y%m%d%H%M)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: inputs.send != 'check'
+        with:
+          persist-credentials: false
+      - name: Ask the store about this version
+        if: inputs.send != 'check'
+        run: |
+          scripts/apple-secrets.sh unpack APP_STORE_CONNECT
+          scripts/store_version.py ready "$APP"
+        env:
+          APP: ${{ inputs.app }}
+          APP_STORE_CONNECT_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+
+  build:
+    needs: ready
     # The store takes an app only from a recent Xcode, and macos-15 has an older one.
     runs-on: macos-26
     timeout-minutes: 60
@@ -61,5 +90,30 @@ jobs:
       - name: Build it, and send it
         env:
           APP: ${{ inputs.app }}
-          WHAT: ${{ inputs.upload && 'upload' || 'check' }}
+          WHAT: ${{ inputs.send == 'check' && 'check' || 'upload' }}
+          MIDMARI_BUILD: ${{ needs.ready.outputs.build }}
         run: make "store-$APP" WHAT="$WHAT"
+
+  # Apple works on a build for some minutes, and waiting on Linux costs a tenth of waiting on macOS.
+  version:
+    if: inputs.send != 'check'
+    needs: [ready, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Put the build into its version
+        run: |
+          scripts/apple-secrets.sh unpack APP_STORE_CONNECT
+          scripts/store_version.py "$SEND" "$APP" "$BUILD"
+        env:
+          APP: ${{ inputs.app }}
+          SEND: ${{ inputs.send }}
+          BUILD: ${{ needs.ready.outputs.build }}
+          APP_STORE_CONNECT_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
