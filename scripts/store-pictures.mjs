@@ -125,6 +125,8 @@ for w in CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as! [[String:
             await sleep(0.5);
           }
           await wait(screen);
+          // A window opens close to a full second, when the last digit rolls.
+          await sleep(0.45);
           const window = find();
           run("screencapture", "-x", "-o", `-l${window}`, join(work, `mac-${language}-${name}.png`));
         } finally {
