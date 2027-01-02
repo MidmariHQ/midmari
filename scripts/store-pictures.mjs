@@ -20,7 +20,7 @@ const work = mkdtempSync(join(tmpdir(), "midmari-store-"));
 const run = (name, ...args) => execFileSync(name, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 const sleep = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
 // The belt of the sample treadmill needs some seconds until it has its speed.
-const wait = (screen) => sleep(screen === "treadmill" ? 11 : 3.4);
+const wait = (screen) => sleep(screen === "treadmill" ? 15 : 3.4);
 
 // Each screen with the scene behind its frame. A Mac shows its scenes beside a dark window, so it shows one in use.
 const SCREENS = {

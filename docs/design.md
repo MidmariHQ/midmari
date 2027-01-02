@@ -47,7 +47,6 @@ A control has the same shape, size, and states on every screen. It looks the sam
 - A screen of the bar always opens at its start: at its top, with no entry, routine, or session open. A change that you made there stays. Stats keeps its range and its category.
 - Back, Skip, 1 minute, and Stop are four equal tiles, each with an icon and a word.
 - While a session is open, a lock stands beside the button for the theme. A window under 360 pixels of width has room for the lock only. On a locked screen, one wide tile with the words "Hold to unlock" takes the place of the four, and the bar and the buttons of the header go. The hexagon stays while the session runs, because it pauses. The tile fills with coral for the second that a person holds it. A key can hold it too, and a screen reader opens it with one action.
-- Chips over the ring show each kind of step with its share of the session, such as "Work 1 h 15 min". When they do not fit, two chips and a count stand for the rest.
 - Hover, press, focus, and disabled each look different. A ring in the color of the text marks the control that has the focus.
 - A click anywhere on the row of a switch turns it on or off. A switch is coral when it is on.
 - A text field and a drop-down list have the same box.
@@ -106,17 +105,27 @@ During a step with a speed, a small running track stands inside the ring, under 
 
 Hexa is the character of the app, and of the website. Its head is the hexagon of the start button, and its eyes are the two bars of a pause sign. It wears a cream shirt, berry trousers, and cream shoes.
 
-| Pose | Where |
-|---|---|
-| Waves | In the ring of Welcome, and on Stats before the first session |
-| Cheers | In the ring when a session finishes |
-| Rests with a cup | In the list of tasks when it is empty |
-| Scratches its head | When the history cannot be read |
+It stands in the ring over the time, and does what the person does.
 
-- Hexa never stands beside a running timer, or in a warning. The mini window and the full screen have none.
+| Pose | When | Movement |
+|---|---|---|
+| Waves | Before a session, in the time to get ready, in Welcome, in About, and on Stats before the first session | The arm swings, and the head goes with it |
+| Works | Focus in a routine for work | The hands type behind a laptop, and the eyes glide along the text |
+| Studies | Focus in a routine for study | The eyes follow two lines of a book, and a page turns |
+| Trains | Focus in a routine for training | One dumbbell goes up while the other one comes down |
+| Walks | A step with a speed | Steps, with the arms against the legs |
+| Runs | A step with a speed over 5 km/h | Longer steps, with a moment in the air |
+| Rests | Rest, and the list of tasks when it is empty | A cup goes up for a sip, and down |
+| Cheers | The end of a session | A jump, while confetti falls |
+| Scratches its head | When the history cannot be read | The hand moves at the head |
+
+- Each movement belongs to its pose. The feet and the hips stay still when the legs have nothing to do. Only "cheers" jumps.
+- Hexa stands still in a pause, on a computer that runs on its battery, with reduced motion, and in the row of About. When no session runs, it stops after 12 seconds.
+- A ring under 230 pixels has no Hexa, because the digits need the room. Neither has one under 300 pixels with a lap track, the mini window, or the full screen.
+- Hexa never stands in a warning.
 - Its head and its arms are coral in every pose and in both themes.
-- It hops a few times when it appears. With reduced motion it stands still.
 - The words beside Hexa say everything, so a screen reader skips the drawing.
+- `design/hexa/draw.mjs` draws every pose from its joints. [The design system](../design/README.md) has the raw files and samples.
 
 ## Motion
 
@@ -139,6 +148,7 @@ Hexa is the character of the app, and of the website. Its head is the hexagon of
 | Stats open | The bars grow |
 | Session finished opens | The goal ring fills |
 | A first routine is chosen | Its ring draws itself |
+| Hexa shows | It moves in its pose, 20 pictures a second |
 
 Big motion belongs to the start, the change of a step, and the finish. Focus stays quiet.
 

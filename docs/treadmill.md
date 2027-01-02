@@ -17,7 +17,7 @@ The app writes a command to the control point, characteristic `2AD9` of service 
 
 The standard also has commands for incline, resistance, power, heart rate, and targets such as distance. A treadmill lists the ones it accepts in characteristic `2ACC`. The app sends only the commands in the table.
 
-A treadmill can jump to a new speed in less than a second. So the app goes there in steps of 0.3 km/h, four in a second: from 1 to 4 km/h in about 3 seconds. The last step is smaller when it has to be, so the belt comes to exactly the speed that you chose and never passes it. This holds at a start and at each new step, for a faster and for a slower belt. A stop goes out at once. When the treadmill refuses a speed on the way, the app sends the speed of the step.
+A treadmill can jump to a new speed in less than a second. So the app goes there in steps of 0.2 km/h, four in a second: from 1 to 4 km/h in about 4 seconds. The last step is smaller when it has to be, so the belt comes to exactly the speed that you chose and never passes it. This holds at a start and at each new step, for a faster and for a slower belt. A stop goes out at once. When the treadmill refuses a speed on the way, the app sends the speed of the step.
 
 While you hold a speed button, the app sends only the newest speed, after the treadmill has answered the one before. A stop goes ahead of a new speed.
 

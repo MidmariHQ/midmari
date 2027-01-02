@@ -1,20 +1,50 @@
 import { Theme } from "../theme/theme.slint";
-
-export enum Pose { waves, cheers, rests, puzzled }
+import { Pose, Frames, HexaFrames } from "../hexa/frames.slint";
 
 // The character of the app. The words beside it say everything, so a screen reader skips it.
 export component Hexa inherits Rectangle {
     in property <Pose> pose;
-    property <int> beat;
+    // For a small place, such as a row in a list, or while nothing happens.
+    in property <bool> still;
+    // Hexa stops after this many ticks, where a screen can stay open for hours. 0 for never.
+    in property <int> most;
+    property <int> ticks;
+    property <Frames> frames: HexaFrames.of(root.pose);
+    property <int> cell: root.frames.cells[mod(root.ticks, root.frames.cells.length)];
+    // A cell is square, and 200 units wide. Whole pixels keep every cell in the same place.
+    property <length> side: round(root.width / 1px) * 1px;
+    property <length> unit: root.side / 200;
     height: root.width * 0.96;
-    // A few hops when it appears. Then it stands still, so a window left open draws nothing.
-    Timer { interval: 50ms; running: !Theme.less-motion && root.beat < 88; triggered => { root.beat += 1; } }
-    Image {
-        width: root.width; height: root.height;
-        y: Theme.less-motion ? 0px : -root.width * 0.05 * abs(sin(root.beat * 180deg / 22));
-        source: root.pose == Pose.waves ? @image-url("../hexa/waves.svg")
-            : root.pose == Pose.cheers ? @image-url("../hexa/cheers.svg")
-            : root.pose == Pose.rests ? @image-url("../hexa/rests.svg") : @image-url("../hexa/puzzled.svg");
-        accessible-role: none;
+    changed pose => { root.ticks = 0; }
+    Timer { interval: 50ms; running: !root.still && !Theme.less-motion && (root.most == 0 || root.ticks < root.most); triggered => { root.ticks += 1; } }
+
+    // The sheet of the pose slides behind a window of one cell, so the drawing is made only once.
+    Rectangle {
+        x: 0; y: 0; width: root.side; height: root.side; clip: true;
+        Image {
+            x: -mod(root.cell, 4) * root.side; y: -floor(root.cell / 4) * root.side;
+            width: 4 * root.side; height: root.frames.rows * root.side;
+            source: root.frames.sheet;
+            accessible-role: none;
+        }
+    }
+    // The eyes that follow a text glide, in parts of a pixel.
+    for middle in root.frames.looks.length > 0 ? [90.7, 105.0] : []: Rectangle {
+        x: (middle + 0.715 * root.frames.looks[mod(root.ticks, root.frames.looks.length)] - self.width / 2 / root.unit) * root.unit;
+        y: 38.18 * root.unit; width: 4.58 * root.unit; height: 11.72 * root.unit;
+        border-radius: self.width / 2; background: #59213e;
+    }
+    if root.pose == Pose.cheers: Rectangle {
+        for piece in [
+            { x: 30, y: 48, turn: 24deg, from: 0.2, color: #ffd5bd }, { x: 44, y: 20, turn: -30deg, from: 0.8, color: #ef4b6c },
+            { x: 74, y: 4, turn: 10deg, from: 1.3, color: #f3a9c8 }, { x: 126, y: 4, turn: 70deg, from: 0.5, color: #ff8791 },
+            { x: 156, y: 18, turn: 35deg, from: 1.7, color: #ffd5bd }, { x: 172, y: 50, turn: -16deg, from: 1, color: #f3a9c8 },
+            { x: 24, y: 84, turn: 60deg, from: 1.5, color: #ef4b6c }, { x: 178, y: 86, turn: -50deg, from: 0.1, color: #ff8791 },
+        ]: Rectangle {
+            property <float> fall: (1 - cos((root.ticks / 20 + piece.from) / 2.4 * 360deg)) / 2;
+            x: (piece.x - 9 * self.fall * sin(piece.turn) - 4) * root.unit; y: (piece.y + 9 * self.fall * cos(piece.turn) - 2.3) * root.unit;
+            width: 8 * root.unit; height: 4.6 * root.unit; border-radius: self.height / 2;
+            background: piece.color; transform-rotation: piece.turn + 60deg * self.fall;
+        }
     }
 }

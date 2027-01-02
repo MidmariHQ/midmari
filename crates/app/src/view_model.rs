@@ -1,7 +1,7 @@
 //! Turns a session into the plain values that the window shows.
 
 use crate::words::{self, decimal, name, tr};
-use crate::{ArcData, Blocks, ChipData, DayBlock, HourMark, RingPaths, Role};
+use crate::{ArcData, Blocks, DayBlock, HourMark, Pose, RingPaths, Role};
 use midmari_adapters::platform::{Live, Round};
 use midmari_core::belt::Belt;
 use midmari_core::planner::{Gap, Taken};
@@ -26,6 +26,23 @@ pub fn role(kind: Kind) -> Role {
         Kind::Prepare => Role::Prepare,
         Kind::Focus => Role::Focus,
         Kind::Rest => Role::Rest,
+    }
+}
+
+/// The fastest walk, in km/h. Above it, Hexa runs.
+const WALK_TO: f64 = 5.0;
+
+/// Hexa does what the person does: it works, studies, trains, or rests. In a step with a speed, it walks or runs.
+pub fn pose(s: &Session, speed: Option<f64>) -> Pose {
+    match (s.state, s.step().kind, s.routine.category) {
+        (State::Finished, ..) => Pose::Cheers,
+        (State::Ready | State::Waiting, ..) | (_, Kind::Prepare, _) => Pose::Waves,
+        _ if speed.is_some_and(|speed| speed > WALK_TO) => Pose::Runs,
+        _ if speed.is_some() => Pose::Walks,
+        (_, Kind::Rest, _) => Pose::Rests,
+        (_, Kind::Focus, Category::Work) => Pose::Works,
+        (_, Kind::Focus, Category::Study) => Pose::Studies,
+        (_, Kind::Focus, Category::Training) => Pose::Trains,
     }
 }
 
@@ -206,24 +223,6 @@ pub fn lap(walked: impl IntoIterator<Item = (Kind, f64)> + Clone) -> [String; 2]
         from = to;
     }
     paths
-}
-
-/// One chip for each name of a step, with its share of the session.
-pub fn chips(s: &Session) -> Vec<ChipData> {
-    let mut sums: Vec<(&str, Kind, f64)> = Vec::new();
-    for step in &s.steps {
-        match sums.iter_mut().find(|x| x.0 == step.name) {
-            Some(x) => x.2 += step.secs,
-            None => sums.push((&step.name, step.kind, step.secs)),
-        }
-    }
-    sums.into_iter()
-        .map(|(step, kind, secs)| ChipData {
-            name: name(step),
-            time: span(secs),
-            role: role(kind),
-        })
-        .collect()
 }
 
 pub fn digits(secs: f64) -> [String; 4] {
@@ -516,6 +515,20 @@ mod tests {
     fn session(name: &str) -> Session {
         let mut all = presets().into_iter();
         Session::new(all.find(|r| r.name == name).expect("the preset exists"))
+    }
+
+    #[test]
+    fn hexa_does_what_the_person_does() {
+        let mut s = session("Training");
+        assert_eq!(pose(&s, None), Pose::Waves);
+        s.state = State::Running;
+        assert_eq!(pose(&s, None), Pose::Trains);
+        assert_eq!(pose(&s, Some(WALK_TO)), Pose::Walks);
+        assert_eq!(pose(&s, Some(WALK_TO + 0.1)), Pose::Runs);
+        s.index += 1;
+        assert_eq!(pose(&s, None), Pose::Rests);
+        s.state = State::Finished;
+        assert_eq!(pose(&s, Some(4.0)), Pose::Cheers);
     }
 
     #[test]

@@ -29,4 +29,5 @@ A flat shape is cheap to draw, and it is the same as a vector, in a small icon, 
 
 - [Design](../design.md#colors)
 - `ui/theme`, `ui/components`, `ui/hexa`, and `ui/scenes` in the `app` crate
+- `design`, with the raw files and the samples
 - `assets/icon.svg`, and the icons of the phones in `ios` and `android`

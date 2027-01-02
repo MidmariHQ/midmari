@@ -82,6 +82,12 @@ impl App {
         w.set_lap_marks(view::marks().into());
         let speed = self.belt.speed_of(s, s.index).unwrap_or_default();
         w.set_speed(tr!("{0} km/h", decimal(speed)));
+        // Without a connected treadmill, a person still walks in a step with a speed.
+        let moves = self
+            .belt
+            .speed_of(s, s.index)
+            .filter(|_| s.routine.treadmill);
+        w.set_pose(view::pose(s, moves));
         w.set_slowest(speed <= *self.belt.speeds().start());
         w.set_fastest(speed >= *self.belt.speeds().end());
         w.set_note("".into());
@@ -97,7 +103,6 @@ impl App {
                 }
             });
         }
-        w.set_chips(ModelRc::new(VecModel::from(view::chips(s))));
         let next = match s.state {
             State::Finished => match self.my_day().next(self.now()) {
                 Some((next, at)) => tr!("{0} is at {1}.", name(next), view::clock(at)),

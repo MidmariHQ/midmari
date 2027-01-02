@@ -16,10 +16,8 @@ impl World {
     fn new(name: &str) -> Self {
         let mut all = presets().into_iter();
         let mut routine = all.find(|r| r.name == name).expect("the preset exists");
-        // Faster than the preset, because a fast belt needs longer to change and to stop.
-        for step in routine.steps.iter_mut().filter(|step| step.name == "Fast") {
-            step.speed = Some(6.0);
-        }
+        // The fast step comes first, because a fast belt needs longer to change and to stop.
+        routine.steps.sort_by_key(|step| step.name == "Slow");
         let mut world = Self {
             s: Session::new(routine),
             belt: Belt {
@@ -98,7 +96,7 @@ fn the_time_of_a_step_begins_when_the_belt_moves() {
     w.run(20.0);
     assert_eq!(w.mill.speed, 6.0);
     assert!(w.s.left < 110.0);
-    assert_eq!(w.sent[..2], [Command::Start, Command::Speed(1.3)]);
+    assert_eq!(w.sent[..2], [Command::Start, Command::Speed(1.2)]);
     assert_eq!(w.sent.last(), Some(&Command::Speed(6.0)));
     assert_eq!(w.starts(), 1);
 }

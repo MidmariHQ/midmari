@@ -4,9 +4,9 @@ import { Ring, ArcData } from "../components/ring.slint";
 import { Digits } from "../components/digits.slint";
 import { Card, Label, Line, Keys } from "../components/base.slint";
 import { Tile, Pill, IconButton, WideButton, RoundButton, HexButton, SpeedButton, HoldButton } from "../components/buttons.slint";
-import { Chip, ChipData } from "../components/chip.slint";
 import { NavBar } from "../components/navigation.slint";
-import { Hexa, Pose } from "../components/hexa.slint";
+import { Hexa } from "../components/hexa.slint";
+import { Pose } from "../hexa/frames.slint";
 import { Summary, GoalNote, TaskNote } from "../components/summary.slint";
 import { Notice, Notices, NoticeCard } from "../components/notice.slint";
 import { Toast } from "../components/toast.slint";
@@ -37,7 +37,6 @@ export component TimerWindow inherits Window {
     in property <string> routine;
     in property <[string]> routines;
     in property <string> routine-info;
-    in property <[ChipData]> chips;
     in property <string> step;
     in property <string> m1: "0"; in property <string> m2: "0"; in property <string> s1: "0"; in property <string> s2: "0";
     in property <int> roll-count; in property <float> rolled: 1;
@@ -48,6 +47,8 @@ export component TimerWindow inherits Window {
     in property <string> note;
     in property <string> action;
     in property <Role> role: Role.focus;
+    /// What Hexa does in the ring.
+    in property <Pose> pose;
     in property <bool> ready; in property <bool> running; in property <bool> paused; in property <bool> waiting; in property <bool> finished;
     in property <[ArcData]> arcs;
     in property <[string]> waves;
@@ -183,6 +184,8 @@ export component TimerWindow inherits Window {
     // On every screen of a short window, the right half is the column of the bar, so the left half is free down to its end.
     property <length> half: root.short ? root.side-w + 40px : 0px;
     property <bool> live: root.running || root.paused || root.waiting;
+    // Hexa in the ring. In a small ring the digits need the room, and beside a lap track a little sooner.
+    property <bool> companion: !root.full && !root.mini && root.ring-size >= (root.walk ? 300px : 230px);
     property <color> step-color: Theme.of(root.role);
     property <color> step-word: Theme.word-of(root.role);
     animate step-color, step-word { duration: Theme.fade; }
@@ -213,9 +216,6 @@ export component TimerWindow inherits Window {
     property <bool> squeezed: root.short && root.summed && (root.summary > 100px || root.height < 346px);
     property <length> controls-h: (root.low ? 139px : 175px) + (root.short ? 0px : root.summary);
     property <length> below: root.safe-bottom + (root.low ? 80px + root.edge : 60px);
-    // The chips stand in the line of the title when it has room for them, so the ring keeps its size.
-    property <float> lifted: root.roomy && root.width - 56px - (root.wide && root.today ? 336px : 0px) >= 680px ? 1 : 0;
-    animate lifted { duration: Theme.slide; easing: ease-out; }
     // While a session goes on, the lock stands beside the button of the theme. A narrow window has room for the lock only.
     property <bool> both: root.live && root.col-w >= 320px;
     // What the buttons take: before and after a title in the middle, or at the end of the line.
@@ -223,7 +223,7 @@ export component TimerWindow inherits Window {
     property <length> after: root.tall ? 112px : 56px;
     property <length> button-room: (root.wide ? 166px : 110px) + (root.both ? 56px : 0px);
     property <length> ax: root.mini ? root.left : Theme.side(root.left, root.aw, root.width);
-    property <length> ay: root.mini ? 12px : root.short ? 16px + root.safe-top : root.full ? root.height * 4% + root.safe-top : root.top + 48px + 10px + 48px * (root.finished ? 0 : 1 - root.lifted);
+    property <length> ay: root.mini ? 12px : root.short ? 16px + root.safe-top : root.full ? root.height * 4% + root.safe-top : root.top + 48px + 10px;
     property <length> aw: root.mini ? 80px : root.short ? root.col-from - root.left - 34px : root.col-w;
     property <length> ah: root.mini ? root.height - 24px : root.short ? root.height - 32px - root.safe-top - root.safe-bottom : root.height - root.ay - root.below - root.controls-h - 10px;
     property <length> middle: root.ax + root.aw / 2;
@@ -367,8 +367,8 @@ export component TimerWindow inherits Window {
             x: ring.x + (ring.width - self.width) / 2;
             y: ring.y + (ring.height - self.preferred-height) / 2;
             height: self.preferred-height;
-            if root.finished && !root.full: HorizontalLayout { alignment: center; Hexa { width: ring.width * 0.3; pose: Pose.cheers; } }
-            Digits { m1: root.m1; m2: root.m2; s1: root.s1; s2: root.s2; roll-count: root.roll-count; rolled: root.rolled; size: ring.width * (root.walk ? 0.19 : root.finished && !root.full ? 0.17 : 0.224); pulse-count: root.pulse-count; }
+            if root.companion: HorizontalLayout { alignment: center; Hexa { width: ring.width * (root.walk ? 0.2 : 0.27); pose: root.pose; still: !root.home || root.greets || root.paused || root.saves-battery; most: root.running ? 0 : 240; } }
+            Digits { m1: root.m1; m2: root.m2; s1: root.s1; s2: root.s2; roll-count: root.roll-count; rolled: root.rolled; size: ring.width * (root.walk ? (root.companion ? 0.165 : 0.19) : root.companion ? 0.2 : 0.224); pulse-count: root.pulse-count; }
             Label { text: root.step; accessible-role: text; accessible-label: root.step; color: root.step-word; font-weight: 600; font-size: max(Theme.text-size, ring.width * 0.062); horizontal-alignment: center; }
             Label { text: root.ends == "" ? root.line1 : root.line1 + (ring.width < 230px ? "\n" : "    ") + root.ends; color: Theme.soft; font-size: max(Theme.note-size, ring.width * 0.041); horizontal-alignment: center; }
             if root.walk: HorizontalLayout {
@@ -376,7 +376,7 @@ export component TimerWindow inherits Window {
                 property <bool> buttons: root.live && !root.locked && ring.width >= 280px;
                 alignment: center; padding-top: ring.width * 0.012;
                 if buttons: SpeedButton { width: button; height: button; label: @tr("Slower, {}", root.speed); at-end: root.slowest; icon: "M5 10.8h14v2.4H5z"; step => { root.change-speed(-1); } }
-                VerticalLayout { alignment: center; Track { width: ring.width * 0.43; height: self.width / 2.12; dial: ring.width; marks: root.lap-marks; focus-part: root.lap-focus; rest-part: root.lap-rest; meters: root.lap-meters; } }
+                VerticalLayout { alignment: center; Track { width: ring.width * (root.companion ? 0.36 : 0.43); height: self.width / 2.12; dial: ring.width; marks: root.lap-marks; focus-part: root.lap-focus; rest-part: root.lap-rest; meters: root.lap-meters; } }
                 if buttons: SpeedButton { width: button; height: button; label: @tr("Faster, {}", root.speed); at-end: root.fastest; icon: "M10.8 5h2.4v5.8H19v2.4h-5.800V19h-2.400v-5.800H5v-2.400h5.800z"; step => { root.change-speed(1); } }
             }
             if root.dots > 0: HorizontalLayout {
@@ -395,7 +395,7 @@ export component TimerWindow inherits Window {
             x: root.col-x; y: root.top; height: 48px; width: root.col-w;
             Rectangle {
                 // A long title leaves the middle before it is cut.
-                property <length> room: parent.width - (root.portrait ? root.before + root.after : root.lifted > 0 ? parent.width / 2 + (root.col-w >= 960px ? 270px : root.both ? 190px : 170px) : root.button-room);
+                property <length> room: parent.width - (root.portrait ? root.before + root.after : root.button-room);
                 x: Theme.side(root.portrait ? clamp((parent.width - self.width) / 2, root.before, parent.width - root.after - self.width) : 0px, self.width, parent.width);
                 width: root.portrait ? min(max(title.preferred-width, info.preferred-width), self.room) : self.room;
                 title := Label { y: 1px; width: 100%; text: root.routine; color: Theme.ink; font-family: Theme.title-font; font-size: Theme.part-size; font-weight: 600; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
@@ -426,23 +426,6 @@ export component TimerWindow inherits Window {
                 clicked => { root.open-settings(); }
             }
         }
-        if !root.mini && !root.full && !root.finished && !(root.short && root.top + 100px > root.controls-y): Line {
-            cache-rendering-hint: true;
-            property <int> most: root.tall || (root.roomy && (root.lifted == 0 || root.col-w >= 960px)) ? 4 : root.short && root.col-w < 280px ? 1 : 2;
-            // In the line of the title, the chips make way for the buttons.
-            property <length> aside: max(0px, self.preferred-width / 2 + root.button-room + 6px - root.col-w / 2) * root.lifted;
-            x: root.col-x + (Theme.rtl ? self.aside : -self.aside); y: root.top + (root.short ? 56px : 62px - 55px * root.lifted); width: root.col-w; height: 34px; spacing: 8px;
-            alignment: root.short ? start : center;
-            for chip[k] in root.chips: Rectangle {
-                width: k < most ? c.preferred-width : 0px; visible: k < most;
-                c := Chip { data: chip; width: self.preferred-width; }
-            }
-            if root.chips.length > most: Card {
-                height: 34px; width: more.preferred-width + 24px; border-radius: 12px;
-                more := Label { text: "+" + (root.chips.length - most); color: Theme.ink; font-size: Theme.text-size; font-weight: 500; }
-            }
-        }
-
         // controls: first the next step or the wide button, then four equal tiles
         if !root.mini && !root.low: WideButton {
             width: min(300px, root.col-w); height: 64px;

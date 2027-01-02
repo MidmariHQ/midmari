@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Midmari</title>
+  <defs>
+    <clipPath id="plate"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <g clip-path="url(#plate)">
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="#552046"/>
+    <path fill="#802953" d="M80 754Q552 675 950 748V954H80Z"/>
+    <ellipse fill="#401830" cx="508" cy="796" rx="272" ry="50"/>
+    <path fill="none" stroke="#ef4b6c" stroke-width="76" d="M183 590C152 468 820 270 841 419"/>
+    <path fill="#ffd5bd" d="M473 210Q512 188 551 210L704 299Q741 321 741 364V548Q741 592 704 614L551 703Q512 725 473 703L320 614Q283 592 283 548V364Q283 321 320 299Z"/>
+    <path fill="#fff3d5" d="M473 210Q512 188 551 210L704 299Q720 308 727 320Q725 605 473 703L320 614Q283 592 283 548V364Q283 321 320 299Z"/>
+    <path stroke="#59213e" stroke-linecap="round" stroke-width="53" d="M434 378V468M563 378V468"/>
+    <path fill="none" stroke="#ff8791" stroke-width="76" d="M840.5 416C863 548 227 763 183 590L182 586"/>
+    <path fill="none" stroke="#ffd5bd" stroke-width="24" stroke-linecap="round" d="M229 617Q258 634 306 630"/>
+    <circle cx="709" cy="550" r="61" fill="#ef4b6c"/>
+    <circle cx="700" cy="540" r="53" fill="#ff8d9a"/>
+  </g>
+</svg>

@@ -97,8 +97,8 @@ impl Words {
                 Scene::AutumnForest,
                 4,
                 &[
-                    ("fast", Focus, 2.0, Some(5.0)),
                     ("slow", Rest, 2.0, Some(3.5)),
+                    ("fast", Focus, 2.0, Some(6.0)),
                 ],
             ),
             self.routine(
@@ -163,7 +163,11 @@ fn record(routine: &Routine, day: i32, minute: u32, minutes: f64) -> Record {
     routine.rounds = 1;
     let mut session = Session::new(routine.clone());
     (session.index, session.left) = (session.steps.len() - 1, 0.0);
-    let step = &mut session.steps[0];
+    let step = session
+        .steps
+        .iter_mut()
+        .find(|step| step.kind == Kind::Focus)
+        .expect("a step of focus");
     step.ran = minutes * 60.0;
     step.meters = step.speed.map_or(0.0, |v| v / 3.6 * step.ran);
     let mut record = Record {
@@ -264,7 +268,7 @@ fn open(app: &Controller, screen: &str, words: &Words) {
         "treadmill" => {
             app.load(&words.get("run"));
             app.use_sample(0.0, false);
-            place(app, 2, 86.0);
+            place(app, 3, 86.0);
             // Only a session that runs holds the treadmill, so this one starts as a person starts it.
             app.dial_belt();
         }

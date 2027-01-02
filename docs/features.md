@@ -28,7 +28,7 @@ These presets come with the app:
 | Lunges | 45s left leg, 45s right leg, 30s rest | 4 | 8m |
 | Pomodoro | 25m focus, 5m rest | 4 | 2h |
 | Study and recall | 20m read, 5m recall, 5m rest | 3 | 1h 30m |
-| Interval walk | 2m focus at 4 km/h, 2m rest at 3 km/h | 4 | 16m |
+| Interval walk | 2m rest at 3 km/h, 2m focus at 6 km/h | 4 | 16m |
 | Work and walk | 25m focus, 10m walk at 4 km/h | 3 | 1h 45m |
 
 The last two use the treadmill. The walk in "Work and walk" is a rest step with a speed. Their steps follow each other by themselves. You can change a step so that it waits for you.
@@ -65,7 +65,7 @@ A session is one run of a routine.
 
 ## Treadmill
 
-A routine can drive a treadmill that follows the Bluetooth standard for fitness machines. Each step sets the speed of the belt, such as 2 minutes at 4 km/h, then 2 minutes at 3 km/h.
+A routine can drive a treadmill that follows the Bluetooth standard for fitness machines. Each step sets the speed of the belt, such as 2 minutes at 3 km/h, then 2 minutes at 6 km/h.
 
 - Add a treadmill once, on the Treadmills page of the settings. The app reads its minimum and maximum speed, and offers only speeds between them.
 - Add more than one, such as one at home and one at work. Each has a name, and one of them is the default. The page also searches for new ones, and removes one after a question.
@@ -87,7 +87,7 @@ The belt moves under a person, so these rules always hold:
 - Both notices have a "Not yet" button. It keeps the belt still, also during the countdown, and the step waits for you.
 - The belt never starts by itself after sleep of the computer, a restart of the app, a stop on the treadmill, or a connection that went away while it moved. Then you press resume, or within 30 seconds of a pause, start on the treadmill.
 - When the connection goes away while the belt is still, the session goes on and the app connects again. The next walk then starts by itself, but only when the treadmill says that the belt is still. When the walk begins and the app is neither connected nor connecting, the step waits for you.
-- The belt starts at its minimum speed, and changes its speed little by little, by about 1 km/h each second, until it has exactly the speed of the step. It never goes past it. A stop does not wait for that.
+- The belt starts at its minimum speed, and changes its speed little by little, by 0.8 km/h each second, until it has exactly the speed of the step. It never goes past it. A stop does not wait for that.
 - The 3-2-1 countdown comes before each change of speed, and the screen shows the new speed.
 - A treadmill takes one connection, so only a session that runs holds it. Start and Resume connect. After Stop or the end, the app lets the treadmill go as soon as the belt is still. A pause keeps it for 30 seconds more, but not when you lock the phone or open another app. Then another device can use it. "Test" in the settings connects for a moment, and reads the speeds of the belt.
 - You set a maximum speed for each treadmill. It is 6 km/h until you change it. The speed buttons stop there.
