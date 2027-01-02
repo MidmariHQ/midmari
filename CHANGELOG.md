@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/MidmariHQ/midmari/compare/v0.2.0...v0.2.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **macos:** release the download without waiting for Apple ([#10](https://github.com/MidmariHQ/midmari/issues/10)) ([cc7cedc](https://github.com/MidmariHQ/midmari/commit/cc7cedc9afb6431be8ace159f6ddf92cb36b05ce))
+
 ## [0.2.0](https://github.com/MidmariHQ/midmari/compare/v0.1.0...v0.2.0) (2027-01-02)
 
 
