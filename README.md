@@ -35,7 +35,12 @@ It is not a calendar, a project management tool, or an app and website blocker.
 
 Midmari is closed source, and all rights are [reserved](LICENSE). The fonts, the recordings, and the libraries have their own licenses. See [Third-party parts](THIRD-PARTY.md).
 
-<a href="https://slint.dev"><img alt="Made with Slint" src="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-whitebg.png" height="80"></a>
+<a href="https://slint.dev">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-dark.svg">
+    <img alt="Made with Slint" src="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-light.svg" height="80">
+  </picture>
+</a>
 
 ## Docs
 
