@@ -63,8 +63,8 @@ jobs:
       fail-fast: false
       matrix:
         app: ${{ fromJSON(needs.ready.outputs.apps) }}
-    # The store takes an app only from a recent Xcode, and macos-15 has an older one.
-    runs-on: macos-26
+    # From April 2027 the store takes an iPhone app only from Xcode 27, and only this image has it.
+    runs-on: ${{ matrix.app == 'iphone' && 'xcode-27' || 'macos-26' }}
     timeout-minutes: 60
     permissions:
       contents: read
