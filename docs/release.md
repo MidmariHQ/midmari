@@ -41,7 +41,7 @@ The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `h
 
 The same merge starts the workflow `Stores`, which [sends the apps to the App Store](#send-the-app-to-the-app-store).
 
-The file for a Mac also waits for Apple to check it. When Apple refuses it or does not answer, the job `mac` fails, and the rest of the release goes out without it. The text of the release then says that the download for a Mac comes soon, and Homebrew keeps the version before. When Apple accepts files again, run the failed jobs of the workflow again on GitHub, within 30 days. They add the file, its checksum, and the cask. Do this only for the newest release, because the cask takes its version.
+The file for a Mac also goes to Apple for a check. When Apple does not answer within 15 minutes, or has not set up the account for these checks, the file goes out with its signature only, and the run shows a warning. macOS then stops the first start of a file from the website, and the help page says how to go on. Homebrew and the install command open the app without this step. When Apple finds a problem in the app, the job `mac` fails, and the rest of the release goes out without the file. The text of the release then says that the download for a Mac comes soon.
 
 The job `publish` stops when the version has no text, or when the variable `PUBLIC_REPOSITORY` is empty. Correct it, and run the failed jobs again on GitHub within a day. The builds stay.
 
@@ -70,7 +70,7 @@ macOS opens a downloaded app without a question only when its maker signed it an
 scripts/with-apple-keys.sh make installer
 ```
 
-`scripts/with-apple-keys.sh` puts the keys into a keychain of its own, runs the command, and takes them away again. `make installer` then signs the app, sends the file to Apple, and adds the answer to it. It waits for 15 minutes at most, and shows the reason when Apple refuses the file. Without the keys, the app has a signature that only your own computer trusts.
+`scripts/with-apple-keys.sh` puts the keys into a keychain of its own, runs the command, and takes them away again. `make installer` then signs the app, sends the file to Apple, and adds the answer to it. It waits for 15 minutes at most, and shows the reason when Apple does not accept the file. Without the keys, the app has a signature that only your own computer trusts.
 
 ## Send the app to the App Store
 
