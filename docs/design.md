@@ -27,7 +27,7 @@ Each color has a job, named after its role in Material Design 3. The values are 
 
 - The main button and the time marker take the role of the current step.
 - Words in a step color use the value that is readable on the page. The ring may use a brighter one.
-- Each category has an icon in a tinted circle: amber for Training, violet for Work, green for Study. Each group of Settings has an icon in the same style. The tint stays in the icon and its circle. Bars and rings keep the colors of focus and rest.
+- Each category has an icon in a tinted circle: amber for Training, violet for Work, green for Study. Each group of Settings has an icon in the same style. The tint stays in the icon, its circle, and the bar of its total in Stats. Other bars and rings keep the colors of focus and rest.
 - A scene never changes a role. A surface behind the words keeps them readable.
 
 ## Controls
@@ -239,7 +239,7 @@ My day is a list, from the first entry to the last. Each entry is a row: its sta
 
 Stats covers the last 7 or 30 days, and can go back in time. It counts back from today, so a new week does not start with an empty screen.
 
-- Focus is coral, as in the ring. A category has an icon, a filter, and a total, and its bar is coral too.
+- Focus is coral, as in the ring. A category has an icon, a filter, and a total, and the bar of the total has the color of the icon.
 - The colorful card has the total and the comparison with the days before. The chart follows, then three small cards: the average of the days with a session, the number of sessions, and the distance walked. With no walk, the third one shows the best day.
 - Each day is one bar. A short line over the bar shows the daily goal, on the days that count for it.
 - Each goal is a ring that fills, with its streak, and the icon of its category in the middle. A day or a week that is still open never breaks a streak.
