@@ -9,7 +9,8 @@ import { MillBook } from "../components/mills.slint";
 import { MillsPage, MillPage } from "treadmills.slint";
 import { Pill, RoundPill } from "../components/buttons.slint";
 import { Press, Icon, Label, Line, Keys } from "../components/base.slint";
-import { Hexa, Pose } from "../components/hexa.slint";
+import { Hexa } from "../components/hexa.slint";
+import { Pose } from "../hexa/frames.slint";
 import { Stepper } from "../controls/fields.slint";
 import { AppSwitch, AppSlider, AppField, AppList, AppAction } from "../controls/form.slint";
 
@@ -103,7 +104,7 @@ component AboutRow inherits Press {
     background: self.pressed ? Theme.ink.with-alpha(0.16) : self.hovered ? Theme.ink.with-alpha(0.08) : transparent;
     Line {
         padding-left: 14px; padding-right: 14px; spacing: 12px;
-        VerticalLayout { alignment: center; Hexa { width: 38px; pose: Pose.waves; } }
+        VerticalLayout { alignment: center; Hexa { width: 38px; pose: Pose.waves; still: true; } }
         VerticalLayout {
             alignment: center; spacing: 2px; horizontal-stretch: 1;
             Label { text: "Midmari \{SettingsPanel.version}"; color: Theme.ink; font-size: Theme.row-size; font-weight: 500; overflow: elide; accessible-role: none; }
