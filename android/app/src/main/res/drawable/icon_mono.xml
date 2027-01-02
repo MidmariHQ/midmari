@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The head of Hexa for an icon in one color. Android draws only its shape, so the eyes are holes. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <group
+        android:translateY="55">
+        <path
+            android:pathData="M473 210Q512 188 551 210L704 299Q741 321 741 364V548Q741 592 704 614L551 703Q512 725 473 703L320 614Q283 592 283 548V364Q283 321 320 299ZM406,378a28,28 0 1,1 56,0V468a28,28 0 1,1 -56,0ZM562,378a28,28 0 1,1 56,0V468a28,28 0 1,1 -56,0Z"
+            android:fillType="evenOdd"
+            android:fillColor="#FFFFFF" />
+    </group>
+</vector>
