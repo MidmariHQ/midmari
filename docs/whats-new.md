@@ -8,6 +8,7 @@ What each version brings, for the people who use Midmari. The release page shows
 - **Hexa:** a new character keeps you company in the ring. It works, studies, trains, walks, or runs with you, sips from a cup in a rest, and jumps for joy when you finish.
 - **Dark and light:** the button that switches between them stays there during a session, beside the lock.
 - **Today:** in a tall window, a button opens your day over the timer.
+- **Treadmill:** the belt changes its speed more gently, and the walk with intervals begins slow.
 - **Names:** the name of a routine has more room on a phone.
 
 ## 0.2.1
