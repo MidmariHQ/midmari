@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/MidmariHQ/midmari/compare/v0.1.0...v0.2.0) (2027-01-02)
+
+
+### Features
+
+* **stores:** make the wide picture for the head of the store page ([#5](https://github.com/MidmariHQ/midmari/issues/5)) ([2d9343a](https://github.com/MidmariHQ/midmari/commit/2d9343a9967b093eaef55f05c8972f6acfe6c176))
+
+
+### Bug Fixes
+
+* **windows:** build the installer on Windows, and speed up the workflows ([#2](https://github.com/MidmariHQ/midmari/issues/2)) ([02dd1d6](https://github.com/MidmariHQ/midmari/commit/02dd1d665e5177d593b08fdac6d6fe172cf01a55))
+
 ## 0.1.0 (2027-01-01)
 
 
