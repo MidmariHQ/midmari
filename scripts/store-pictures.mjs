@@ -147,13 +147,13 @@ function page(kind, language, screen) {
 @font-face { font-family: Latin; src: url("${ui}/theme/UbuntuSans.ttf"); font-weight: 100 900 }
 @font-face { font-family: Own; src: url("${ui}/theme/${FONTS[language] ?? "UbuntuSans"}.ttf"); font-weight: 100 900 }
 * { margin: 0; box-sizing: border-box }
-body { overflow: hidden; background: #211f35; color: #f4f3fb; font-family: ${latin ? "" : "Own,"} Latin }
+body { overflow: hidden; background: #2a0f24; color: #fff6e6; font-family: ${latin ? "" : "Own,"} Latin }
 .scene { position: absolute; inset: -60px; background: url("${ui}/scenes/${scene}${shape}-dark.jpg") center/cover; filter: blur(15px) saturate(1.1) }
-.veil { position: absolute; inset: 0; background: linear-gradient(#211f35e6, #211f3599 22%, #211f3540) }
+.veil { position: absolute; inset: 0; background: linear-gradient(#2a0f24e6, #2a0f2499 22%, #2a0f2440) }
 h1 { position: absolute; inset-inline: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: ${latin ? 1.12 : 1.3}; text-wrap: balance; word-break: keep-all;
   ${small ? "top: 110px; height: 370px; padding: 0 80px; font-size: 118px" : "top: 86px; height: 170px; padding: 0 160px; font-size: 104px"} }
 .frame { position: absolute; left: 50%; translate: -50% 0; overflow: hidden;
-  ${small ? "top: 540px; width: 1120px; border-radius: 150px; border: 14px solid #0f0e1a; box-shadow: 0 0 0 3px #6b6894, 0 60px 140px #0009" : "top: 292px; width: 2140px; border-radius: 24px; box-shadow: 0 50px 130px #000a"} }
+  ${small ? "top: 540px; width: 1120px; border-radius: 150px; border: 14px solid #1a0815; box-shadow: 0 0 0 3px #9a5f86, 0 60px 140px #0009" : "top: 292px; width: 2140px; border-radius: 24px; box-shadow: 0 50px 130px #000a"} }
 img { display: block; width: 100% }
 /* The title bar of a window in front. macOS dims the real one of each window behind another. */
 .bar { position: absolute; inset: 0 0 auto 0; height: 57px; background: #262626; display: flex; align-items: center; gap: 15px; padding: 0 20px; direction: ltr; font: 600 24px Latin; color: #b9b9b9 }
@@ -176,10 +176,10 @@ function header(language) {
   });
   return `<!doctype html><meta charset="utf-8"><style>
 * { margin: 0; box-sizing: border-box }
-body { overflow: hidden; background: #211f35 }
+body { overflow: hidden; background: #2a0f24 }
 canvas, img { display: block } img { width: 100% }
-.veil { position: absolute; inset: 0; background: linear-gradient(#1c1b3840, #1c1b3866) }
-.frame { position: absolute; overflow: hidden; border: 14px solid #0f0e1a; box-shadow: 0 0 0 4px #6b6894, 0 50px 150px #000b }
+.veil { position: absolute; inset: 0; background: linear-gradient(#2a0f2440, #2a0f2466) }
+.frame { position: absolute; overflow: hidden; border: 14px solid #1a0815; box-shadow: 0 0 0 4px #9a5f86, 0 50px 150px #000b }
 </style><canvas width="5244" height="2950"></canvas><script>
 const TAU = Math.PI * 2;
 ${painters.replace("cx=W*(wide?.42:.5)", "cx=W/2")}

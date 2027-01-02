@@ -264,7 +264,7 @@ component SessionForm inherits VerticalLayout {
     TitleBar { title: Stats.name; to: @tr("Stats"); back => { Stats.leave(); } }
     Hero {
         height: 150px;
-        MiniRing { x: Theme.side(16px, self.width, parent.width); width: 104px; paths: Stats.ring; line: 6; focus-tint: #ffffff; rest-tint: #7df0f7; prepare-tint: #f3f59a; }
+        MiniRing { x: Theme.side(16px, self.width, parent.width); width: 104px; paths: Stats.ring; line: 6; focus-tint: Theme.berry-focus; rest-tint: Theme.berry-rest; prepare-tint: Theme.berry-prepare; }
         VerticalLayout {
             x: Theme.side(136px, self.width, parent.width); width: parent.width - 144px; alignment: center;
             Label { text: Stats.focus; color: white; font-size: Theme.number-size; font-weight: 700; overflow: elide; }

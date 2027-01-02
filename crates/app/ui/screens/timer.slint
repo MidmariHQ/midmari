@@ -343,8 +343,8 @@ export component TimerWindow inherits Window {
             width: ring.width * 2.7; height: self.width;
             x: root.middle - self.width / 2;
             y: root.ay + root.ah / 2 - self.height / 2;
-            tint: f ? (Theme.light ? #ffb08a : #ff7a3d) : (Theme.light ? #8fdce8 : #2fc6e0);
-            outer: f ? (Theme.light ? #ffcdb8 : #c44070) : (Theme.light ? #bfeaf0 : #4a5fd0);
+            tint: f ? (Theme.light ? #ff9aa4 : #ff6f7e) : (Theme.light ? #c98ab0 : #ffcf9e);
+            outer: f ? (Theme.light ? #ffcfc9 : #a03060) : (Theme.light ? #efd0e0 : #c07080);
             level: f == (root.role == Role.rest) ? 0 : root.ready || root.paused || root.waiting ? 0.35 : root.scene ? 0.6 : 1;
             opacity: root.breath;
         }
@@ -380,7 +380,7 @@ export component TimerWindow inherits Window {
                 alignment: center; spacing: dot * 0.8; padding-top: ring.width * 0.024;
                 for k in root.dots: Rectangle {
                     width: dot; height: self.width; border-radius: self.width / 2;
-                    background: k < root.round ? root.step-color : Theme.line;
+                    background: k < root.round ? root.step-color : Theme.ink.with-alpha(0.28);
                 }
             }
         }

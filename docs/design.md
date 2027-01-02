@@ -4,10 +4,9 @@ The app looks calm during focus and lively at the moments that matter. One ring 
 
 ## Style
 
-- The dark theme is deep indigo, with a soft glow behind the ring. The light theme keeps the same shapes, with white cards on a pale grey page.
+- The dark theme is deep plum, with a soft glow behind the ring. The light theme keeps the same shapes, with white cards on a cream page.
 - A card stands a little above the page: a faint light on its upper edge, and a soft shadow.
-- One card on a screen may be colorful: dark glass over two waves of orange and pink. The waves come out sharp behind two of its corners, and show soft through the glass. A thin light line marks its edge. It holds the most important thing on the screen: the summary of a routine, a message in My day, or the total in Stats. Its words are white, and so is the button of its first choice. It looks the same in both themes.
-- The soft waves are two small pictures, `glow-first.png` and `glow-last.png`. So the card costs no blur while the app draws, and nothing in it moves.
+- One card on a screen may be colorful: flat berry, with one darker curve at its foot. It holds the most important thing on the screen: the summary of a routine, a message in My day, or the total in Stats. Its words are white, and so is the button of its first choice. It looks the same in both themes.
 - Other content stands on flat cards, one for each topic, so a screen with a lot to read stays calm.
 - The time is the largest thing on the screen. Its digits all have the same width, so they do not jump.
 - The font is Ubuntu Sans. All its digits have the same width, so the words beside a number stand still while it changes.
@@ -16,19 +15,19 @@ The app looks calm during focus and lively at the moments that matter. One ring 
 
 ## Colors
 
-Each color has a job, named after its role in Material Design 3. The values are our own, and each theme has its own value for a role. See [decision 0007](adr/0007-own-look.md).
+Each color has a job, named after its role in Material Design 3. The values are our own, and each theme has its own value for a role. See [decision 0034](adr/0034-plum-look.md).
 
 | Role | Job |
 |---|---|
-| Primary | Focus: orange |
-| Tertiary | Rest and walking: cyan |
-| Secondary | Prepare: yellow |
+| Primary | Focus: coral |
+| Tertiary | Rest and walking: cream on the dark theme, plum on the light one |
+| Secondary | Prepare: lilac |
 | Error | A lost treadmill, and actions that delete data |
 | Surface levels | The page, a card, and a dialog, each one level above the other |
 
 - The main button and the time marker take the role of the current step.
 - Words in a step color use the value that is readable on the page. The ring may use a brighter one.
-- Each category has an icon in a tinted circle: pink for Training, violet for Work, green for Study. Each group of Settings has an icon in the same style. The tint stays in the icon and its circle. Bars and rings keep the colors of focus and rest.
+- Each category has an icon in a tinted circle: amber for Training, violet for Work, green for Study. Each group of Settings has an icon in the same style. The tint stays in the icon and its circle. Bars and rings keep the colors of focus and rest.
 - A scene never changes a role. A surface behind the words keeps them readable.
 
 ## Controls
@@ -45,10 +44,10 @@ A control has the same shape, size, and states on every screen. It looks the sam
 - A screen that opens over another one has an arrow at the top left that goes back, beside its title. The Escape key and the Back button of Android do the same. Changes stay.
 - A screen of the bar always opens at its start: at its top, with no entry, routine, or session open. A change that you made there stays. Stats keeps its range and its category.
 - Back, Skip, 1 minute, and Stop are four equal tiles, each with an icon and a word.
-- While a session is open, a lock stands in the place of the button for the theme. On a locked screen, one wide tile with the words "Hold to unlock" takes the place of the four, and the bar and the buttons of the header go. The hexagon stays while the session runs, because it pauses. The tile fills with orange for the second that a person holds it. A key can hold it too, and a screen reader opens it with one action.
+- While a session is open, a lock stands in the place of the button for the theme. On a locked screen, one wide tile with the words "Hold to unlock" takes the place of the four, and the bar and the buttons of the header go. The hexagon stays while the session runs, because it pauses. The tile fills with coral for the second that a person holds it. A key can hold it too, and a screen reader opens it with one action.
 - Chips over the ring show each kind of step with its share of the session, such as "Work 1 h 15 min". When they do not fit, two chips and a count stand for the rest.
 - Hover, press, focus, and disabled each look different. A ring in the color of the text marks the control that has the focus.
-- A click anywhere on the row of a switch turns it on or off. A switch is orange when it is on.
+- A click anywhere on the row of a switch turns it on or off. A switch is coral when it is on.
 - A text field and a drop-down list have the same box.
 - A drop-down list is as tall as its choices. It scrolls only when it has more than 12.
 - A control is at least 44 pixels high and wide to touch, and at least 40 pixels in a landscape window with a pointer.
@@ -103,7 +102,7 @@ During a step with a speed, a small running track stands inside the ring, under 
 
 ## Hexa
 
-Hexa is the character of the app: the raised start button with a face, arms, and legs. Its eyes are the two bars of a pause sign.
+Hexa is the character of the app, and of the website. Its head is the hexagon of the start button, and its eyes are the two bars of a pause sign. It wears a cream shirt, berry trousers, and cream shoes.
 
 | Pose | Where |
 |---|---|
@@ -113,8 +112,8 @@ Hexa is the character of the app: the raised start button with a face, arms, and
 | Scratches its head | When the history cannot be read |
 
 - Hexa never stands beside a running timer, or in a warning. The mini window and the full screen have none.
-- It is orange, and cyan when it rests, like the steps.
-- It moves a little: it bobs, waves, and blinks. With reduced motion it stands still.
+- Its head and its arms are coral in every pose and in both themes.
+- It hops a few times when it appears. With reduced motion it stands still.
 - The words beside Hexa say everything, so a screen reader skips the drawing.
 
 ## Motion
@@ -240,7 +239,7 @@ My day is a list, from the first entry to the last. Each entry is a row: its sta
 
 Stats covers the last 7 or 30 days, and can go back in time. It counts back from today, so a new week does not start with an empty screen.
 
-- Focus is orange, as in the ring. A category has an icon, a filter, and a total, and its bar is orange too.
+- Focus is coral, as in the ring. A category has an icon, a filter, and a total, and its bar is coral too.
 - The colorful card has the total and the comparison with the days before. The chart follows, then three small cards: the average of the days with a session, the number of sessions, and the distance walked. With no walk, the third one shows the best day.
 - Each day is one bar. A short line over the bar shows the daily goal, on the days that count for it.
 - Each goal is a ring that fills, with its streak, and the icon of its category in the middle. A day or a week that is still open never breaks a streak.
@@ -266,9 +265,9 @@ The panel is one page of groups, and each group has its own card. The scenes and
 
 - It lies over the whole window, and the screen under it waits. It says which routine moves the belt.
 - It has the same list as the page of the treadmills, with a round mark in place of the arrow. The default has the mark. The nearby treadmills stand under it.
-- "Use this treadmill" is the orange button. "Walk without a treadmill" and "Cancel" stand beside it. Without a treadmill in the list, the walk without one is the orange button.
+- "Use this treadmill" is the coral button. "Walk without a treadmill" and "Cancel" stand beside it. Without a treadmill in the list, the walk without one is the coral button.
 - While the belt moves, only its own treadmill can be used, and a line says why.
-- When Bluetooth waits for you, the nearby treadmills give way to one line that says why, with one button: "Continue" before the question of the system, or "Open settings". This is then the only orange button. The spinner comes back by itself when Bluetooth works.
+- When Bluetooth waits for you, the nearby treadmills give way to one line that says why, with one button: "Continue" before the question of the system, or "Open settings". This is then the only coral button. The spinner comes back by itself when Bluetooth works.
 - A session that runs goes on until the person answers. "Cancel" and Escape change nothing.
 - A problem of the belt shows over this question.
 
@@ -323,7 +322,7 @@ One design on both phones, so a session looks the same on the lock screen of eac
 
 - The countdown is the largest thing and stands in the center. The round and its dots stand under it, as on the timer screen. The step is at the start, and the next step at the end. The icon stands beside them, and Midmari with the name of the routine over them.
 - The line is the ring made straight: the steps of the current round, each with round ends and a small gap to the next. What is over has the color of its step, and the rest is gray, so the end of the color is the time.
-- Stop, pause, and skip are three round icons. Pause is orange and in the middle, and turns into a play sign in a pause. A screen reader says the words.
+- Stop, pause, and skip are three round icons. Pause is coral and in the middle, and turns into a play sign in a pause. A screen reader says the words.
 - The card is see-through, so the picture of the lock screen shows through it. On an iPhone it is the dark page, 80 percent solid in both themes. With less, the small words are hard to read on a white picture.
 - On Android the card is the see-through one of the system, with no second card in it. It is light or dark with the phone, and so are the colors of the words.
 - The line and the buttons run from left to right in every language. The words are mirrored for Arabic.

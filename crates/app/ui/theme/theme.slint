@@ -34,36 +34,45 @@ export global Theme {
     // The countdown looks the same in every language.
     out property <string> number-font: "Ubuntu Sans derivative Midmari";
 
-    out property <color> focus: light ? #c2410c : #ff8a4c;
-    out property <color> rest: light ? #0b7285 : #4be3ee;
-    out property <color> prepare: light ? #6b6a1c : #eef07c;
+    out property <color> focus: light ? #c92a4c : #ff8791;
+    out property <color> rest: light ? #552046 : #fff3d5;
+    out property <color> prepare: light ? #8a4a94 : #d9a7e0;
     // Words in the color of a step: readable on the page.
-    out property <color> focus-word: light ? #9a3208 : #ffb48a;
-    out property <color> rest-word: light ? #075e6e : #6ce9f2;
-    out property <color> page: light ? #f3f4fa : #2a2940;
-    out property <color> ink: light ? #1f1e33 : #f4f3fb;
-    out property <color> soft: light ? #4b4965 : #c9c7dc;
-    out property <color> line: light ? #cfd0e0 : #4c4a69;
-    out property <color> fill: light ? #2a25600f : #ffffff14;
-    out property <color> on-focus: light ? #ffffff : #2b0f00;
-    out property <color> on-rest: light ? #ffffff : #00252a;
-    out property <color> on-prepare: light ? #ffffff : #26260a;
-    out property <color> light-dot: light ? #1f1e33 : #ffffff;
-    out property <brush> card: light ? #ffffff : @linear-gradient(145deg, #454462, #353450);
-    out property <color> edge: light ? #1f1e330d : #ffffff14;
-    out property <color> shadow: light ? #1f1e3314 : #0000002b;
+    out property <color> focus-word: light ? #a81f3e : #ffb3b8;
+    out property <color> rest-word: light ? #552046 : #fff3d5;
+    out property <color> page: light ? #fff8f3 : #3a1732;
+    out property <color> ink: light ? #35152c : #fff6e6;
+    out property <color> soft: light ? #6b4560 : #e6c9d2;
+    out property <color> line: light ? #ecd2d0 : #6f3f60;
+    out property <color> fill: light ? #5520460f : #ffffff14;
+    out property <color> on-focus: light ? #ffffff : #43102a;
+    out property <color> on-rest: light ? #ffffff : #43102a;
+    out property <color> on-prepare: light ? #ffffff : #43102a;
+    out property <color> light-dot: light ? #35152c : #ffffff;
+    out property <brush> card: light ? #ffffff : @linear-gradient(145deg, #5f2d52, #4a2040);
+    out property <color> edge: light ? #35152c0d : #ffffff14;
+    out property <color> shadow: light ? #35152c14 : #0000002b;
     // The part of a slider that is still free.
-    out property <color> rail: light ? #e4e5f1 : #211f33;
+    out property <color> rail: light ? #f5e2de : #2a0f24;
     // A list that opens over the page.
-    out property <color> raised: light ? #ffffff : #403f5c;
+    out property <color> raised: light ? #ffffff : #613054;
     // A quiet card on the page.
-    out property <color> low: light ? #ffffff : #32314b;
-    out property <color> problem: light ? #b3142f : #ff9aa8;
+    out property <color> low: light ? #ffffff : #4a2040;
+    out property <color> problem: light ? #b3142f : #ffb0a0;
     // A layer between a scene and the words on it.
-    out property <color> veil: light ? #f3f4fa : #1e1d30;
+    out property <color> veil: light ? #fff8f3 : #2a0f24;
 
     // What lies over the page behind a dialog or the settings.
-    out property <color> shade: #0d0b1a99;
+    out property <color> shade: #1e081899;
+
+    // The berry card, the curve at its foot, and what stands on it. It is the same in both themes.
+    out property <color> berry: #802953;
+    out property <color> berry-foot: #681f48;
+    out property <color> berry-focus: #ff8791;
+    out property <color> berry-rest: #fff3d5;
+    out property <color> berry-prepare: #f0c9f4;
+    // Words on a white button.
+    out property <color> on-white: #35152c;
 
     // The sizes of words, from the smallest. A word in or under the ring grows with the ring.
     out property <length> tiny-size: 11px;
@@ -87,7 +96,7 @@ export global Theme {
 
     // Training, work, and study.
     public pure function of-category(category: int) -> color {
-        category == 0 ? (light ? #a62c78 : #f58ad0) : category == 1 ? (light ? #5b43c4 : #aea2ff) : (light ? #1b7043 : #7ddba3)
+        category == 0 ? (light ? #a04a12 : #ffb07a) : category == 1 ? (light ? #6a45b8 : #c9b0ff) : (light ? #1b7043 : #8fd6b0)
     }
 
     out property <duration> fade: less-motion ? 0ms : 800ms;

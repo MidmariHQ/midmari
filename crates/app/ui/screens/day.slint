@@ -75,7 +75,7 @@ component HeroPill inherits Press {
     height: 44px; border-radius: 22px; min-width: words.preferred-width + 24px;
     background: root.main ? white : root.hovered ? #00000070 : #00000047;
     opacity: root.pressed || (root.main && root.hovered) ? 0.88 : 1;
-    words := Label { text: root.label; color: root.main ? #1f1e33 : white; font-size: Theme.text-size; font-weight: 600; }
+    words := Label { text: root.label; color: root.main ? Theme.on-white : white; font-size: Theme.text-size; font-weight: 600; }
 }
 
 // One question at a time, with its answers.
@@ -249,7 +249,7 @@ component Entry inherits VerticalLayout {
     if MyDay.is-new: Segments { fill: true; choices: [@tr("Routine"), @tr("Meeting")]; current: MyDay.detail - 1; picked(n) => { MyDay.create(n); } }
     if MyDay.detail == 1: Hero {
         height: 136px;
-        MiniRing { x: Theme.side(16px, self.width, parent.width); width: 100px; paths: MyDay.ring; line: 6; focus-tint: #ffffff; rest-tint: #7df0f7; prepare-tint: #f3f59a; }
+        MiniRing { x: Theme.side(16px, self.width, parent.width); width: 100px; paths: MyDay.ring; line: 6; focus-tint: Theme.berry-focus; rest-tint: Theme.berry-rest; prepare-tint: Theme.berry-prepare; }
         VerticalLayout {
             x: Theme.side(132px, self.width, parent.width); width: parent.width - 140px; alignment: center;
             Label { text: MyDay.total; color: white; font-size: Theme.page-title-size; font-weight: 700; overflow: elide; }

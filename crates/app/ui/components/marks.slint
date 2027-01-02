@@ -50,55 +50,16 @@ export component Flat inherits Rectangle {
     drop-shadow-blur: Theme.light ? 18px : 0px; drop-shadow-offset-y: 6px; drop-shadow-color: Theme.light ? Theme.shadow : transparent;
 }
 
-// A wave of color behind a corner of the glass card. Its size follows the card, up to a limit.
-component Wave inherits Path {
-    stroke-width: 0px;
-}
-
-// The same wave as the glass shows it, with soft edges. The picture has a margin of 40 around the wave for them.
-component Glow inherits Image {
-    image-fit: fill;
-    // White text on the brightest spot keeps a contrast of 4.5 to 1.
-    opacity: 0.55;
-}
-
-// The card with the numbers that matter most on a screen: dark glass over two waves of color, which come out behind it.
+// The card with the numbers that matter most on a screen: one flat color, with a darker curve at its foot.
 export component Hero inherits Rectangle {
-    property <length> out: 9px;
-    // A path keeps its proportions, so the height and the width go together.
-    property <length> first-height: min(root.height * 0.78, root.width * 0.4, 190px);
-    property <length> first-width: root.first-height * 140 / 120;
-    property <length> last-height: min(root.height * 0.8, root.width * 0.42, 200px);
-    property <length> last-width: root.last-height * 180 / 130;
-    Wave {
-        x: -root.out; y: -root.out; width: root.first-width; height: root.first-height;
-        viewbox-width: 140; viewbox-height: 120;
-        fill: @linear-gradient(130deg, #ff8a1f 0%, #ff3d5a 50%, #e0189a 100%);
-        commands: "M0 58C0 20 18 0 62 0C122 0 146 14 132 42C116 72 92 74 72 100C56 120 0 128 0 58Z";
-    }
-    Wave {
-        x: root.width - self.width + root.out; y: root.height - self.height + root.out; width: root.last-width; height: root.last-height;
-        viewbox-width: 180; viewbox-height: 130;
-        fill: @linear-gradient(50deg, #d81b9c 0%, #ff4a4a 50%, #ff9a2a 100%);
-        commands: "M180 52C180 108 158 130 104 130C44 130 -8 126 4 100C18 70 64 90 96 62C122 40 180 -14 180 52Z";
-    }
-    Rectangle { border-radius: 24px; background: #37325f; drop-shadow-blur: 18px; drop-shadow-offset-y: 8px; drop-shadow-color: #00000055; }
     Rectangle {
-        border-radius: 24px; clip: true;
-        background: @linear-gradient(120deg, #4a4577 0%, #353160 55%, #37325f 100%);
-        Glow {
-            source: @image-url("glow-first.png");
-            x: -root.out - self.width * 40 / 220; y: -root.out - self.height * 40 / 200;
-            width: root.first-width * 220 / 140; height: root.first-height * 200 / 120;
-        }
-        Glow {
-            source: @image-url("glow-last.png");
-            x: root.width + root.out - self.width * 220 / 260; y: root.height + root.out - self.height * 170 / 210;
-            width: root.last-width * 260 / 180; height: root.last-height * 210 / 130;
+        border-radius: 24px; clip: true; background: Theme.berry;
+        Path {
+            y: parent.height - self.height; width: 100%; height: parent.height * 0.62;
+            viewbox-width: 400; viewbox-height: 100; fit: fill; stroke-width: 0px; fill: Theme.berry-foot;
+            commands: "M0 42Q210 0 400 34V100H0Z";
         }
     }
-    // The light on the edge of the glass.
-    Rectangle { border-radius: 24px; border-width: 1px; border-color: #ffffff3d; }
     @children
 }
 
