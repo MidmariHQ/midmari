@@ -41,7 +41,7 @@ The names of the files have no version, such as `Midmari-macos-arm64.dmg`. So `h
 
 The same merge starts the workflow `Stores`, which [sends the apps to the App Store](#send-the-app-to-the-app-store).
 
-The file for a Mac also waits for Apple to check it. When Apple refuses it or does not answer, the job `bundle` fails, and the rest of the release goes out without it. The text of the release then says that the download for a Mac comes soon, and Homebrew keeps the version before. When Apple accepts files again, run the failed jobs of the workflow again on GitHub, within 30 days. They add the file, its checksum, and the cask. Do this only for the newest release, because the cask takes its version.
+The file for a Mac also waits for Apple to check it. When Apple refuses it or does not answer, the job `mac` fails, and the rest of the release goes out without it. The text of the release then says that the download for a Mac comes soon, and Homebrew keeps the version before. When Apple accepts files again, run the failed jobs of the workflow again on GitHub, within 30 days. They add the file, its checksum, and the cask. Do this only for the newest release, because the cask takes its version.
 
 The job `publish` stops when the version has no text, or when the variable `PUBLIC_REPOSITORY` is empty. Correct it, and run the failed jobs again on GitHub within a day. The builds stay.
 
