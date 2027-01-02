@@ -635,6 +635,8 @@ fn main() -> Result<(), slint::PlatformError> {
             app.hear_search(MillNews::Blocked(reason));
         });
     }
+    // `--peek 1` opens today over a tall portrait window.
+    window.set_peeks(arg("--peek").is_some());
     // The settings as the app opens them. A value that a check changes stays, because no command comes after it.
     if arg("--screen").as_deref() == Some("settings") {
         window.show()?;

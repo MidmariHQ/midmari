@@ -1,0 +1,26 @@
+import { Theme } from "../theme/theme.slint";
+
+// A panel over the whole window, at the side where a line of text ends. The screen under it turns darker.
+export component Drawer inherits Rectangle {
+    // How far the panel came in, from 0 to 1.
+    in property <float> shown;
+    in property <length> wide;
+    in property <length> safe-top;
+    in property <length> safe-left;
+    in property <length> safe-right;
+    callback leave;
+
+    background: Theme.shade.with-alpha(0.6 * root.shown);
+    // A click beside the panel closes it.
+    TouchArea { clicked => { root.leave(); } }
+    Rectangle {
+        x: Theme.side(root.width - root.wide * root.shown, self.width, root.width); y: 0;
+        width: root.wide; height: 100%; background: Theme.page;
+        Rectangle {
+            x: Theme.rtl || root.wide == root.width ? root.safe-left : 0px;
+            width: root.wide - self.x - (Theme.rtl && root.wide < root.width ? 0px : root.safe-right);
+            y: root.safe-top; height: root.height - self.y;
+            @children
+        }
+    }
+}

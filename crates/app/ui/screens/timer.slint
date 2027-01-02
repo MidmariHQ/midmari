@@ -11,26 +11,18 @@ import { Summary, GoalNote, TaskNote } from "../components/summary.slint";
 import { Notice, Notices, NoticeCard } from "../components/notice.slint";
 import { Toast } from "../components/toast.slint";
 import { DayScreen, MyDay } from "day.slint";
+import { TodayPanel, DayBlock, HourMark } from "today.slint";
 import { StatsScreen, Stats } from "stats.slint";
 import { RoutinesScreen, Routines } from "routines.slint";
 import { WelcomeScreen } from "welcome.slint";
 import { SettingsPanel, SettingsScreen } from "settings.slint";
+import { Drawer } from "../components/drawer.slint";
 import { Dialog } from "../components/dialog.slint";
 import { MillBook } from "../components/mills.slint";
 import { MillChooser } from "treadmills.slint";
 import { ControlTheme } from "../controls/form.slint";
 import { Track } from "../components/track.slint";
 import { Backdrop, Scenes, SceneLook, Place } from "../components/scene.slint";
-
-// The session, something that it runs into, free time after it, or anything else of the day.
-export enum Blocks { other, session, clash, gap }
-
-export struct DayBlock { top: float, size: float, text: string, note: string, kind: Blocks,
-    // The share of the block before the first meeting that the session runs into.
-    free: float }
-
-// A full hour of Today, from 0 to 1.
-export struct HourMark { at: float, text: string }
 
 component Glow inherits Rectangle {
     in property <color> tint;
@@ -117,9 +109,9 @@ export component TimerWindow inherits Window {
     // Against a touch by accident beside a treadmill. A locked screen takes two things: a pause, which stops the belt, and
     // the long press that ends the lock. It holds only while the session is what a person looks at.
     in-out property <bool> locked;
-    property <bool> can-lock: root.live && root.screen == 0 && root.low && !SettingsPanel.open && !root.asks && !root.picks;
+    property <bool> can-lock: root.live && root.screen == 0 && root.low && !root.covered && !root.asks && !root.picks;
     changed can-lock => { if (!root.can-lock) { root.locked = false; } }
-    changed locked => { if (!SettingsPanel.open) { keys.focus(); } }
+    changed locked => { if (!root.covered) { keys.focus(); } }
 
     callback main-action; callback skip; callback back; callback add-minute; callback stop; callback change-speed(int);
     callback pick-routine(int); callback pick-speed(int); callback pick-size(int); callback go-to(int);
@@ -144,7 +136,7 @@ export component TimerWindow inherits Window {
     // One of the choices that the settings show too.
     callback choice-changed;
     callback switch-theme;
-    // Shows today beside the ring in a large landscape window.
+    // Shows today beside the ring in a large landscape window. The app keeps the choice.
     in-out property <bool> today;
     changed today => { root.choice-changed(); }
     property <bool> light: Theme.light;
@@ -175,7 +167,7 @@ export component TimerWindow inherits Window {
     // The menu or F11 opens this view. iOS calls every window full screen.
     property <bool> full: root.full-screen && !root.mini && SettingsPanel.desktop;
     property <bool> landscape: root.width > root.height;
-    // The shapes of the window: `short` puts the controls beside the ring, `tall` puts today under it.
+    // The shapes of the window: `short` puts the controls beside the ring, `tall` has room for two columns in portrait.
     property <bool> short: root.landscape && root.height <= 540px && !root.mini;
     property <bool> wide: root.landscape && root.width >= 820px && !root.short && !root.mini && !root.full;
     property <bool> tall: !root.landscape && root.width >= 640px && root.height >= 900px && !root.full;
@@ -193,7 +185,6 @@ export component TimerWindow inherits Window {
     property <bool> live: root.running || root.paused || root.waiting;
     property <color> step-color: Theme.of(root.role);
     property <color> step-word: Theme.word-of(root.role);
-    property <color> on-step: Theme.on(root.role);
     animate step-color, step-word { duration: Theme.fade; }
     property <string> padlock: "M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M9 10h6V8a3 3 0 0 0-6 0z";
 
@@ -210,21 +201,27 @@ export component TimerWindow inherits Window {
     property <length> top: (root.roomy || root.tall ? 24px : 16px) + root.safe-top;
 
     // Without today beside the ring, a line under it says that the session would run into a meeting.
-    property <bool> runs-into: root.warning != "" && !root.live && !root.tall && root.beside == 0;
+    property <bool> runs-into: root.warning != "" && !root.live && !(root.wide && root.beside > 0);
     property <bool> summed: root.finished && root.kept && !root.full && !root.mini;
     // With little height, the goal and the task leave the room to the ring and the title. With a little more, the task
     // takes the place of the goal.
     property <bool> roomy-end: root.height >= (root.short ? 372px : 640px);
     property <bool> task-fits: root.task.name != "" && root.roomy-end;
-    property <bool> goal-fits: root.goal.title != "" && root.roomy-end && (root.task.name == "" || root.height >= (root.tall ? 980px : root.portrait ? 700px : 800px));
+    property <bool> goal-fits: root.goal.title != "" && root.roomy-end && (root.task.name == "" || root.height >= (root.portrait ? 700px : 800px));
     property <length> summary: root.summed ? 56px + (root.goal-fits ? 70px : 0px) + (root.task-fits ? 70px : 0px) : 0px;
     // In a short window the summary can take the place of the line under it.
     property <bool> squeezed: root.short && root.summed && (root.summary > 100px || root.height < 346px);
-    property <length> controls-h: (root.low ? 119px + (root.tall ? 0px : 20px) : 175px) + (root.short ? 0px : root.summary);
-    property <length> below: root.safe-bottom + (root.low ? 80px + root.edge + (root.tall ? 262px : 0px) : 60px);
+    property <length> controls-h: (root.low ? 139px : 175px) + (root.short ? 0px : root.summary);
+    property <length> below: root.safe-bottom + (root.low ? 80px + root.edge : 60px);
     // The chips stand in the line of the title when it has room for them, so the ring keeps its size.
     property <float> lifted: root.roomy && root.width - 56px - (root.wide && root.today ? 336px : 0px) >= 680px ? 1 : 0;
     animate lifted { duration: Theme.slide; easing: ease-out; }
+    // While a session goes on, the lock stands beside the button of the theme. A narrow window has room for the lock only.
+    property <bool> both: root.live && root.col-w >= 320px;
+    // What the buttons take: before and after a title in the middle, or at the end of the line.
+    property <length> before: root.both ? 112px : 56px;
+    property <length> after: root.tall ? 112px : 56px;
+    property <length> button-room: (root.wide ? 166px : 110px) + (root.both ? 56px : 0px);
     property <length> ax: root.mini ? root.left : Theme.side(root.left, root.aw, root.width);
     property <length> ay: root.mini ? 12px : root.short ? 16px + root.safe-top : root.full ? root.height * 4% + root.safe-top : root.top + 48px + 10px + 48px * (root.finished ? 0 : 1 - root.lifted);
     property <length> aw: root.mini ? 80px : root.short ? root.col-from - root.left - 34px : root.col-w;
@@ -279,12 +276,12 @@ export component TimerWindow inherits Window {
 
     forward-focus: keys;
     // When Stop or the finish removes the control that has the focus, the keys go back to the window.
-    changed live => { if (!SettingsPanel.open) { keys.focus(); } }
+    changed live => { if (!root.covered) { keys.focus(); } }
     property <bool> asks: root.ask-title != "" && !root.mini;
     // The question for a treadmill.
     property <bool> picks: MillBook.picks && !root.mini;
-    changed picks => { if (!root.picks && !SettingsPanel.open) { keys.focus(); } }
-    changed asks => { if (!root.asks && !SettingsPanel.open) { keys.focus(); } }
+    changed picks => { if (!root.picks && !root.covered) { keys.focus(); } }
+    changed asks => { if (!root.asks && !root.covered) { keys.focus(); } }
     // How far the settings came in from the side, from 0 to 1.
     // On a locked screen the button only pauses, because a start can move the belt.
     property <bool> offers-main: (root.home || root.live) && (!root.locked || root.running);
@@ -295,8 +292,15 @@ export component TimerWindow inherits Window {
     animate drawer { duration: Theme.slide; easing: ease-out; }
     // In a narrow window the settings cover everything, because the rest beside them shows nothing useful.
     property <length> drawer-w: root.width < 520px ? root.width : 420px + root.safe-end;
-    property <bool> settings-open: SettingsPanel.open;
-    changed settings-open => { if (!self.settings-open) { keys.focus(); } }
+    // In a tall portrait window, today opens over the screen, as the settings do.
+    in-out property <bool> peeks;
+    property <float> peek: root.peeks ? 1 : 0;
+    animate peek { duration: Theme.slide; easing: ease-out; }
+    property <bool> can-peek: root.tall && root.screen == 0 && !root.greets && !SettingsPanel.open;
+    changed can-peek => { if (!root.can-peek) { root.peeks = false; } }
+    // A panel over the screen has the keys.
+    property <bool> covered: SettingsPanel.open || root.peeks;
+    changed covered => { if (!root.covered) { keys.focus(); } }
     // The mini window has no room for them.
     changed mini => { if (root.mini && SettingsPanel.open) { SettingsPanel.leave(); } }
 
@@ -343,8 +347,8 @@ export component TimerWindow inherits Window {
             width: ring.width * 2.7; height: self.width;
             x: root.middle - self.width / 2;
             y: root.ay + root.ah / 2 - self.height / 2;
-            tint: f ? (Theme.light ? #ffb08a : #ff7a3d) : (Theme.light ? #8fdce8 : #2fc6e0);
-            outer: f ? (Theme.light ? #ffcdb8 : #c44070) : (Theme.light ? #bfeaf0 : #4a5fd0);
+            tint: f ? (Theme.light ? #ff9aa4 : #ff6f7e) : (Theme.light ? #c98ab0 : #ffcf9e);
+            outer: f ? (Theme.light ? #ffcfc9 : #a03060) : (Theme.light ? #efd0e0 : #c07080);
             level: f == (root.role == Role.rest) ? 0 : root.ready || root.paused || root.waiting ? 0.35 : root.scene ? 0.6 : 1;
             opacity: root.breath;
         }
@@ -380,7 +384,7 @@ export component TimerWindow inherits Window {
                 alignment: center; spacing: dot * 0.8; padding-top: ring.width * 0.024;
                 for k in root.dots: Rectangle {
                     width: dot; height: self.width; border-radius: self.width / 2;
-                    background: k < root.round ? root.step-color : Theme.line;
+                    background: k < root.round ? root.step-color : Theme.ink.with-alpha(0.28);
                 }
             }
         }
@@ -389,27 +393,32 @@ export component TimerWindow inherits Window {
         if !root.mini && !root.full: Rectangle {
             cache-rendering-hint: true;
             x: root.col-x; y: root.top; height: 48px; width: root.col-w;
-            Label { x: Theme.side(root.portrait ? 56px : 0px, self.width, parent.width); width: parent.width - (root.portrait ? 112px : root.lifted > 0 ? parent.width / 2 + (root.col-w >= 960px ? 270px : 170px) : root.wide ? 166px : 110px); y: 1px; text: root.routine; color: Theme.ink; font-family: Theme.title-font; font-size: Theme.part-size; font-weight: 600; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
-            Label { x: Theme.side(root.portrait ? 56px : 0px, self.width, parent.width); width: parent.width - (root.portrait ? 112px : root.lifted > 0 ? parent.width / 2 + (root.col-w >= 960px ? 270px : 170px) : root.wide ? 166px : 110px); y: 26px; text: root.routine-info; color: Theme.soft; font-size: Theme.text-size; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
-            // While a session goes on, the lock takes the place of the theme, which the settings hold too.
+            Rectangle {
+                // A long title leaves the middle before it is cut.
+                property <length> room: parent.width - (root.portrait ? root.before + root.after : root.lifted > 0 ? parent.width / 2 + (root.col-w >= 960px ? 270px : root.both ? 190px : 170px) : root.button-room);
+                x: Theme.side(root.portrait ? clamp((parent.width - self.width) / 2, root.before, parent.width - root.after - self.width) : 0px, self.width, parent.width);
+                width: root.portrait ? min(max(title.preferred-width, info.preferred-width), self.room) : self.room;
+                title := Label { y: 1px; width: 100%; text: root.routine; color: Theme.ink; font-family: Theme.title-font; font-size: Theme.part-size; font-weight: 600; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
+                info := Label { y: 26px; width: 100%; text: root.routine-info; color: Theme.soft; font-size: Theme.text-size; overflow: elide; horizontal-alignment: root.portrait ? TextHorizontalAlignment.center : Theme.start; }
+            }
             if root.live && !root.locked: IconButton {
-                x: Theme.side(root.portrait ? 0px : parent.width - (root.wide ? 160px : 104px), self.width, parent.width); y: 0;
+                x: Theme.side(root.portrait ? 0px : parent.width - root.button-room + 6px, self.width, parent.width); y: 0;
                 label: @tr("Lock screen"); icon: root.padlock;
                 clicked => { root.locked = true; }
             }
-            if !root.live: IconButton {
-                x: Theme.side(root.portrait ? 0px : parent.width - (root.wide ? 160px : 104px), self.width, parent.width); y: 0;
+            if !root.live || (root.both && !root.locked): IconButton {
+                x: Theme.side(root.portrait ? (root.both ? 56px : 0px) : parent.width - (root.wide ? 160px : 104px), self.width, parent.width); y: 0;
                 // The picture is the theme that a click brings.
                 label: Theme.light ? @tr("Switch to dark mode") : @tr("Switch to light mode");
                 icon: Theme.light ? "M20.500 14.500A9 9 0 1 1 9.500 3.500a7 7 0 0 0 11 11z" : "M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z M11 1.500h2v3h-2z M11 19.500h2v3h-2z M1.500 11h3v2h-3z M19.500 11h3v2h-3z";
                 clicked => { root.switch-theme(); }
             }
-            if root.wide && !root.locked: IconButton {
-                x: Theme.side(parent.width - 104px, self.width, parent.width); y: 0; label: (root.today ? @tr("Hide today") : @tr("Show today")) + (root.warning != "" ? ", " + root.warning : "");
+            if (root.wide || root.tall) && !root.locked: IconButton {
+                x: Theme.side(parent.width - 104px, self.width, parent.width); y: 0; label: (root.wide && root.today ? @tr("Hide today") : @tr("Show today")) + (root.warning != "" ? ", " + root.warning : "");
                 icon: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M5 6v12h9V6z M16 6v12h3V6z";
-                clicked => { root.today = !root.today; }
+                clicked => { if (root.wide) { root.today = !root.today; } else { root.peeks = true; } }
                 // The session runs into a meeting, and the panel that says so is closed.
-                if root.warning != "" && !root.today: Rectangle { x: Theme.side(34px, self.width, parent.width); y: 6px; width: 8px; height: 8px; border-radius: 4px; background: Theme.prepare; }
+                if root.warning != "" && !(root.wide && root.today): Rectangle { x: Theme.side(34px, self.width, parent.width); y: 6px; width: 8px; height: 8px; border-radius: 4px; background: Theme.prepare; }
             }
             if !root.locked: IconButton {
                 x: Theme.side(parent.width - 48px, self.width, parent.width); y: 0; label: @tr("Settings");
@@ -420,7 +429,9 @@ export component TimerWindow inherits Window {
         if !root.mini && !root.full && !root.finished && !(root.short && root.top + 100px > root.controls-y): Line {
             cache-rendering-hint: true;
             property <int> most: root.tall || (root.roomy && (root.lifted == 0 || root.col-w >= 960px)) ? 4 : root.short && root.col-w < 280px ? 1 : 2;
-            x: root.col-x; y: root.top + (root.short ? 56px : 62px - 55px * root.lifted); width: root.col-w; height: 34px; spacing: 8px;
+            // In the line of the title, the chips make way for the buttons.
+            property <length> aside: max(0px, self.preferred-width / 2 + root.button-room + 6px - root.col-w / 2) * root.lifted;
+            x: root.col-x + (Theme.rtl ? self.aside : -self.aside); y: root.top + (root.short ? 56px : 62px - 55px * root.lifted); width: root.col-w; height: 34px; spacing: 8px;
             alignment: root.short ? start : center;
             for chip[k] in root.chips: Rectangle {
                 width: k < most ? c.preferred-width : 0px; visible: k < most;
@@ -436,7 +447,7 @@ export component TimerWindow inherits Window {
         if !root.mini && !root.low: WideButton {
             width: min(300px, root.col-w); height: 64px;
             x: root.col-x + (root.col-w - self.width) / 2; y: root.controls-y;
-            label: root.action; opacity: root.blocked ? 0.45 : 1; running: root.running; tint: root.step-color; on-tint: root.on-step;
+            label: root.action; opacity: root.blocked ? 0.45 : 1; running: root.running;
             clicked => { root.main-action(); }
         }
         // The words stand on their own ground, because a scene goes on behind them.
@@ -490,7 +501,7 @@ export component TimerWindow inherits Window {
             Label { x: 0; y: 34px; width: 80px; text: root.step; color: root.step-word; font-size: Theme.text-size; font-weight: 600; overflow: elide; }
         }
         if root.mini: RoundButton {
-            x: root.width - 106px; y: (root.height - 44px) / 2; label: root.action; tint: root.step-color; on-tint: root.on-step;
+            x: root.width - 106px; y: (root.height - 44px) / 2; label: root.action;
             running: root.running; clicked => { root.main-action(); }
         }
         if root.mini && root.live: IconButton {
@@ -498,68 +509,11 @@ export component TimerWindow inherits Window {
             icon: "M15.5 5H18v14h-2.5z M4 5l10.5 7L4 19z"; clicked => { root.skip(); }
         }
 
-        // today: a side panel that runs down beside the ring, or a card that runs across under it
-        if (root.wide && root.beside > 0) || root.tall: Card {
+        if root.wide && root.beside > 0: TodayPanel {
             cache-rendering-hint: true;
-            property <length> inset: root.wide ? 24px : 20px;
-            property <length> inner: self.width - 2 * inset;
-            x: Theme.side(root.wide ? root.width - 336px * root.beside : 30px, self.width, root.width);
-            y: root.wide ? 0px : root.height - 342px - root.edge - root.safe-bottom;
-            width: root.wide ? 336px : root.width - 60px;
-            height: root.wide ? root.height : 240px;
-            border-radius: root.wide ? 0px : 24px;
-            border-width: root.wide ? 0px : 1px;
-            background: root.wide ? Theme.page : Theme.card;
-            drop-shadow-blur: root.wide ? 0px : 18px;
-            drop-shadow-color: root.wide ? transparent : Theme.shadow;
-            if root.wide: Rectangle { x: Theme.side(0px, self.width, parent.width); width: 1px; background: Theme.line; }
-            Label { x: Theme.side(inset, self.width, parent.width); y: root.wide ? 24px : 18px; text: @tr("Today"); color: Theme.ink; font-family: Theme.title-font; font-size: Theme.part-size; font-weight: 600; }
-            area := Rectangle {
-                x: Theme.side(inset, self.width, parent.width); width: inner;
-                y: root.wide ? 62px : 56px;
-                height: root.wide ? parent.height - 86px - (root.warning != "" ? 60px : 0px) : 112px;
-                for hour in root.hours: Label {
-                    x: Theme.side(root.wide ? 0px : area.width * hour.at - self.width / 2, self.width, parent.width);
-                    y: root.wide ? area.height * hour.at - self.height / 2 : 0px;
-                    text: hour.text; color: Theme.soft; font-size: Theme.note-size;
-                }
-                // A meeting that the session runs into is an outline over it, so the time they share stays visible.
-                for b in root.day: Rectangle {
-                    property <length> long: max(74px, area.width * b.size - 3px);
-                    // A block that is too narrow for its name grows away from the session, so it never seems to run into it.
-                    x: Theme.side(root.wide ? 52px : b.top < root.day[0].top ? area.width * (b.top + b.size) - 3px - long : area.width * b.top, self.width, parent.width);
-                    y: root.wide ? min(area.height * b.top, area.height - self.height) : 34px;
-                    width: root.wide ? area.width - 52px : min(long, area.width * (1 - b.top));
-                    height: root.wide ? max(28px, area.height * b.size - 3px) : 78px;
-                    // At the end of the line, a block with no room for its name waits for the time to move on.
-                    visible: b.size > 0 && self.width >= 40px;
-                    border-radius: 9px;
-                    background: b.kind == Blocks.session ? root.step-color.with-alpha(0.24) : b.kind == Blocks.gap ? transparent : Theme.fill;
-                    border-width: b.kind == Blocks.clash ? 2px : b.kind == Blocks.gap ? 1px : 0px;
-                    border-color: b.kind == Blocks.clash ? root.step-color : Theme.line;
-                    Rectangle {
-                        x: Theme.side(0px, self.width, parent.width); y: 0; clip: true;
-                        width: root.wide ? parent.width : parent.width * b.free;
-                        height: root.wide ? parent.height * b.free : parent.height;
-                        VerticalLayout {
-                            padding-left: Theme.rtl ? 6px : 10px; padding-right: Theme.rtl ? 10px : 6px; padding-top: 5px; alignment: start;
-                            Label { text: b.text; color: b.kind == Blocks.gap ? Theme.soft : Theme.ink; font-size: Theme.text-size; wrap: word-wrap; }
-                            if b.note != "": Label { text: b.note; color: Theme.soft; font-size: Theme.note-size; wrap: word-wrap; }
-                        }
-                    }
-                }
-                if root.now <= 1: Rectangle {
-                    x: Theme.side(root.wide ? 40px : area.width * root.now - 4px, self.width, parent.width);
-                    y: root.wide ? area.height * root.now - 4px : 24px;
-                    width: 8px; height: 8px; border-radius: 4px; background: root.step-color;
-                }
-            }
-            if root.warning != "": Rectangle {
-                x: Theme.side(inset, self.width, parent.width); y: parent.height - (root.wide ? 70px : 64px); width: inner; height: 46px; border-radius: 12px; background: Theme.fill;
-                Label { x: Theme.side(12px, self.width, parent.width); width: parent.width - 24px; text: root.warning; color: Theme.ink; font-size: Theme.text-size; wrap: word-wrap; }
-            }
+            x: Theme.side(root.width - 336px * root.beside, self.width, root.width); y: 0; width: 336px; height: 100%;
+            day: root.day; hours: root.hours; now: root.now; warning: root.warning; tint: root.step-color;
         }
-
         }
 
         if !root.home && !root.greets: Rectangle {
@@ -579,7 +533,7 @@ export component TimerWindow inherits Window {
         }
         if root.low && !root.greets && !root.locked: NavBar {
             cache-rendering-hint: true;
-            current: root.screen; button: root.home || root.live; tint: root.home ? root.step-color : Theme.focus;
+            current: root.screen; button: root.home || root.live;
             picked(n) => { root.visit(n); }
             x: root.bar-middle - self.width / 2; y: root.bar-top;
             width: min(600px, root.short || root.wide ? root.col-w : root.width - 2 * root.edge); height: root.bar-h; slim: root.short;
@@ -588,7 +542,7 @@ export component TimerWindow inherits Window {
         if root.low && root.raised > 0 && !root.greets: HexButton {
             x: root.bar-middle - self.width / 2; y: root.bar-top - (root.short ? 4px : 27px) + (1 - root.raised) * 32px; small: root.short;
             transform-scale: 0.4 + 0.6 * root.raised;
-            label: root.action; opacity: root.raised * (root.blocked ? 0.45 : 1); running: root.running; tint: root.step-color; on-tint: root.on-step;
+            label: root.action; opacity: root.raised * (root.blocked ? 0.45 : 1); running: root.running;
             clicked => { if (root.offers-main) { root.main-action(); } }
         }
     }
@@ -599,21 +553,22 @@ export component TimerWindow inherits Window {
             y: root.safe-top; height: root.height - self.y - root.safe-bottom;
         }
     }
-    if root.drawer > 0 && !root.mini: Rectangle {
-        width: 100%; height: 100%;
-        background: Theme.shade.with-alpha(0.6 * root.drawer);
-        // A click beside the settings closes them.
-        TouchArea { clicked => { SettingsPanel.leave(); } }
-        Rectangle {
-            x: Theme.side(root.width - root.drawer-w * root.drawer, self.width, parent.width); y: 0;
-            width: root.drawer-w; height: 100%; background: Theme.page;
-            SettingsScreen {
-                x: Theme.rtl || root.drawer-w == root.width ? root.safe-left : 0px;
-                width: parent.width - self.x - (Theme.rtl && root.drawer-w < root.width ? 0px : root.safe-right);
-                y: root.safe-top; height: parent.height - self.y;
-                waits: root.asks || root.picks;
-            }
+    if root.peek > 0 && root.tall: Drawer {
+        width: 100%; height: 100%; shown: root.peek; wide: 336px + root.safe-end;
+        safe-top: root.safe-top; safe-left: root.safe-left; safe-right: root.safe-right;
+        leave => { root.peeks = false; }
+        TodayPanel {
+            height: parent.height - root.safe-top - root.safe-bottom; y: 0;
+            over: true; waits: root.asks || root.picks;
+            day: root.day; hours: root.hours; now: root.now; warning: root.warning; tint: root.step-color;
+            leave => { root.peeks = false; }
         }
+    }
+    if root.drawer > 0 && !root.mini: Drawer {
+        width: 100%; height: 100%; shown: root.drawer; wide: root.drawer-w;
+        safe-top: root.safe-top; safe-left: root.safe-left; safe-right: root.safe-right;
+        leave => { SettingsPanel.leave(); }
+        SettingsScreen { waits: root.asks || root.picks; }
     }
     if root.picks: MillChooser { width: 100%; height: 100%; safe: max(root.safe-top, root.safe-bottom); }
     // What the belt does wrong comes over every question.

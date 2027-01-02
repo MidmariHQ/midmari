@@ -104,7 +104,7 @@ component Summary inherits Hero {
     height: root.stands ? max(280px, 158px + texts.preferred-height + 12px) : max(156px, texts.preferred-height + 24px);
     MiniRing {
         x: Theme.side(root.stands ? (root.width - self.width) / 2 : 18px, self.width, parent.width); y: root.stands ? 18px : (root.height - self.height) / 2;
-        width: root.stands ? 130px : 116px; paths: Routines.ring; line: 6; focus-tint: #ffffff; rest-tint: #7df0f7; prepare-tint: #f3f59a;
+        width: root.stands ? 130px : 116px; paths: Routines.ring; line: 6; focus-tint: Theme.berry-focus; rest-tint: Theme.berry-rest; prepare-tint: Theme.berry-prepare;
     }
     texts := VerticalLayout {
         x: Theme.side(root.stands ? 8px : 152px, self.width, parent.width); y: root.stands ? 158px : 0px; width: root.width - (root.stands ? 16px : 160px); height: root.stands ? root.height - 170px : root.height; alignment: center;
@@ -216,7 +216,7 @@ component Editor inherits Rectangle {
             }
             Rectangle {
                 border-radius: 20px; background: Theme.low;
-                Rectangle { border-radius: 20px; background: Theme.rest.with-alpha(0.15); }
+                Rectangle { border-radius: 20px; background: Theme.focus.with-alpha(0.14); }
                 Line {
                     padding: 10px; padding-left: 14px; padding-right: 14px; spacing: 12px;
                     VerticalLayout {

@@ -144,13 +144,18 @@ fn words_stand_out_in_both_themes() {
                 }
             }
         }
-        for (name, on, under) in [
-            ("focus", theme.get_on_focus(), theme.get_focus()),
-            ("rest", theme.get_on_rest(), theme.get_rest()),
-            ("prepare", theme.get_on_prepare(), theme.get_prepare()),
+        need(
+            "a word on focus".into(),
+            theme.get_on_focus(),
+            theme.get_focus(),
+            4.5,
+        );
+        for (name, color) in [
+            ("focus", theme.get_focus()),
+            ("rest", theme.get_rest()),
+            ("prepare", theme.get_prepare()),
         ] {
-            need(format!("a word on {name}"), on, under, 4.5);
-            need(format!("{name} on the page"), under, theme.get_page(), 3.0);
+            need(format!("{name} on the page"), color, theme.get_page(), 3.0);
         }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));

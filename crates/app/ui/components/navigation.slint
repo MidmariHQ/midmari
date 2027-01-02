@@ -24,7 +24,6 @@ component NavItem inherits Press {
 
 // The way between the screens. It floats over the open one, away from the edges of the window.
 export component NavBar inherits Rectangle {
-    in property <color> tint;
     in property <int> current;
     callback picked(int);
     // Room for a button in the middle of the bar.
@@ -56,8 +55,8 @@ export component NavBar inherits Rectangle {
     Rectangle {
         x: Theme.side(root.start + (root.at + 0.5) * root.step + clamp(root.at - 1, 0, 1) * root.gap - self.width / 2, self.width, parent.width);
         y: 0px; width: 100px; height: root.slim ? 56px : 80px;
-        background: @radial-gradient(circle 40px, root.tint.with-alpha(0.3) 0%, root.tint.with-alpha(0) 100%);
-        Rectangle { y: 0px; width: 26px; height: 3px; border-bottom-left-radius: 3px; border-bottom-right-radius: 3px; background: root.tint; }
+        background: @radial-gradient(circle 40px, Theme.focus.with-alpha(0.3) 0%, Theme.focus.with-alpha(0) 100%);
+        Rectangle { y: 0px; width: 26px; height: 3px; border-bottom-left-radius: 3px; border-bottom-right-radius: 3px; background: Theme.focus; }
     }
     for item[k] in [
         { name: root.names[0], icon: "M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M9.5 2h5" },

@@ -42,7 +42,7 @@ For another Linux, see the [list of Slint](https://github.com/slint-ui/slint/blo
 | LLVM | A Mac or Linux | `brew install llvm` on a Mac |
 | Rust target | All | `rustup target add x86_64-pc-windows-msvc` |
 
-`assets/icon.ico`, `assets/icon.png`, and `assets/installer.bmp` are drawn from `assets/icon.svg`. After a change of the icon, draw them again.
+`assets/icon.ico`, `assets/icon.png`, and `assets/installer.bmp` are drawn from `assets/icon.svg`. After a change of the icon, draw them again. The icons of the phones are drawn from it too: `icon.png` in both folders of `ios` has a full square without round corners, and Android has `icon_front.xml`, `icon_back.xml`, and `icon_mono.xml`. The sizes of 16 to 32 pixels in `icon.ico` have a simpler drawing, with larger eyes and a thicker ring.
 
 ## Android
 

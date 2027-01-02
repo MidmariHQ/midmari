@@ -1,0 +1,82 @@
+import { Theme } from "../theme/theme.slint";
+import { Label, Keys } from "../components/base.slint";
+import { TitleBar } from "../components/title.slint";
+
+// The session, something that it runs into, free time after it, or anything else of the day.
+export enum Blocks { other, session, clash, gap }
+
+export struct DayBlock { top: float, size: float, text: string, note: string, kind: Blocks,
+    // The share of the block before the first meeting that the session runs into.
+    free: float }
+
+// A full hour of Today, from 0 to 1.
+export struct HourMark { at: float, text: string }
+
+// The hours around the session, from top to bottom.
+export component TodayPanel inherits Rectangle {
+    in property <[DayBlock]> day;
+    in property <[HourMark]> hours;
+    in property <float> now;
+    in property <string> warning;
+    in property <color> tint;
+    // The panel lies over the screen: it has an arrow that closes it, and holds the keys.
+    in property <bool> over;
+    // A question over the window has the keys.
+    in property <bool> waits;
+    callback leave;
+
+    background: Theme.page;
+    // Keeps the pointer away from the screen under it.
+    if root.over: TouchArea { }
+    init => { if (root.over) { keys.focus(); } }
+    changed waits => { if (root.over && !root.waits) { keys.focus(); } }
+    // Tab stays in the panel: at one end it goes on from the other.
+    FocusScope { enabled: root.over; width: 0; height: 0; focus-gained(why) => { if (why == FocusReason.tab-navigation) { end.focus(); } } }
+    keys := FocusScope {
+        enabled: root.over; focus-on-tab-navigation: false;
+        key-pressed(e) => { if (Keys.goes-back(e.text)) { root.leave(); return accept; } reject }
+        if root.over: TitleBar { x: 20px; y: 20px; width: parent.width - 40px; title: @tr("Today"); to: "Midmari"; size: 24px; back => { root.leave(); } }
+        if !root.over: Label { x: Theme.side(24px, self.width, parent.width); y: 24px; text: @tr("Today"); color: Theme.ink; font-family: Theme.title-font; font-size: Theme.part-size; font-weight: 600; }
+        area := Rectangle {
+            x: 24px; width: parent.width - 48px;
+            y: root.over ? 88px : 62px;
+            height: parent.height - self.y - 24px - (root.warning != "" ? 60px : 0px);
+            for hour in root.hours: Label {
+                x: Theme.side(0px, self.width, parent.width); y: area.height * hour.at - self.height / 2;
+                text: hour.text; color: Theme.soft; font-size: Theme.note-size;
+            }
+            // A meeting that the session runs into is an outline over it, so the time they share stays visible.
+            for b in root.day: Rectangle {
+                x: Theme.side(52px, self.width, parent.width); y: min(area.height * b.top, area.height - self.height);
+                width: area.width - 52px; height: max(28px, area.height * b.size - 3px);
+                visible: b.size > 0;
+                border-radius: 9px;
+                background: b.kind == Blocks.session ? root.tint.with-alpha(0.24) : b.kind == Blocks.gap ? transparent : Theme.fill;
+                border-width: b.kind == Blocks.clash ? 2px : b.kind == Blocks.gap ? 1px : 0px;
+                border-color: b.kind == Blocks.clash ? root.tint : Theme.line;
+                Rectangle {
+                    y: 0; height: parent.height * b.free; clip: true;
+                    VerticalLayout {
+                        padding-left: Theme.rtl ? 6px : 10px; padding-right: Theme.rtl ? 10px : 6px; padding-top: 5px; alignment: start;
+                        Label { text: b.text; color: b.kind == Blocks.gap ? Theme.soft : Theme.ink; font-size: Theme.text-size; wrap: word-wrap; }
+                        if b.note != "": Label { text: b.note; color: Theme.soft; font-size: Theme.note-size; wrap: word-wrap; }
+                    }
+                }
+            }
+            if root.now <= 1: Rectangle {
+                x: Theme.side(40px, self.width, parent.width); y: area.height * root.now - 4px;
+                width: 8px; height: 8px; border-radius: 4px; background: root.tint;
+            }
+        }
+        if root.warning != "": Rectangle {
+            x: 24px; y: parent.height - 70px; width: parent.width - 48px; height: 46px; border-radius: 12px; background: Theme.fill;
+            Label { x: Theme.side(12px, self.width, parent.width); width: parent.width - 24px; text: root.warning; color: Theme.ink; font-size: Theme.text-size; wrap: word-wrap; }
+        }
+        end := FocusScope {
+            enabled: root.over; width: 0; height: 0;
+            focus-gained(why) => { if (why == FocusReason.tab-navigation) { keys.focus(); } }
+            key-pressed(e) => { if (e.text == Key.Tab) { keys.focus(); return accept; } reject }
+        }
+    }
+    Rectangle { x: Theme.side(0px, self.width, parent.width); width: 1px; background: Theme.line; }
+}

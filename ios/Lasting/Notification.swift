@@ -96,16 +96,16 @@ enum Look {
     static let page = Color(red: 0x2A / 255, green: 0x29 / 255, blue: 0x40 / 255)
     /// The lock screen shows through the card. With less than this, the small words are hard to read on a white one.
     static let solid = 0.8
-    static let ink = Color(red: 0xF4 / 255, green: 0xF3 / 255, blue: 0xFB / 255)
-    static let soft = Color(red: 0xC9 / 255, green: 0xC7 / 255, blue: 0xDC / 255)
+    static let ink = Color(red: 0xFF / 255, green: 0xF6 / 255, blue: 0xE6 / 255)
+    static let soft = Color(red: 0xD3 / 255, green: 0xCB / 255, blue: 0xDC / 255)
     /// The words on a bright color.
-    static let dark = Color(red: 0x2B / 255, green: 0x0F / 255, blue: 0x00 / 255)
+    static let dark = Color(red: 0x43 / 255, green: 0x10 / 255, blue: 0x2A / 255)
 
     static func of(_ kind: Int) -> Color {
         switch kind {
-        case 0: Color(red: 0xEE / 255, green: 0xF0 / 255, blue: 0x7C / 255)
-        case 1: Color(red: 0xFF / 255, green: 0x8A / 255, blue: 0x4C / 255)
-        default: Color(red: 0x4B / 255, green: 0xE3 / 255, blue: 0xEE / 255)
+        case 0: Color(red: 0xD9 / 255, green: 0xA7 / 255, blue: 0xE0 / 255)
+        case 1: Color(red: 0xFF / 255, green: 0x87 / 255, blue: 0x91 / 255)
+        default: Color(red: 0xFF / 255, green: 0xF3 / 255, blue: 0xD5 / 255)
         }
     }
 }

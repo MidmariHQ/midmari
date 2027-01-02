@@ -1786,7 +1786,7 @@ msgctxt "TimerWindow"
 msgid "Switch to light mode"
 msgstr "लाइट मोड चालू करें"
 
-msgctxt "TimerWindow"
+msgctxt "TodayPanel"
 msgid "Today"
 msgstr "आज"
 

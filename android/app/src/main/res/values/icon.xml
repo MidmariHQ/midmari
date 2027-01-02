@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="icon_back">#3C3A58</color>
-    <color name="accent">#F07C3E</color>
+    <color name="accent">#EF4B6C</color>
     <!-- The lasting notification stands on the ground of Android, which is light or dark. These are the colors of theme.slint. -->
-    <color name="focus">#C2410C</color>
-    <color name="rest">#0B7285</color>
-    <color name="prepare">#6B6A1C</color>
-    <color name="ink">#1F1E33</color>
-    <color name="soft">#4B4965</color>
-    <color name="round">#1F1F1E33</color>
+    <color name="focus">#C92A4C</color>
+    <color name="rest">#552046</color>
+    <color name="prepare">#8A4A94</color>
+    <color name="ink">#35152C</color>
+    <color name="soft">#6B4560</color>
+    <color name="round">#1F35152C</color>
     <!-- The part of the line that is still to come. -->
-    <color name="ahead">#331F1E33</color>
+    <color name="ahead">#3335152C</color>
     <!-- The first button is the same in both. -->
-    <color name="first">#FF8A4C</color>
-    <color name="on_first">#2B0F00</color>
+    <color name="first">#FF8791</color>
+    <color name="on_first">#43102A</color>
 </resources>

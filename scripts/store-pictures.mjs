@@ -125,6 +125,8 @@ for w in CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as! [[String:
             await sleep(0.5);
           }
           await wait(screen);
+          // A window opens close to a full second, when the last digit rolls.
+          await sleep(0.45);
           const window = find();
           run("screencapture", "-x", "-o", `-l${window}`, join(work, `mac-${language}-${name}.png`));
         } finally {
@@ -147,7 +149,7 @@ function page(kind, language, screen) {
 @font-face { font-family: Latin; src: url("${ui}/theme/UbuntuSans.ttf"); font-weight: 100 900 }
 @font-face { font-family: Own; src: url("${ui}/theme/${FONTS[language] ?? "UbuntuSans"}.ttf"); font-weight: 100 900 }
 * { margin: 0; box-sizing: border-box }
-body { overflow: hidden; background: #211f35; color: #f4f3fb; font-family: ${latin ? "" : "Own,"} Latin }
+body { overflow: hidden; background: #211f35; color: #fff6e6; font-family: ${latin ? "" : "Own,"} Latin }
 .scene { position: absolute; inset: -60px; background: url("${ui}/scenes/${scene}${shape}-dark.jpg") center/cover; filter: blur(15px) saturate(1.1) }
 .veil { position: absolute; inset: 0; background: linear-gradient(#211f35e6, #211f3599 22%, #211f3540) }
 h1 { position: absolute; inset-inline: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: ${latin ? 1.12 : 1.3}; text-wrap: balance; word-break: keep-all;
@@ -178,7 +180,7 @@ function header(language) {
 * { margin: 0; box-sizing: border-box }
 body { overflow: hidden; background: #211f35 }
 canvas, img { display: block } img { width: 100% }
-.veil { position: absolute; inset: 0; background: linear-gradient(#1c1b3840, #1c1b3866) }
+.veil { position: absolute; inset: 0; background: linear-gradient(#211f3540, #211f3566) }
 .frame { position: absolute; overflow: hidden; border: 14px solid #0f0e1a; box-shadow: 0 0 0 4px #6b6894, 0 50px 150px #000b }
 </style><canvas width="5244" height="2950"></canvas><script>
 const TAU = Math.PI * 2;
