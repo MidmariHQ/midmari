@@ -21,7 +21,7 @@ The iPhone app and the Mac app share the ID `com.midmari.app` and one page in th
 - The Mac has two builds. The one from the store runs in a sandbox and cannot see the data of the other, so a person who changes has to export and import.
 - The app from the store needs macOS 12, and the download macOS 11.
 - The certificates and the profiles last one year, and the owner has to replace them.
-- A build for a store runs on macOS, where a minute on GitHub costs about ten times as much as on Linux. So it starts only by hand.
+- A build for a store runs on macOS, where a minute on GitHub costs about ten times as much as on Linux. So it starts only with a release, or by hand.
 
 ## Where
 

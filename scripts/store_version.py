@@ -108,9 +108,9 @@ def link(kind, key):
 
 
 def news(number):
-    """What is new in this version, for each language that has a text about it."""
+    """What is new in this version, for each language. A version without a text of its own gets the one for small ones."""
     texts = [json.loads(file.read_text(encoding="utf-8")) for file in sorted(TEXTS.glob("*.json"))]
-    return {text["locale"]: text.get("new", {}).get(number) for text in texts}
+    return {text["locale"]: text["new"].get(number, text["new"]["other"]) for text in texts}
 
 
 def ready(store, number):
@@ -128,11 +128,7 @@ def ready(store, number):
     # Apple refuses this text for the first version of an app, and asks for it in each later one.
     if not any(version["attributes"]["appVersionState"] in RELEASED for version in versions):
         return opened, {}
-    texts = news(number)
-    missing = [locale for locale, text in texts.items() if not text]
-    if missing:
-        stop(f'assets/store says nothing under "new" about {number} for: {", ".join(missing)}')
-    return opened, texts
+    return opened, news(number)
 
 
 def wait_for_build(store, number, build):

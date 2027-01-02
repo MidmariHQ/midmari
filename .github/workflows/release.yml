@@ -36,6 +36,20 @@ jobs:
           config-file: .github/release-please-config.json
           manifest-file: .github/release-please-manifest.json
 
+  # The store needs nothing from the builds below, and a problem there does not stop the downloads.
+  stores:
+    needs: version
+    if: github.event_name == 'push' && needs.version.outputs.builds == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Send the version to the App Store
+        run: gh workflow run stores.yml --repo "$GITHUB_REPOSITORY" --ref main -f app=both -f send=draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   # A release made by a workflow starts no other workflow, so the bundle is built here.
   bundle:
     needs: version

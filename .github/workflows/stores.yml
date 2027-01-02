@@ -1,14 +1,15 @@
 name: Stores
 
-# Sends a version to App Store Connect, by hand only. People get it after the owner releases it there.
+# Sends the apps to App Store Connect. `Release` starts it with `draft` for each new version, and a person can start it too.
+# After the review, the owner gives a version to people with a click in App Store Connect.
 on:
   workflow_dispatch:
     inputs:
       app:
         description: The app to send
         type: choice
-        options: [iphone, mac]
-        default: iphone
+        options: [both, iphone, mac]
+        default: both
       send:
         description: "check: Apple only checks the file. draft: TestFlight, and the version. review: also to the review"
         type: choice
@@ -18,7 +19,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: stores-${{ inputs.app }}
+  group: stores
 
 jobs:
   # Finds out before the long build that the store would not take this version.
@@ -30,11 +31,17 @@ jobs:
     permissions:
       contents: read
     outputs:
-      build: ${{ steps.number.outputs.build }}
+      apps: ${{ steps.plan.outputs.apps }}
+      build: ${{ steps.plan.outputs.build }}
     steps:
       # The store takes each number once, and a later one must be higher.
-      - id: number
-        run: echo "build=$(date -u +%Y%m%d%H%M)" >> "$GITHUB_OUTPUT"
+      - id: plan
+        run: |
+          [ "$APP" = both ] && apps='["iphone","mac"]' || apps="[\"$APP\"]"
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+          echo "build=$(date -u +%Y%m%d%H%M)" >> "$GITHUB_OUTPUT"
+        env:
+          APP: ${{ inputs.app }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: inputs.send != 'check'
         with:
@@ -43,15 +50,19 @@ jobs:
         if: inputs.send != 'check'
         run: |
           scripts/apple-secrets.sh unpack APP_STORE_CONNECT
-          scripts/store_version.py ready "$APP"
+          for app in $(echo "$APPS" | jq -r '.[]'); do scripts/store_version.py ready "$app"; done
         env:
-          APP: ${{ inputs.app }}
+          APPS: ${{ steps.plan.outputs.apps }}
           APP_STORE_CONNECT_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
 
   build:
     needs: ready
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.ready.outputs.apps) }}
     # The store takes an app only from a recent Xcode, and macos-15 has an older one.
     runs-on: macos-26
     timeout-minutes: 60
@@ -76,20 +87,20 @@ jobs:
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
       - run: rustup toolchain install stable --profile minimal
       - name: Install the tools for the iPhone
-        if: inputs.app == 'iphone'
+        if: matrix.app == 'iphone'
         run: |
           rustup target add aarch64-apple-ios
           brew install xcodegen
       - name: Install the tools for the Mac
-        if: inputs.app == 'mac'
+        if: matrix.app == 'mac'
         run: cargo install cargo-bundle --version 0.12.0 --locked --debug
       - uses: taiki-e/install-action@3e258e9f8bebcb4a8b78db183a4c155b8469827b # v2.91.15
-        if: inputs.app == 'mac'
+        if: matrix.app == 'mac'
         with:
           tool: cargo-about@0.9.3
       - name: Build it, and send it
         env:
-          APP: ${{ inputs.app }}
+          APP: ${{ matrix.app }}
           WHAT: ${{ inputs.send == 'check' && 'check' || 'upload' }}
           MIDMARI_BUILD: ${{ needs.ready.outputs.build }}
         run: make "store-$APP" WHAT="$WHAT"
@@ -98,6 +109,10 @@ jobs:
   version:
     if: inputs.send != 'check'
     needs: [ready, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.ready.outputs.apps) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -111,7 +126,7 @@ jobs:
           scripts/apple-secrets.sh unpack APP_STORE_CONNECT
           scripts/store_version.py "$SEND" "$APP" "$BUILD"
         env:
-          APP: ${{ inputs.app }}
+          APP: ${{ matrix.app }}
           SEND: ${{ inputs.send }}
           BUILD: ${{ needs.ready.outputs.build }}
           APP_STORE_CONNECT_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}

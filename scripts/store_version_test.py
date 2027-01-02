@@ -80,7 +80,7 @@ class StoreVersion(unittest.TestCase):
         (script.KEYS / "api-key-id.txt").write_text("key\n")
         (script.KEYS / "api-issuer-id.txt").write_text("issuer\n")
         for locale in ("en-US", "ar-SA"):
-            text = {"locale": locale, "new": {"0.3.0": "New in " + locale}}
+            text = {"locale": locale, "new": {"0.3.0": "New in " + locale, "other": "Fixes in " + locale}}
             (script.TEXTS / f"{locale}.json").write_text(json.dumps(text))
         server = HTTPServer(("127.0.0.1", 0), FakeStore)
         cls.addClassCleanup(server.server_close)
@@ -160,9 +160,10 @@ class StoreVersion(unittest.TestCase):
         FakeStore.versions = [version("0.3.0", "READY_FOR_DISTRIBUTION")]
         self.stops("already in the store", script.ready, "0.3.0")
 
-    def test_it_names_the_languages_without_news(self):
+    def test_a_version_without_news_of_its_own_gets_the_text_for_small_ones(self):
         FakeStore.versions = [version("0.2.0", "READY_FOR_DISTRIBUTION")]
-        self.stops("ar-SA, en-US", script.ready, "0.4.0")
+        texts = self.run_script(script.ready, "0.4.0")[1]
+        self.assertEqual(texts, {"en-US": "Fixes in en-US", "ar-SA": "Fixes in ar-SA"})
 
     def test_a_short_failure_of_the_store_does_not_stop_it(self):
         FakeStore.versions, FakeStore.failures = [version("0.2.0", "PREPARE_FOR_SUBMISSION")], 2
